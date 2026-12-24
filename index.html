@@ -163,7 +163,7 @@ const firebaseConfig = {
   messagingSenderId: "918568066537",
   appId: "1:918568066537:web:3d9dd889fbb62d05103f78"
 };
-const BUILD = 'd888039ef4';
+const BUILD = 'cab7752b54';
 const FIREBASE_VERSION = '13.5.1';
 
 /* ---------- DRILLS: name, type, coach's cue. Picture = images/<id>.png ---------- */
@@ -743,7 +743,7 @@ function body(k, D, list, s, each) {
 }
 const PART = {
   warm(p, k, s, off) {
-    const d = p.ex[0], all = s?.done?.[d.id];
+    const d = p.ex[0], all = !!s?.done?.[d.id];
     return `<section class="warm" id="part-${d.id}"><div class="ban0"><div><h2>${p.t}</h2><p>Do each one once, in order. ${p.t === 'Warm-up' ? 'Keep moving.' : 'Slow and easy.'}</p><p class="mut sm">${esc(d.reps)}</p></div>${photo(d)}</div>
     ${d.list.map((x, i) => { const [t, n] = timed(x), on = all || !!s?.tick?.[d.id]?.['x' + i]; return `<div class="tick ${on ? 'on' : ''}"><button class="ck" id="k-${d.id}-${i}" data-a="tick" data-d="${d.id}" data-i="${i}" aria-pressed="${on}" aria-label="${esc(t)} done" ${off}>${TICK}</button><b>${esc(t)}</b>${n && !off ? `<button class="play" id="p-${d.id}-${i}" data-a="play" data-d="${d.id}" data-i="${i}" aria-label="Start ${esc(t)}, ${clockText(n)}">${TRI}${clockText(n)}</button>` : n ? `<span>${clockText(n)}</span>` : ''}</div>`; }).join('')}</section>`;
   },
