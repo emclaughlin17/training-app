@@ -149,6 +149,12 @@ body.bar main{padding-bottom:230px}
 #toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:8px;font-weight:700;z-index:9;max-width:92vw}#toast:empty{display:none}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* home gym */
+.gym{display:grid;gap:18px;padding-bottom:60px}.gym>*{min-width:0}.gym h2{margin-top:26px}.gym .room{background:#1b1b1e;margin:-20px -16px 0}.gym .room svg{display:block;width:100%;max-width:560px;margin:auto}.spot{cursor:pointer}
+.bucks{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bucks svg{width:34px}.bucks b{font:700 34px/1 "Barlow Condensed","Arial Narrow",sans-serif}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.chips button{padding:0 12px}.chips [aria-pressed=true]{background:var(--c);color:var(--on);box-shadow:none}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;margin-top:14px}.shop article{background:var(--soft);border-radius:12px;padding:12px;display:grid;gap:8px;align-content:space-between}.shop svg{width:100%;height:92px;display:block}.shop button{width:100%;padding:0 8px}.shop .have{min-height:44px;display:grid;place-items:center;font-weight:700;color:var(--mut);text-align:center}
+@media(min-width:900px){.gym{grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:28px}.gym .room{margin:0;border-radius:12px;overflow:hidden;position:sticky;top:12px;align-self:start}}
 </style>
 </head>
 <body>
@@ -170,7 +176,7 @@ const firebaseConfig = {
   messagingSenderId: "918568066537",
   appId: "1:918568066537:web:3d9dd889fbb62d05103f78"
 };
-const BUILD = '233540a9d9';
+const BUILD = 'a771e8d6c8';
 const FIREBASE_VERSION = '13.5.1';
 
 /* ---------- DRILLS: name, type, coach's cue. Picture = images/<id>.png ---------- */
@@ -438,6 +444,178 @@ const PLANS = {
 };
 const LEVELS = [['Rookie', 0], ['Grinder', 10], ['Contender', 20], ['Beast', 50], ['Elite', 75], ['Legend', 100], ['GOAT', 150]];
 const BADGES = [3, 6, 12, 24, 48];
+
+/* ---------- HOME GYM: bucks, shop, and an athlete who grows with finished workouts ----------
+   Saved under kids/<boy>/gym: own/<item> and wear/<item> hold the price he paid, on/<slot> is what he is wearing.
+   Bucks are worked out from finished workouts each time, so nothing extra has to sync. */
+const GYM = (() => {
+const PAY = 250, WEEK = 250, UP = 500, NS = 'http://www.w3.org/2000/svg';
+const LOOK = { lenny: { h: 1.06, hair: '#4a2a17', c: '#c4122d', d: '#8d0b1f' }, oz: { h: .96, hair: '#6b4321', c: '#0c4da2', d: '#083674' }, pj: { h: .86, hair: '#4a2a17', c: '#0b7d7b', d: '#075856' } };
+const steel='#c9ccd1',dk='#2b2d33',md='#4a4e57';
+const mix=(h,a)=>'#'+[1,3,5].map(i=>Math.max(0,Math.min(255,Math.round(parseInt(h.slice(i,i+2),16)*(a<0?1+a:1-a)+(a>0?255*a:0)))).toString(16).padStart(2,'0')).join('');
+/* a block seen from above and in front: x = middle, y = front edge on the floor, w wide, d deep, h tall */
+const B=(x,y,w,d,h,c,r=2)=>`<rect x="${x-w/2}" y="${y-h-d}" width="${w}" height="${d+2}" rx="${r}" fill="${mix(c,.2)}"/><rect x="${x-w/2}" y="${y-h}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+const L=(p,c,w=4)=>`<path d="${p}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const O=(x,y,r,c,q=.8)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*q}" fill="${c}"/>`;
+const disc=(x,y,r,c)=>O(x,y,r,c,1)+`<circle cx="${x}" cy="${y}" r="${r*.62}" fill="none" stroke="#0005" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="${r*.22}" fill="${steel}"/>`;
+const sh=(x,y,w)=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w*.2}" fill="#0003"/>`;
+/* id, name, price, zone, x, y, width of its spot, height of its spot, art */
+const EQ=[
+['bells','Dumbbell rack',200,'Strength',200,172,92,42,()=>B(200,172,88,10,20,dk)+[0,1,2,3,4].map(i=>[158,146].map(y=>L(`M${166+i*17} ${y}h9`,steel,3)+L(`M${165+i*17} ${y-3}v6M${176+i*17} ${y-3}v6`,'#111',4)).join('')).join('')],
+['bench','Bench',300,'Strength',134,246,34,50,c=>L('M124 246v-8M144 246v-8',dk,4)+B(134,240,20,44,6,c.c,4)],
+['rack','Squat rack',900,'Strength',66,250,104,112,c=>sh(66,248,48)+L('M30 206V138M102 206V138',c.d,6)+L('M30 248V160M102 248V160M30 138v22M102 138v22',c.c,7)+L('M30 162h72',c.c,7)+L('M12 188h108',steel,4)+disc(18,188,15,dk)+disc(114,188,15,dk)+L('M22 250h18M94 250h18',dk,6)],
+['plates','Plate tree',350,'Strength',22,292,34,44,c=>L('M10 292h26',dk,5)+L('M23 290v-38',md,5)+disc(14,268,9,c.c)+disc(32,268,9,dk)+disc(14,282,7,dk)+disc(32,282,7,c.d)],
+['kettle','Kettlebells',250,'Strength',146,284,52,22,c=>[[128,6,c.c],[146,7,dk],[166,8,c.d]].map(([x,r,f])=>L(`M${x-r*.6} ${278-r*.5}q0-${r*1.2} ${r*.6}-${r*1.2}t${r*.6} ${r*1.2}`,f,3)+O(x,279,r,f,.95)).join('')],
+['cable','Cable machine',1200,'Strength',304,190,62,92,c=>B(304,190,58,8,10,dk)+B(304,182,20,6,70,md)+[0,1,2,3,4,5].map(i=>`<rect x="296" y="${128+i*8}" width="16" height="5" fill="${i<2?c.c:'#1d1f24'}"/>`).join('')+L('M278 184V106h52v78',c.c,5)+L('M282 112v40M326 112v40',steel,1.5)+L('M278 154h8M322 154h8','#111',4)],
+['bag','Punching bag',450,'Strength',262,268,34,78,c=>sh(262,266,16)+L('M262 192v10',steel,2)+`<rect x="249" y="200" width="26" height="60" rx="10" fill="${c.c}"/><rect x="253" y="204" width="4" height="52" rx="2" fill="#fff4"/>`+L('M249 218h26M249 244h26',c.d,4)],
+['skierg','SkiErg',800,'Cardio',362,186,34,84,()=>B(362,186,30,14,5,dk)+B(362,176,10,4,66,md)+B(362,114,24,6,14,'#1a1b1f')+L('M353 116v26M371 116v26',steel,1.5)+L('M350 144h6M368 144h6','#ffd21f',4)],
+['treadmill','Treadmill',1000,'Cardio',360,266,46,72,c=>B(360,266,42,54,6,dk)+`<rect x="345" y="210" width="30" height="48" fill="#111"/>`+L('M341 222v-26h38v26',md,4)+B(360,200,34,4,9,c.c)],
+['bike','Air bike',700,'Cardio',356,332,56,54,c=>disc(338,312,16,dk)+L('M338 296v32M322 312h32',md,2)+L('M338 312 362 322 368 298M338 312l-4-24M326 330h52M362 322v8',c.c,5)+L('M360 296h16','#111',6)+L('M328 288h12','#111',4)],
+['rower','Rower',800,'Cardio',348,376,84,28,c=>L('M316 368h70',steel,5)+B(316,374,20,8,18,dk,6)+B(356,366,14,6,5,c.c)+L('M326 362h16',steel,1.5)+L('M386 372v4M330 376v0',dk,5)],
+['mat','Workout mat',100,'Open floor',206,398,112,62,c=>`<rect x="152" y="338" width="108" height="58" rx="6" fill="${c.d}"/><rect x="158" y="343" width="96" height="48" rx="4" fill="${c.c}"/>`],
+['boxes','Plyo boxes',300,'Open floor',290,330,34,42,()=>B(290,330,30,12,24,'#b98a55')+`<circle cx="290" cy="318" r="3.5" fill="#5e4222"/>`+B(287,304,20,9,12,'#c99a63')],
+['balls','Medicine balls',250,'Open floor',116,330,34,50,c=>L('M106 330v-44M126 330v-44M106 330h20',md,3)+[[c.c,292],['#222',307],['#e0a100',322]].map(([f,y])=>O(116,y,8,f,1)).join('')],
+['turf','Turf lane',500,'Turf',48,592,72,276,()=>`<rect x="14" y="318" width="68" height="274" rx="4" fill="#2f8f46"/>${[0,1,2,3,4,5,6].map(i=>`<path d="M14 ${338+i*38}h68" stroke="#fff" stroke-width="2" opacity=".85"/>`).join('')}<path d="M48 318v274" stroke="#fff6" stroke-width="1.5" stroke-dasharray="6 8"/>`],
+['sled','Push sled',600,'Turf',48,400,56,56,c=>L('M30 398v-30M66 398v-30',dk,6)+B(48,396,42,22,6,c.c)+L('M34 372v-26M62 372v-26',steel,4)+disc(48,378,11,dk),'turf'],
+['tire','Tractor tire',400,'Turf',48,476,54,44,()=>O(48,456,25,'#17181b',.78)+O(48,452,25,'#33363d',.78)+O(48,452,12,'#2f8f46',.75),'turf'],
+['ropes','Battle ropes',350,'Turf',48,570,56,66,()=>L('M34 508q-12 14 2 28t-2 30M62 508q12 14-2 28t2 30','#caa56a',5)+B(48,512,16,6,7,dk),'turf'],
+['tee','Hitting tee',250,'Baseball',108,540,28,46,()=>B(108,540,24,14,3,'#111')+L('M108 530v-26','#111',4)+O(108,498,5,'#fff',1)+L('M100 536l-4-26','#b5803f',5)],
+['cage','Batting cage',1500,'Baseball',190,560,140,116,()=>`<rect x="126" y="446" width="128" height="112" fill="#2f8f4622"/>`+L('M126 558V446h128v112z',md,4)+Array.from({length:9},(_,i)=>L(`M${138+i*13} 446v112`,'#ffffff55',1)).join('')+Array.from({length:8},(_,i)=>L(`M126 ${460+i*13}h128`,'#ffffff55',1)).join('')],
+['pitch','Pitching machine',900,'Baseball',228,540,38,56,c=>L('M228 512l-13 26M228 512l13 26M228 512v26',dk,4)+B(228,514,20,6,14,c.c)+disc(220,496,8,'#222')+disc(236,496,8,'#222')],
+['plunge','Cold plunge',900,'Recovery',300,470,52,40,()=>B(300,470,48,24,14,'#3b4657',8)+`<rect x="282" y="435" width="36" height="17" rx="6" fill="#8fdcff"/><path d="M287 443q5-4 10 0t10 0" fill="none" stroke="#fff" stroke-width="2"/>`],
+['sauna','Sauna',2000,'Recovery',346,574,92,96,()=>B(346,574,88,26,66,'#a8703c')+[0,1,2,3,4].map(i=>L(`M302 ${520+i*12}h88`,'#8a5829',1.5)).join('')+`<rect x="330" y="514" width="32" height="58" fill="#6e4521"/><rect x="335" y="519" width="22" height="40" fill="#ffb84d"/>`+L('M326 540v12',steel,3)],
+['massage','Massage table',500,'Recovery',282,540,40,56,()=>L('M268 540v-8M296 540v-8',dk,4)+B(282,534,32,42,5,'#e8e4dc',4)+`<rect x="271" y="489" width="22" height="10" rx="4" fill="#fff"/>`],
+['sign','Name in lights',350,'Room',200,82,104,38,c=>`<rect x="150" y="46" width="100" height="34" rx="7" fill="#101014"/><rect x="153" y="49" width="94" height="28" rx="5" fill="none" stroke="#ffd21f" stroke-width="2.5"/><text x="200" y="70" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="18">${c.n.toUpperCase()}'S GYM</text>`],
+['tv','Big screen',500,'Room',76,84,72,46,()=>`<rect x="42" y="40" width="68" height="42" rx="4" fill="#0d0d10"/><rect x="46" y="44" width="60" height="34" fill="#1d6fd1"/><path d="M46 66h60v12H46z" fill="#2c9a4b"/><circle cx="74" cy="62" r="4" fill="#fff"/>`],
+['mirror','Wall mirror',300,'Room',318,96,66,62,()=>`<rect x="288" y="38" width="60" height="56" rx="3" fill="#a9c9d8"/><path d="m294 88 34-44M308 92l34-44" stroke="#fff8" stroke-width="5"/>`],
+['banner','Champion banner',400,'Room',132,104,28,64,c=>`<path d="M121 42h22v58l-11-9-11 9z" fill="${c.c}"/><path d="m132 54 3.5 7 7.5 1-5.500 5 1.500 8-7-4-7 4 1.500-8-5.500-5 7.500-1z" fill="#ffd21f"/>`],
+['trophy','Trophy case',800,'Room',20,168,34,70,()=>B(20,168,30,8,56,'#7a4d2a')+`<rect x="9" y="116" width="22" height="46" fill="#cfe6f2"/>`+[126,148].map(y=>`<path d="M15 ${y-4}h10l-2 8h-6zM18 ${y+4}h4v5h-4z" fill="#e0a100"/>`).join('')],
+['speaker','Speakers',250,'Room',376,96,28,54,()=>`<rect x="365" y="44" width="22" height="48" rx="3" fill="#17181b"/>${O(376,57,6,md,1)}${O(376,77,8,md,1)}`],
+['fridge','Drink fridge',300,'Room',98,170,26,54,()=>B(98,170,22,8,42,'#dfe3e8')+`<rect x="90" y="132" width="16" height="30" fill="#7fd0ff"/>`+[138,148,158].map(y=>L(`M93 ${y}h10`,'#e2571e',4)).join('')],
+['plant','Plant',80,'Room',262,166,26,44,()=>`<path d="M262 152c-12-6-12-22-9-30 8 6 11 18 9 30zM262 152c0-14 4-24 10-28 3 12 0 22-10 28z" fill="#2c9a4b"/>`+B(262,166,14,5,12,'#b5652f')],
+['dog','Gym dog',1200,'Room',118,420,34,34,()=>`<path d="M106 418v-14q0-10 12-10t12 10v14z" fill="#c98a4b"/>${O(118,392,11,'#d79a5b',.9)}<path d="M108 386l-5 12 7-3zM128 386l5 12-7-3z" fill="#8f5c2c"/><circle cx="114" cy="391" r="1.700"/><circle cx="122" cy="391" r="1.700"/><ellipse cx="118" cy="396" rx="3" ry="2"/>`+L('M130 412q9-2 7-11','#c98a4b',4)]];
+const ZONES=['Strength','Cardio','Open floor','Turf','Baseball','Recovery','Room'];
+/* clothing: id, name, price, slot, colour (own = his page colour), print or cut */
+const WE = [
+['tee','Team tee',0,'top','own'],['blacktee','Black tee',40,'top','#22242a'],['tank','Black tank',40,'top','#22242a','tank'],['teamtank','Team tank',50,'top','own','tank'],['raglan','Baseball tee',60,'top','#f4f2ee','raglan'],['stripe','Pinstripe jersey',80,'top','#f4f2ee','stripe'],['camo','Camo tee',80,'top','#5f6b3c','camo'],['star','Star tee',80,'top','#1d2b4f','star'],['bolt','Lightning tee',100,'top','#22242a','bolt'],['dye','Tie-dye tee',100,'top','#2f9fd8','dye'],['number','Team jersey',100,'top','own','num'],['flame','Flame tee',120,'top','#22242a','flame'],['hoodie','Gray hoodie',120,'top','#5b6270','hood'],['teamhood','Team hoodie',150,'top','own','hood'],['gold','Gold jersey',400,'top','#e0a100','num'],
+['shorts','Navy shorts',0,'leg','#1d2b4f'],['black','Black shorts',30,'leg','#1a1b1f'],['gray','Gray shorts',30,'leg','#7b818c'],['match','Team shorts',50,'leg','own'],['neonshort','Neon shorts',60,'leg','#b7f000'],['joggers','Gray joggers',80,'leg','#6d737e','long'],['teamjog','Team joggers',100,'leg','own','long'],['ballpants','Baseball pants',100,'leg','#f4f2ee','long'],['goldshort','Gold shorts',250,'leg','#e0a100'],
+['shoes','White trainers',0,'feet','#f4f2ee'],['blackshoe','Black trainers',40,'feet','#1a1b1f'],['red','Red lifters',60,'feet','#d3202f'],['blueshoe','Blue runners',60,'feet','#1d6fd1'],['orange','Orange cleats',80,'feet','#ee6a1b'],['neon','Neon runners',80,'feet','#b7f000'],['teamshoe','Team high-tops',100,'feet','own'],['goldshoe','Gold high-tops',300,'feet','#e0a100'],
+['band','White headband',20,'head','#ffffff'],['teamband','Team headband',20,'head','own'],['cap','Ball cap',50,'head','own'],['whitecap','White cap',50,'head','#f4f2ee'],['back','Backwards cap',50,'head','#1a1b1f'],['beanie','Gray beanie',50,'head','#5b6270'],['teambeanie','Team beanie',50,'head','own'],['bucket','Bucket hat',70,'head','#8a8f5a'],['helmet','Batting helmet',100,'head','own'],['cowboy','Cowboy hat',150,'head','#8a5829'],['viking','Viking helmet',250,'head','#9aa0a8'],['crown','Champion crown',500,'head','#ffd21f'],
+['wrist','Wristbands',20,'extra','own'],['eyeblack','Eye black',30,'extra','#111111'],['gloves','Lifting gloves',50,'extra','own'],['shades','Sunglasses',70,'extra','#111111'],['belt','Lifting belt',100,'extra','#7a4d2a'],['phones','Headphones',120,'extra','own'],['medal','Medal',150,'extra','#ffd21f'],['chain','Gold chain',200,'extra','#e0a100'],['cape','Cape',300,'extra','own']];
+const SLOT = { top: 'Shirts', leg: 'Bottoms', feet: 'Shoes', head: 'Headwear', extra: 'Extras' }, FREE = { top: 'tee', leg: 'shorts', feet: 'shoes' };
+const MOVES = [['curl','Curls',null,206,386],['press','Overhead press','bells',206,386],['squat','Back squats','rack',66,254],['punch','Bag punches','bag',236,274],['run','Treadmill','treadmill',360,268],['ski','SkiErg','skierg',362,200]];
+let C = null, R = {}, av = null, move = 'curl', tab = 'gym', zone = 'Strength', slot = 'top', raf = 0;
+const muscle = n => Math.min(1, .12 + .88 * Math.pow(n / 150, .6));
+const col = (c, x) => x === 'own' ? c.c : x;
+const wears = (c, id) => { const s = WE.find(w => w[0] === id)[3]; return s === 'extra' ? !!c.on['x' + id] : c.on[s] === id; };
+const add = o => Object.values(o || {}).reduce((t, n) => t + (+n || 0), 0);
+function earned(k) {
+  const wk = {}; let n = 0;
+  for (const [d, s] of Object.entries(sessions(k))) if (s.fin) { n++; const m = monday(d); wk[m] = (wk[m] || 0) + 1; }
+  return n * PAY + Object.values(wk).filter(x => x >= 3).length * WEEK + level(k).i * UP;
+}
+function data(k) {
+  const g = kidData(k).gym || {}, l = level(k);
+  return { ...LOOK[k], k, n: PLANS[k].nick, w: l.n, l, b: Math.max(0, earned(k) - add(g.own) - add(g.wear)), own: Object.keys(g.own || {}), wear: [...Object.values(FREE), ...Object.keys(g.wear || {})], on: { ...FREE, ...g.on } };
+}
+const mayBuy = k => mode === 'local' || role === k;
+const able = m => { const q = MOVES.find(x => x[0] === m)[2]; return !q || C.own.includes(q); };
+/* Pictures: images/gym/<item>.png and room-<boy>.png are used when they exist; the drawings above fill in for the rest. */
+const PX = {}; let looked = false;
+const probe = id => new Promise(done => { const i = new Image(); i.onerror = () => done(0); i.onload = () => {
+  const n = 128, v = document.createElement('canvas'); v.width = v.height = n; const x = v.getContext('2d', { willReadFrequently: true }); let b = [0, 0, n, n];
+  try { x.drawImage(i, 0, 0, n, n); const p = x.getImageData(0, 0, n, n).data; let a = n, t = n, r = 0, m = 0; for (let q = 0; q < n * n; q++) if (p[q * 4 + 3] > 24) { const X = q % n, Y = q / n | 0; a = Math.min(a, X); r = Math.max(r, X + 1); t = Math.min(t, Y); m = Math.max(m, Y + 1); } if (r > a) b = [a, t, r, m]; } catch {}
+  PX[id] = { src: i.src, w: i.naturalWidth, h: i.naturalHeight, b: b.map(q => q / n) }; done(1); }; i.src = `images/gym/${id}.png`; });
+async function look() { if (looked) return; looked = true; if (!await probe('room-lenny')) return; await Promise.all([...KIDS.filter(k => k !== 'lenny').map(k => 'room-' + k), ...EQ.map(e => e[0])].map(probe)); render(true); }
+function item(e, c) {                             // his picture trimmed to what is drawn in it and stood on its spot, or the stand-in drawing
+  const p = PX[e[0]]; if (!p) return e[8](c);
+  const [, , , , x, y, w, h] = e, [a, t, r, b] = p.b, iw = (r - a) * p.w, ih = (b - t) * p.h, turf = e[0] === 'turf', sx = turf ? w / iw : Math.min(w / iw, h / ih), sy = turf ? h / ih : sx;
+  return `<image href="${p.src}" x="${x - iw * sx / 2 - a * p.w * sx}" y="${y - b * p.h * sy}" width="${p.w * sx}" height="${p.h * sy}" preserveAspectRatio="none"/>${e[0] === 'sign' ? `<text x="${x}" y="${y - h / 2 + 6}" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="17">${c.n.toUpperCase()}'S GYM</text>` : ''}`;
+}
+/* prints on a shirt whose half width is S, centred at 0; also used for the shop pictures */
+const STAR = 'm0-13 3.8 8.300 9.200 1-6.800 6.200 1.900 9L0 7l-8.100 4.500 1.900-9-6.800-6.200 9.200-1z';
+function print(p, S, y, l) {
+  return p === 'stripe' ? [-.7, -.35, 0, .35, .7].map(q => L(`M${S * q} ${y - 24}V${y + 32}`, '#1d2b4f', 1.3)).join('')
+    : p === 'camo' ? O(-S * .4, y - 8, 6, '#3f4a27') + O(S * .3, y + 8, 7, '#3f4a27') + O(-S * .2, y + 20, 6, '#8a8f5a')
+    : p === 'num' ? `<text y="${y + 16}" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="26" fill="#fff">1</text>`
+    : p === 'hood' ? L(`M-9 ${y - 26}q9 12 18 0M-8 ${y + 16}h16`, l, 4) : p === 'star' ? `<path transform="translate(0 ${y + 4})" d="${STAR}" fill="#ffd21f"/>`
+    : p === 'bolt' ? `<path d="M4 ${y - 14}l-11 18h7l-4 15 12-20h-7z" fill="#ffd21f"/>`
+    : p === 'dye' ? O(0, y + 4, 13, '#ffd21f', 1) + O(0, y + 4, 9, '#ef5a8a', 1) + O(0, y + 4, 4.5, '#fff', 1)
+    : p === 'flame' ? `<path d="M${-S * .62} ${y + 30}q-2-16 5-20 0 6 4 8 0-16 ${S * .38}-24 6 12 ${S * .3} 22 3-3 3-8 8 8 5 22z" fill="#ee6a1b"/><path d="M-6 ${y + 30}q0-10 6-16 6 8 6 16z" fill="#ffd21f"/>` : '';
+}
+function garb([id, , , s, x, p], c) {
+  x = col(c, x); const l = mix(x, -.25);
+  if (s === 'top') return (p === 'tank' ? `<path d="M34 9q2 14-5 18v28h32V27q-7-4-5-18h-5q-6 9-12 0z" fill="${x}" stroke="${l}"/>` : `<path d="M30 10 18 18l6 14 7-3v26h28V29l7 3 6-14-12-8q-15 9-30 0z" fill="${x}" stroke="${l}"/>${p === 'raglan' ? `<path d="M30 10 18 18l6 14 7-3 3-18zM60 10l12 8-6 14-7-3-3-18z" fill="${c.c}"/>` : ''}`) + `<g transform="translate(45 14) scale(.8)">${print(p, 17, 22, l)}</g>`;
+  if (s === 'leg') return p === 'long' ? `<path d="M30 6h30l3 48H49l-4-34-4 34H27z" fill="${x}" stroke="${l}"/>` + L('M30 9h30', l, 4) : `<path d="M28 12h34l5 32H49l-4-14-4 14H23z" fill="${x}"/>` + L('M29 14h32', l, 4);
+  if (s === 'feet') return [14, 48].map(q => `<path d="M${q} 22h11q3 10 17 13v9H${q}z" fill="${x}" stroke="${l}"/><path d="M${q} 42h28v5H${q}z" fill="${id === 'shoes' ? '#9aa0a8' : '#fff'}"/>`).join('');
+  if (s === 'head' || ['shades', 'phones', 'eyeblack'].includes(id)) return `<g transform="translate(45 58) scale(.8)"><circle cy="-32" r="21" fill="#f2a261"/>${gear(id, x)}</g>`;
+  if (id === 'wrist' || id === 'gloves') return [14, 50].map(q => id === 'wrist' ? `<rect x="${q}" y="20" width="26" height="18" rx="5" fill="${x}"/>` : `<rect x="${q}" y="14" width="26" height="26" rx="8" fill="${c.d}"/><rect x="${q + 2}" y="38" width="22" height="9" rx="3" fill="${c.c}"/>`).join('');
+  if (id === 'belt') return `<rect x="8" y="22" width="74" height="16" rx="4" fill="${x}"/><rect x="35" y="19" width="20" height="22" rx="3" fill="none" stroke="#ffd21f" stroke-width="3"/>`;
+  if (id === 'cape') return `<path d="M33 8h24q3 26 14 44-26 8-52 0 11-18 14-44z" fill="${c.d}" stroke="${c.c}" stroke-width="3"/>`;
+  return id === 'medal' ? L('M31 6 45 34 59 6', c.c, 6) + O(45, 42, 12, '#ffd21f', 1) + O(45, 42, 7, '#e0a100', 1) : L('M25 8q20 52 40 0', x, 5) + O(45, 38, 6, x, 1);
+}
+/* things worn on the head, with the head centred at 0,-32 */
+function gear(id,x){return id==='band'||id==='teamband'?L('M-20-41q20-7 40 0',x,5):id==='cap'||id==='whitecap'?`<path d="M-22-40q2-24 22-24t22 24z" fill="${x}"/><path d="M-24-41q24-8 48 0l-2 7q-22-9-44 0z" fill="${mix(x,-.3)}"/>`:id==='back'?`<path d="M-22-38q2-26 22-26t22 26q-22-9-44 0z" fill="${x}"/><path d="M-9-44q9-7 18 0" fill="none" stroke="#fff8" stroke-width="2.500"/>`:id==='beanie'||id==='teambeanie'?`<path d="M-22-39q0-28 22-28t22 28z" fill="${x}"/><rect x="-23" y="-45" width="46" height="9" rx="4" fill="${mix(x,.25)}"/>`:id==='crown'?`<path d="M-19-44-22-68l11 11L0-71l11 14 11-11-3 24z" fill="${x}"/><circle cy="-52" r="3" fill="#c4122d"/>`:id==='shades'?`<rect x="-16" y="-36" width="14" height="9" rx="3" fill="${x}"/><rect x="2" y="-36" width="14" height="9" rx="3" fill="${x}"/>`+L('M-20-33H20',x,2):id==='helmet'?`<path d="M-24-34q-1-32 24-32t24 30l1 12h-8l-2-14q-19-7-39 4z" fill="${x}"/><path d="M-22-40q22-10 48 1l-1 6q-23-9-47 0z" fill="${mix(x,-.3)}"/><path d="M-8-62q10-4 18 2" fill="none" stroke="#fff8" stroke-width="3"/>`:id==='bucket'?`<path d="M-17-43q1-22 17-22t17 22z" fill="${x}"/><path d="M-18-46h36l9 11q-27-8-54 0z" fill="${mix(x,-.25)}"/>`:id==='cowboy'?`<path d="M-16-44q0-26 9-24l7 4 7-4q9-2 9 24z" fill="${x}"/><path d="M-34-49q34 14 68 0-6 14-34 14t-34-14z" fill="${mix(x,-.25)}"/>`:id==='viking'?`<path d="M-20-48q-16-2-15-20 6 9 17 10zM20-48q16-2 15-20-6 9-17 10z" fill="#f4f2ee"/><path d="M-22-39q0-27 22-27t22 27z" fill="${x}"/><rect x="-23" y="-45" width="46" height="8" rx="3" fill="#b98a00"/><path d="M-3-66h6v24h-6z" fill="#b98a00"/>`:id==='phones'?L('M-22-32q0-32 22-32t22 32','#222',5)+`<rect x="-27" y="-39" width="9" height="17" rx="4" fill="${x}"/><rect x="18" y="-39" width="9" height="17" rx="4" fill="${x}"/>`:id==='eyeblack'?L('M-12-25h9M4-25h9','#111',4):''}
+/* the athlete: joints worked out each frame, limb thickness from finished workouts */
+function rig(){av=$('#av');const g=av,c=C,m=muscle(c.w),mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const i in a)e.setAttribute(i,a[i]);g.append(e);return e},ln=(s,w)=>mk('path',{fill:'none',stroke:s,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'});
+ const skin='#f2a261',sh='#d98647';mk('ellipse',{cx:200,cy:294,rx:40,ry:9,fill:'#0004'});const it=s=>WE.find(w=>w[0]===c.on[s]),T=it('top'),P=it('leg'),F=it('feet'),H=it('head'),X=id=>wears(c,id),tc=col(c,T[4]),td=mix(tc,-.28),pc=col(c,P[4]),bare=T[5]==='tank',long=T[5]==='hood';
+ R={m,h:c.h,bar:mk('g',{}),cape:X('cape')?mk('path',{fill:c.d,stroke:c.c,'stroke-width':3,'stroke-linejoin':'round'}):null,lt:[0,1].map(()=>ln(pc,15+7*m)),ls:[0,1].map(()=>ln(P[5]==='long'?pc:skin,10+5*m)),ft:[0,1].map(()=>ln(col(c,F[4]),11)),body:mk('g',{}),au:[0,1].map(()=>ln(sh,8+11*m)),slv:[0,1].map(()=>ln(bare?'transparent':T[5]==='raglan'?c.c:tc,11+12*m)),af:[0,1].map(()=>ln(long?tc:skin,8+7*m)),wb:[0,1].map(()=>ln(X('wrist')?c.c:'transparent',10+7*m)),hd:[0,1].map(()=>mk('circle',{r:6+2*m,fill:X('gloves')?c.d:skin})),wt:mk('g',{})};
+ const S=17+14*m,W=13+4*m;R.S=S;
+ R.body.innerHTML=`<path d="M${-W} 58 ${W} 58 ${W+1} 72 ${-W-1} 72z" fill="${pc}"/><path d="M${-S} 5Q${-S+2}-3 -8-6H8Q${S-2}-3 ${S} 5L${S-1} 24 ${W} 60H${-W}L${-S+1} 24z" fill="${tc}"/><path d="M${S*.35}-5 ${S} 5 ${S-1} 24 ${W} 60H${W*.35}z" fill="${td}" opacity=".55"/>${print(T[5],S,26,td)}${X('belt')?`<rect x="${-W-1}" y="48" width="${2*W+2}" height="11" rx="3" fill="#7a4d2a"/><rect x="-5" y="46" width="10" height="15" rx="2" fill="none" stroke="#ffd21f" stroke-width="2.500"/>`:''}${m>.35?`<path d="M${-S*.62} 20q${S*.3} 8 ${S*.6} 0q${S*.3} 8 ${S*.64} 0" fill="none" stroke="#0005" stroke-width="2"/>`:''}<rect x="${-5-3*m}" y="-15" width="${10+6*m}" height="13" fill="${sh}"/><circle cy="-32" r="21" fill="${skin}"/><path d="M-21-33C-24-60-8-60-2-57 10-64 27-50 21-32 17-40 12-45 6-45-4-42-14-44-17-42-19-39-20-36-21-33z" fill="${c.hair}"/><circle cx="-7" cy="-31" r="2.4" fill="#222"/><circle cx="8" cy="-31" r="2.4" fill="#222"/><path d="M-6-21q7 6 13 0" fill="none" stroke="#8a4620" stroke-width="2.4" stroke-linecap="round"/>${H?gear(H[0],col(c,H[4])):''}${X('eyeblack')?gear('eyeblack'):''}${X('shades')?gear('shades','#111111'):''}${X('phones')?gear('phones',c.c):''}${X('chain')?L('M-9-3q9 22 18 0','#e0a100',3.5)+O(0,10,4,'#e0a100',1):''}${X('medal')?L('M-8-4 0 24 8-4',c.c,4)+O(0,27,7,'#ffd21f',1)+O(0,27,3.5,'#e0a100',1):''}`;
+ pose(0)}
+const ik=(ax,ay,bx,by,l1,l2,side)=>{const dx=bx-ax,dy=by-ay,d=Math.min(l1+l2-.1,Math.hypot(dx,dy)||1),a=Math.atan2(dy,dx),q=Math.acos(Math.max(-1,Math.min(1,(l1*l1+d*d-l2*l2)/(2*l1*d))));return[ax+l1*Math.cos(a+side*q),ay+l1*Math.sin(a+side*q)]};
+function pose(t){const u=(1-Math.cos(t*2.6))/2,sq=move==='squat'?u*26:move==='ski'?u*14:move==='run'?-Math.abs(Math.sin(t*9))*4:move==='press'?(1-u)*3:0,h=R.h;av.setAttribute('transform',`translate(200 294) scale(${h}) translate(-200 -294)`);
+ const y=152+sq,hy=y+68;R.body.setAttribute('transform',`translate(200 ${y})`);
+ R.cape?.setAttribute('d',`M${200-R.S*.7} ${y}Q${188-R.S+Math.sin(t*3)*5} ${y+60} ${176-R.S*.6+Math.sin(t*3)*7} ${y+100}Q200 ${y+112} ${224+R.S*.6+Math.sin(t*3)*7} ${y+100}Q${212+R.S+Math.sin(t*3)*5} ${y+60} ${200+R.S*.7} ${y}z`);const hand=[];for(const i of[0,1]){const s=i?1:-1,hx=200+s*8,fx=200+s*(move==='squat'?26:17),lift=move==='run'?Math.max(0,Math.sin(t*9+(i?Math.PI:0)))*24:0,fy=284-lift,kn=ik(hx,hy,fx,fy,34,34,i?-1:1);R.lt[i].setAttribute('d',`M${hx} ${hy}L${kn}`);R.ls[i].setAttribute('d',`M${kn}L${fx} ${fy}`);R.ft[i].setAttribute('d',`M${fx} ${fy+4}h${s*8}`);
+  const ax=200+s*R.S,ay=y+8;let bx,by;if(move==='curl'){bx=ax+s*(6-2*u);by=ay+52-46*u}else if(move==='press'){bx=ax+s*(10-4*u);by=ay-4-52*u}else if(move==='squat'){bx=ax+s*16;by=ay-7}else if(move==='run'){const r=Math.sin(t*9+(i?0:Math.PI));bx=ax+s*4;by=ay+26-r*14}else if(move==='ski'){bx=ax+s*4;by=ay-36+84*u}else{const p=i?Math.max(0,Math.sin(t*5)):Math.max(0,-Math.sin(t*5));bx=ax+(i?14:20)+p*(i?34:26);by=ay-2-p*4}
+  const e=ik(ax,ay,bx,by,28,27,move==='punch'?1:move==='run'||move==='ski'?(i?-1:1):i?-1:1);R.au[i].setAttribute('d',`M${ax} ${ay}L${e}`);R.slv[i].setAttribute('d',`M${ax} ${ay}L${ax+(e[0]-ax)*.38} ${ay+(e[1]-ay)*.38}`);R.af[i].setAttribute('d',`M${e}L${bx} ${by}`);const q=.72;R.wb[i].setAttribute('d',`M${e[0]+(bx-e[0])*q} ${e[1]+(by-e[1])*q}L${e[0]+(bx-e[0])*(q+.1)} ${e[1]+(by-e[1])*(q+.1)}`);R.hd[i].setAttribute('cx',bx);R.hd[i].setAttribute('cy',by);hand[i]=[bx,by]}
+ const P=8+9*R.m;let w='',back='';if(move==='curl'||move==='press')w=hand.map(([x,z])=>`<path d="M${x-15} ${z}h30" stroke="${steel}" stroke-width="4"/><rect x="${x-19}" y="${z-P*.7}" width="9" height="${P*1.4}" rx="3" fill="${dk}"/><rect x="${x+10}" y="${z-P*.7}" width="9" height="${P*1.4}" rx="3" fill="${dk}"/>`).join('');
+ if(move==='squat'){const z=y+1;back=`<path d="M112 ${z}h176" stroke="${steel}" stroke-width="5"/>`+[[118,1],[282,-1]].map(([x,s])=>[0,1,2].filter(j=>j<=R.m*3).map(j=>`<rect x="${x+s*j*9-4}" y="${z-24+j*3}" width="8" height="${48-j*6}" rx="3" fill="${j%2?C.c:dk}"/>`).join('')).join('')}
+ if(move==='punch')w=hand.map(([x,z])=>`<circle cx="${x}" cy="${z}" r="12" fill="#ffd21f"/><path d="M${x-9} ${z+6}h12" stroke="#b98a00" stroke-width="3"/>`).join('');R.wt.innerHTML=w;R.bar.innerHTML=back}
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const loop = t => { if (!av?.isConnected) { raf = 0; return; } if (!document.hidden) pose(t / 1000); raf = requestAnimationFrame(loop); };
+function room() {
+  const c = C, M = MOVES.find(m => m[0] === move), flat = e => ['mat', 'turf'].includes(e[0]), wall = e => e[5] < 110, his = EQ.filter(e => c.own.includes(e[0])), bg = PX['room-' + c.k];
+  const spot = e => c.own.includes(e[0]) || (e[9] && !c.own.includes(e[9])) ? '' : `<g data-a="gspot" data-i="${e[0]}" class="spot"><rect x="${e[4] - e[6] / 2}" y="${e[5] - e[7]}" width="${e[6]}" height="${e[7]}" rx="6" fill="#0001" stroke="#fff" stroke-opacity=".42" stroke-width="1.5" stroke-dasharray="5 5"/><path d="M${e[4] - 6} ${e[5] - e[7] / 2}h12M${e[4]} ${e[5] - e[7] / 2 - 6}v12" stroke="#fff" stroke-opacity=".75" stroke-width="2.5"/></g>`;
+  const things = his.filter(e => !flat(e) && !wall(e)).map(e => [e[5], item(e, c)]).concat([[M[4] + 1, `<g transform="translate(${M[3]} ${M[4]}) scale(.62) translate(-200 -290)"><g id="av"></g></g>`]]).sort((a, b) => a[0] - b[0]).map(x => x[1]).join('');
+  const back = bg ? `<image href="${bg.src}" width="400" height="600" preserveAspectRatio="xMidYMid slice"/>` : `<path d="M0 0h400v122H0z" fill="#4a505c"/><path d="M0 0h400v14H0z" fill="#30343c"/>${Array.from({ length: 6 }, (_, r) => Array.from({ length: 12 }, (_, x) => `<rect x="${x * 38 - (r % 2) * 19 + 1}" y="${15 + r * 18}" width="36" height="16" rx="1.5" fill="#535a67"/>`).join('')).join('')}<path d="M0 108h400v14H0z" fill="${c.c}"/><path d="M0 122h400v478H0z" fill="#6b6f78"/>${Array.from({ length: 12 }, (_, i) => `<path d="M0 ${162 + i * 40}h400" stroke="#62666f" stroke-width="1.5"/>`).join('')}${Array.from({ length: 9 }, (_, i) => `<path d="M${40 + i * 40} 122v478" stroke="#62666f" stroke-width="1.5"/>`).join('')}<path d="M0 122h400v8H0z" fill="#0003"/><path d="M94 300v292M94 432h210M318 196v216M262 412h138" stroke="${c.c}" stroke-width="3" opacity=".7" fill="none"/>`;
+  return back + his.filter(flat).map(e => item(e, c)).join('') + his.filter(wall).map(e => item(e, c)).join('') + EQ.map(spot).join('') + things;
+}
+const COIN = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#e0a100"/><circle cx="20" cy="20" r="15" fill="#ffd21f"/><path d="M8 17h4v6H8zM28 17h4v6h-4zM12 13h4v14h-4zM24 13h4v14h-4zM16 18h8v4h-8z" fill="#7a4d00"/></svg>';
+function html(k) {
+  C = data(k); if (!able(move)) move = 'curl'; const c = C, ok = mayBuy(k);
+  const buy = (id, p) => `<button class="btn" id="gb-${id}" data-a="gbuy" data-i="${id}" ${c.b < p ? 'disabled' : ''}>${c.b < p ? `${num(p)}, ${num(p - c.b)} to go` : V.arm === 'gb-' + id ? 'Tap again to buy' : 'Buy for ' + num(p)}</button>`;
+  const say = t => `<p class="have">${t}</p>`;
+  const gear1 = e => { const [id, n, p, , x, y, w, h, , after] = e, q = Math.max(w, h * 1.5) + 8, o = c.own.includes(id);
+    return `<article id="ga-${id}"><svg viewBox="${x - q / 2} ${y - h / 2 - q / 3} ${q} ${q / 1.5}" aria-hidden="true">${item(e, c)}</svg><h3>${n}</h3>${o ? say('In the gym') : !ok ? say(num(p) + ' bucks') : after && !c.own.includes(after) ? say('Buy the turf first') : buy(id, p)}</article>`; };
+  const wear1 = e => { const [id, n, p, s] = e, o = c.wear.includes(id), on = wears(c, id);
+    return `<article id="ga-${id}"><svg viewBox="0 0 90 60" aria-hidden="true">${garb(e, c)}</svg><h3>${n}</h3>${!ok ? say(on ? 'Wearing it' : o ? 'Owns it' : num(p) + ' bucks') : !o ? buy(id, p) : on && FREE[s] ? say('Wearing it') : `<button class="line" id="gw-${id}" data-a="gwear" data-i="${id}">${on ? 'Take it off' : 'Wear it'}</button>`}</article>`; };
+  const chips = tab === 'gym' ? ZONES.map(z => { const l = EQ.filter(e => e[3] === z); return [z, `${z} ${l.filter(e => c.own.includes(e[0])).length}/${l.length}`]; }) : Object.entries(SLOT);
+  return `<div class="gym"><div class="room"><svg id="rm" viewBox="0 0 400 600" role="img" aria-label="${c.n}'s home gym with ${plural(c.own.length, 'item')}">${room()}</svg></div>
+  <div><div class="bucks">${COIN}<b>${num(c.b)}</b><span>Builder Bucks${ok ? '' : `. Only ${c.n} can shop here.`}</span></div>
+  <div class="chips">${MOVES.map(([m, t, q]) => `<button class="line" id="gm-${m}" data-a="gmove" data-m="${m}" aria-pressed="${m === move}" ${able(m) ? '' : `disabled title="Needs the ${EQ.find(e => e[0] === q)[1].toLowerCase()}"`}>${t}</button>`).join('')}</div>
+  <h2>${ok ? 'Build the gym' : c.n + "'s stuff"}</h2>${ok ? '<p class="mut">Each finished workout earns 250 bucks. The third in a week adds 250, and a new level adds 500.</p>' : ''}
+  <div class="chips">${[['gym', 'Gym'], ['wear', 'Clothing']].map(([t, n]) => `<button class="line" id="gt-${t}" data-a="gtab" data-t="${t}" aria-pressed="${t === tab}">${n}</button>`).join('')}</div>
+  <div class="chips zn">${chips.map(([z, n], i) => `<button class="line" id="gz-${i}" data-a="gzone" data-z="${z}" aria-pressed="${z === (tab === 'gym' ? zone : slot)}">${n}</button>`).join('')}</div>
+  <div class="shop">${tab === 'gym' ? EQ.filter(e => e[3] === zone).map(gear1).join('') : WE.filter(e => e[3] === slot).map(wear1).join('')}</div>
+  <h2>Visit a brother</h2><div class="chips">${KIDS.filter(x => x !== k).map(x => `<button class="line" id="gv-${x}" data-a="gvisit" data-k="${x}">${PLANS[x].nick}'s gym</button>`).join('')}</div></div></div>`;
+}
+const mount = () => { if (!$('#rm')) return; rig(); look(); if (!raf && !calm.matches) raf = requestAnimationFrame(loop); };
+const acts = {
+  gmove: e => { move = e.m; render(); }, gtab: e => { tab = e.t; render(); }, gzone: e => { if (tab === 'gym') zone = e.z; else slot = e.z; render(); },
+  gspot: e => { tab = 'gym'; zone = EQ.find(x => x[0] === e.i)[3]; render(); $('#ga-' + e.i)?.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); },
+  gvisit: e => { go(e.k, { tab: 'gym' }); },
+  gbuy: e => { const k = V.kid; if (mayBuy(k)) armed('gb-' + e.i, () => {
+    const c = data(k), q = EQ.find(x => x[0] === e.i), w = WE.find(x => x[0] === e.i), p = (q || w)[2], at = `kids/${k}/gym/`;
+    if (c.b < p || c.own.includes(e.i) || c.wear.includes(e.i) || (q?.[9] && !c.own.includes(q[9]))) return render();
+    if (q) { const u = MOVES.find(m => m[2] === e.i); put(at + 'own/' + e.i, p); if (u) { move = u[0]; render(); } toast(u ? `${q[1]} added. ${u[1]} unlocked!` : q[1] + ' added to the gym'); }
+    else { put(at + 'wear/' + e.i, p); put(at + 'on/' + (w[3] === 'extra' ? 'x' + e.i : w[3]), w[3] === 'extra' ? 1 : e.i); toast(w[1] + ' looks good'); }
+  }); },
+  gwear: e => { const k = V.kid, c = data(k), w = WE.find(x => x[0] === e.i); if (!mayBuy(k) || !c.wear.includes(e.i)) return; const x = w[3] === 'extra', off = wears(c, e.i); put(`kids/${k}/gym/on/` + (x ? 'x' + e.i : w[3]), off ? null : x ? 1 : e.i); }
+};
+return { html, mount, acts, earned, info: { EQ, WE } };
+})();
 
 /* ---------- HELPERS ---------- */
 const $ = s => document.querySelector(s);
@@ -707,11 +885,11 @@ function home() {
 }
 function kidScreen(k) {
   const P = PLANS[k], s = sessions(k)[today()], D = V.day = s ? s.day : dayList(k).includes(V.day) ? V.day : suggest(k), list = drills(k, D);
-  const l = level(k), tabs = [['work', 'Workout'], ['bank', 'Training Bank'], ['level', 'Level'], ['cal', 'Calendar']];
+  const l = level(k), tabs = [['work', 'Workout'], ['gym', 'Gym'], ['bank', 'Bank'], ['level', 'Level'], ['cal', 'Calendar']];
   return `<div class="${k}"><header class="field"><div class="wrap"><div class="bar1"><button id="back" data-a="home" class="pill" style="padding-left:0">Back</button><h1>${P.nick}</h1><span class="pill">${l.name}</span></div>
     ${V.tab === 'work' ? barbell(list.filter(d => s?.done?.[d.id]).length, list.length) : '<div style="height:14px"></div>'}
     <div class="tabs" role="tablist">${tabs.map(([t, n]) => `<button role="tab" id="tab-${t}" data-a="tab" data-t="${t}" aria-selected="${V.tab === t}">${n}</button>`).join('')}</div></div></header>
-    <main class="wrap">${V.tab === 'work' ? workout(k, D, list, s) : V.tab === 'bank' ? bankTab(k) : V.tab === 'cal' ? calTab(k) : levelTab(k)}</main></div>`;
+    <main class="wrap">${V.tab === 'work' ? workout(k, D, list, s) : V.tab === 'bank' ? bankTab(k) : V.tab === 'cal' ? calTab(k) : V.tab === 'gym' ? GYM.html(k) : levelTab(k)}</main></div>`;
 }
 function workout(k, D, list, s) {
   const P = PLANS[k], day = P.days[D], base = isExtra(k, D) ? day.base : P.base, each = Math.round(.8 * base / list.length), b = bank(k);
@@ -916,6 +1094,7 @@ function render(remote) {
   if ($('#app').dataset.view === view()) document.querySelectorAll('#app form input, #app form textarea').forEach(e => vals[e.id] = e.value);
   $('#app').dataset.view = view();
   $('#app').innerHTML = mode === 'boot' ? '<div class="gate"><h1>Training</h1><p>Loading</p></div>' : mode === 'signin' ? signin() : V.kid === 'parents' ? parents() : V.kid ? kidScreen(V.kid) : home();
+  GYM.mount();
   for (const i in vals) { const e = document.getElementById(i); if (e && vals[i]) e.value = vals[i]; }
   if (id) document.getElementById(id)?.focus({ preventScroll: true });
   if (!T && !flash) bar();
@@ -1109,13 +1288,13 @@ const A = {
   seen: e => put(`kids/${e.k}/comments/${e.c}/seen`, 1),
   clean: e => { const s = structuredClone(sessions(V.kid)[today()]); s.clean = { ...s.clean, [e.d]: +e.v }; put(sPath(V.kid), s); },
   finish: () => {
-    const k = V.kid, before = level(k).i, s = sessions(k)[today()]; if (!s || s.fin) return; stopTimer();
+    const k = V.kid, before = level(k).i, had = GYM.earned(k), s = sessions(k)[today()]; if (!s || s.fin) return; stopTimer();
     put(sPath(k) + '/fin', Date.now());
     const l = level(k), st = streak(k), b = bank(k);
     for (const n of BADGES) if (st >= n && !kidData(k).badges?.['b' + n]) put(`kids/${k}/badges/b${n}`, today());
     const w = waiting().filter(x => x.k === k && x.date === today()); if (w.length) tell(`${PLANS[k].nick} finished ${dayName(s.day)}. ${plural(w.length, 'weight change')} for you to review: ${w.map(x => `${x.name}, ${x.from} to ${x.to}`).join('; ')}`);
     confetti(); SND.done();
-    pop(`<h2>${l.i > before ? `New level: ${l.name}` : 'Workout done'}</h2><p style="font-size:20px">${num(b.pay[today()])} XP today${b.week.fin === 3 && s.kind !== 'extra' ? `, plus the ${PLANS[k].bonus} XP bonus for three workouts this week` : ''}. ${st > 1 ? plural(st, 'training day') + ' in a row.' : ''}</p>`);
+    pop(`<h2>${l.i > before ? `New level: ${l.name}` : 'Workout done'}</h2><p style="font-size:20px">${num(b.pay[today()])} XP today${b.week.fin === 3 && s.kind !== 'extra' ? `, plus the ${PLANS[k].bonus} XP bonus for three workouts this week` : ''}. ${st > 1 ? plural(st, 'training day') + ' in a row.' : ''}</p><p style="font-size:20px">You also earned ${num(GYM.earned(k) - had)} Builder Bucks for your gym.</p>`);
   },
   clear: () => armed('clear', () => { stopTimer(); put(sPath(V.kid), null); }),
   look: e => { const d = { id: e.d, name: e.n, cat: DRILLS[e.d][1] }; pop(`<h2>${esc(e.n)}</h2><div class="pic">${pic(d)}</div><p style="font-size:18px">${esc(DRILLS[e.d][2])}</p>`); },
@@ -1136,6 +1315,7 @@ const A = {
   tpause: () => { if (T.left != null) { T.end = Date.now() + T.left; T.left = null; } else T.left = Math.max(1, T.end - Date.now()); bar(); },
   tskip: () => nextPhase(), tstop: () => stopTimer(), tfull: () => { full = !full; bar(); }, tmute: () => { store.set('trainapp:mute', !store.get('trainapp:mute')); bar(); }
 };
+Object.assign(A, GYM.acts);
 for (const n of ['set', 'big', 'tick', 'play', 'flowdone', 'weight', 'plan', 'askfreeze', 'timer', 'feel', 'clean', 'finish', 'clear', 'request', 'reward']) A[n] = mine(A[n]);
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) A[b.dataset.a]?.(b.dataset); });
 document.addEventListener('change', e => {
