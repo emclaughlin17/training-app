@@ -13,7 +13,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body,#app{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
-.lenny{--c:#c4122d;--on:#fff}.oz{--c:#0c4da2;--on:#fff}.pj{--c:#f6b90a;--on:#1b1608}
+.lenny{--c:#c4122d;--on:#fff}.oz{--c:#0c4da2;--on:#fff}.pj{--c:#0b7d7b;--on:#fff}
 h1,h2,h3,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
 h2{font-size:28px}h3{font-size:22px}p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -55,18 +55,10 @@ textarea{padding:10px 12px;resize:vertical}
 main{padding-block:20px 140px}
 .days{display:flex;gap:8px;flex-wrap:wrap}
 .days button{flex:none}.days [aria-pressed=true]{background:var(--c);color:var(--on);box-shadow:none}
-.list{display:grid;gap:0 36px;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));margin-top:12px}
-.dr{display:grid;grid-template-columns:104px minmax(0,1fr);gap:6px 14px;padding:18px 0;border-top:1.5px solid var(--line);align-content:start}
 .pic{width:104px;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--soft);display:grid;place-items:center;padding:0}
 .pic img{width:100%;height:100%;object-fit:cover;display:block}.pic svg{width:58%;height:58%}
-.dr h3{display:flex;gap:8px;align-items:baseline;justify-content:space-between}
-.dr h3 small{flex:none;font:600 14px Barlow,sans-serif;color:var(--mut);white-space:nowrap}
 .rx{font-weight:700}.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:5px;background:var(--soft);margin:4px 6px 0 0}
 .tag.pp{background:var(--ink);color:var(--bg)}
-.dr .act{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.set{width:46px;height:46px;min-height:0;padding:0;border-radius:50%;box-shadow:inset 0 0 0 2px var(--mut);font-size:17px}
-.set.on{background:radial-gradient(circle,var(--bg) 0 5px,var(--c) 6px);color:transparent;box-shadow:none}
-.dr ul{grid-column:1/-1;margin:0;padding-left:20px}
 .log{flex:1 1 170px}.log input{min-height:46px}
 .choice{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.choice button{padding:0 12px}.choice [aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
 .fin{margin-top:20px;padding-top:20px;border-top:1.5px solid var(--line)}.fin .btn{font-size:20px;min-height:58px;padding-inline:28px}
@@ -89,12 +81,62 @@ main{padding-block:20px 140px}
 .grid2{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:8px;align-items:end;margin-top:10px}
 section{margin-bottom:36px}
 .wk{display:flex;gap:6px;flex-wrap:wrap}.wk button{width:46px;padding:0}.wk [aria-pressed=true]{background:var(--c);color:var(--on);box-shadow:none}
-/* timer */
-#timer{position:fixed;inset:auto 0 0;z-index:5;background:var(--c);color:var(--on);padding:12px 16px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -3px 0 var(--bg)}
-#timer[hidden]{display:none}#timer .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 18px;align-items:center;padding:0}
-#timer .n{font:700 76px/.85 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;min-width:1.6em}
-#timer button{white-space:nowrap;padding:0 12px;box-shadow:inset 0 0 0 1.5px var(--on)}#timer.go{--c:#181818!important;--on:#fff!important}
-@media(max-width:560px){#timer .row{grid-column:1/-1}#timer .row button{flex:1}#timer .wrap{grid-template-columns:auto minmax(0,1fr)}}
+/* workout parts */
+.plan,.warm,.part,.ask,.rv{max-width:760px}
+.plan{list-style:none;margin:16px 0 26px;padding:0}
+.plan li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1.5px solid var(--line)}
+.plan i,.num{font:700 18px/30px "Barlow Condensed",sans-serif;width:30px;height:30px;border-radius:50%;text-align:center;background:var(--ink);color:var(--bg)}
+.plan span{color:var(--mut);font-size:15px}.plan .ok i,.num.did{background:var(--c);color:var(--on)}
+.warm{background:var(--soft);border-radius:14px;padding:18px 16px 6px}.warm h2,.part h2{font-size:32px}
+.ban0{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:12px;margin-bottom:12px}.ban0 .pic{width:84px;background:var(--bg)}
+.tick{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:6px;align-items:center;border-top:1.5px solid var(--line);min-height:56px}.tick.on b{color:var(--mut);text-decoration:line-through}
+.ck{width:32px;height:32px;min-height:0;padding:0;border-radius:8px;box-shadow:inset 0 0 0 2px var(--mut);position:relative;margin-left:2px}.ck::after{content:"";position:absolute;inset:-8px}
+.ck svg,.ex>.big svg{width:70%;display:none;margin:auto}.ck[aria-pressed=true] svg,.ex>.big[aria-pressed=true] svg{display:block}
+.ck[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+.play{display:inline-flex;gap:8px;align-items:center;padding:0 14px;background:var(--ink);color:var(--bg);white-space:nowrap}.play svg{width:13px}
+.part{border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 2px var(--line)}
+.ban{padding:16px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;align-items:center}.ban>svg{width:44px}.ban p{grid-column:1/-1}
+.circ{box-shadow:inset 0 0 0 3px var(--c)}.circ .ban{background:var(--c);color:var(--on)}.one .ban{border-bottom:2px solid var(--line)}
+.rounds{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin-top:10px}
+.rounds span{text-align:center;padding:7px 2px;border-radius:7px;font-weight:700;box-shadow:inset 0 0 0 2px #fff9}.rounds .now{background:#fff;color:var(--c)}.rounds .was{background:#0004;box-shadow:none}
+.ex{display:grid;grid-template-columns:30px 84px minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:14px 16px;position:relative}.ex+.ex{border-top:1.5px solid var(--line)}
+.ex .pic{width:84px}.ex h3{font-size:22px}.cue{color:var(--mut);font-size:15px}
+.circ .ex::before{content:"";position:absolute;left:29px;top:0;bottom:0;width:4px;background:var(--c)}.circ .ban+.ex::before{top:50%}.circ .num{background:var(--c);color:var(--on);position:relative}
+.ex>.big{width:56px;height:56px;padding:0;border-radius:50%;box-shadow:inset 0 0 0 3px var(--mut)}.ex>.big[aria-pressed=true]{background:var(--c);color:var(--on);box-shadow:none}
+.ex .act{grid-column:2/-1}.ex p.act{display:block}.act{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sets{grid-column:2/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 4px;margin-top:4px}.sw{display:grid;justify-items:center;align-content:start;gap:4px}
+.set{width:48px;height:48px;padding:0;border-radius:50%;box-shadow:inset 0 0 0 2px var(--mut);font-size:18px}.set[aria-pressed=true]{background:var(--c);color:var(--on);box-shadow:none}
+.wt{padding:0 12px;margin-top:4px;border-radius:8px;box-shadow:inset 0 0 0 2px var(--mut);background:var(--bg)}.wt.diff{background:var(--ink);color:var(--bg);box-shadow:none}.sw .wt{padding:0 4px;min-width:62px;font-size:15px;margin:0}
+.ex :disabled{opacity:.75}
+.back{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:center;padding:14px 16px;background:#1f5eff;color:#fff;font-weight:700}.back svg{width:30px}
+.moves{padding:4px 16px 16px}.moves>div:not(.act,.flowpic){display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1.5px solid var(--line)}
+.flowpic{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0}.rs{color:light-dark(#1747c4,#8fb0ff);font-weight:700}.moves .rs .num{background:#1f5eff;color:#fff}.moves .act{margin-top:12px}
+.moves>.play,.moves>.line{width:100%;justify-content:center;margin-top:12px;min-height:54px;font-size:18px}.moves>.play{background:var(--c);color:var(--on)}
+.ask{margin-top:36px}.ask form{display:grid;gap:12px;margin-top:12px}.kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kinds button{padding:0 6px;font-size:15px}.kinds [aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+@media(max-width:350px){.ex{grid-template-columns:30px minmax(0,1fr) auto}.ex>.pic{display:none}.ex>div[style]{grid-column:2/-1!important}}
+/* parent review */
+.rv section{margin-bottom:44px}.rv h2{font-size:34px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}.rv h2 span{font:700 16px Barlow,sans-serif;color:var(--mut)}
+.rv article{border-top:1.5px solid var(--line);padding:16px 0;display:grid;gap:6px;justify-items:start;overflow-wrap:anywhere}.rv section>p+article{margin-top:14px}.rv h3{font-size:24px}
+.who{font-weight:700;padding:3px 10px;border-radius:6px;background:var(--c);color:var(--on)}.yes{background:var(--ink);color:var(--bg)}
+.chg{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;width:100%}.chg div{display:flex;align-items:center;gap:10px}.chg b{font-size:18px}.chg button{width:44px;padding:0;font-size:22px}
+.yn{display:grid;grid-template-columns:2fr 1fr;gap:8px;width:100%;margin-top:4px}.dec,.send{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;flex-wrap:wrap;background:var(--soft);border-radius:8px;padding:6px 6px 6px 14px;min-height:56px}.send{padding:14px}
+.rv .au{grid-template-columns:66px minmax(0,1fr) auto;gap:12px;align-items:center}.rules{background:var(--soft);border-radius:12px;padding:16px;margin-top:14px}.rules ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+/* weight sheet */
+#sh{border:0;padding:0;margin:auto auto 0;width:100%;max-width:640px;border-radius:18px 18px 0 0;background:var(--bg);color:var(--ink)}#sh::backdrop{background:#000a}
+#sh form{padding:22px 16px calc(20px + env(safe-area-inset-bottom));display:grid;gap:12px}#sh h2{font-size:32px}#sh .btn{min-height:56px;font-size:18px}
+.step5{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 2.2fr repeat(2,minmax(0,1fr));gap:6px}.step5 button{box-shadow:inset 0 0 0 2px var(--mut);padding:0;min-height:64px}.step5 label{position:relative;display:block}
+.step5 input{height:64px;border:2px solid var(--ink);font:700 40px "Barlow Condensed",sans-serif;text-align:center;padding:0 26px 0 4px}.step5 span{position:absolute;right:9px;bottom:12px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* timer: always at the bottom of a workout */
+body.bar main{padding-bottom:230px}
+#timer{--ready:#ffd21f;--go:#2fe06a;--rest:#1f5eff;position:fixed;inset:auto 0 0;z-index:5;background:#111;color:#fff;border-top:2px solid var(--bg);padding:12px 0 calc(12px + env(safe-area-inset-bottom));line-height:1.4}#timer[hidden]{display:none}
+#timer[data-k=ready],#timer[data-k=switch],#timer[data-k=done]{background:var(--ready);color:#111}#timer[data-k=go]{background:var(--go);color:#06230f}#timer[data-k=rest]{background:var(--rest)}#timer.hot{background:#fff!important;color:#111!important}
+#timer :focus-visible{outline-color:currentColor}#timer .w{max-width:760px;margin:auto;padding-inline:16px;width:100%}
+.quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:8px}.quick button{box-shadow:inset 0 0 0 2px #fff;padding:0;font-size:18px;min-height:50px}
+.lab{display:flex;justify-content:space-between;align-items:center;font-weight:700}.lab button{min-height:32px;text-decoration:underline;padding:0}
+.run{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center}#timer .n{font:700 92px/.8 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;min-width:1.5em;padding:0;min-height:0;text-align:left}
+#timer .k{font:700 40px/1 "Barlow Condensed",sans-serif}.run p{line-height:1.25}.btns{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}.btns button{box-shadow:inset 0 0 0 2px currentColor;padding:0 4px;font-size:15px}
+.pr{grid-column:1/-1;height:8px;border-radius:4px;background:#0003;overflow:hidden;margin-top:6px}.pr i{display:block;height:100%;background:currentColor}
+#timer.full{inset:0;display:grid;align-items:center;border:0}#timer.full .run{grid-template-columns:minmax(0,1fr);text-align:center;gap:18px}#timer.full .n{font-size:min(56vw,46vh);text-align:center}#timer.full .k{font-size:min(24vw,120px)}#timer.full p{font-size:22px}#timer.full .btns button{min-height:60px;font-size:17px}
 #pop{border:0;border-radius:14px;padding:0;max-width:min(92vw,460px);width:100%;background:var(--c);color:var(--on)}#pop::backdrop{background:#000a}
 #pop .in{padding:28px;display:grid;gap:14px;justify-items:start}#pop h2{font-size:48px}#pop .btn{background:var(--on);color:var(--c)}#pop .pic{width:100%}#pop .pic svg{color:var(--ink)}
 #toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:8px;font-weight:700;z-index:9;max-width:92vw}#toast:empty{display:none}
@@ -104,7 +146,8 @@ section{margin-bottom:36px}
 </head>
 <body>
 <div id="app"></div>
-<div id="timer" hidden></div>
+<div id="timer" role="region" aria-label="Timer" hidden></div>
+<dialog id="sh" aria-labelledby="shT"><form id="shF"><h2 id="shT"></h2><p id="shS"></p><div class="step5"><button type="button" data-b="-5">-5</button><button type="button" data-b="-2.5">-2.5</button><label><input id="shV" inputmode="decimal" autocomplete="off" aria-label="Weight in pounds"><span>lb</span></label><button type="button" data-b="2.5">+2.5</button><button type="button" data-b="5">+5</button></div><p id="shM" class="err" role="alert"></p><button class="btn">Save weight</button><div class="pair"><button type="button" class="line" id="shP">Use the plan</button><button type="button" class="line" id="shX">Cancel</button></div></form></dialog>
 <dialog id="pop"></dialog>
 <div id="toast" role="status"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -120,7 +163,7 @@ const firebaseConfig = {
   messagingSenderId: "918568066537",
   appId: "1:918568066537:web:3d9dd889fbb62d05103f78"
 };
-const BUILD = 'a23e5c0229';
+const BUILD = 'd888039ef4';
 const FIREBASE_VERSION = '13.5.1';
 
 /* ---------- DRILLS: name, type, coach's cue. Picture = images/<id>.png ---------- */
@@ -176,6 +219,7 @@ const DRILLS = {
   'bodyweight-squat':  ['Squat', 'str', 'Sit back like there is a chair behind you.'],
   'lateral-lunge':     ['Lateral lunge', 'str', 'Sit into one hip and keep the other leg straight.'],
   'dumbbell-rdl':      ['Dumbbell RDL', 'str', 'Push your hips back, keep your back flat, and slide the weights down your legs.'],
+  'bench-hamstring-curl': ['Bench hamstring curl', 'str', 'Lie on your back with your knees bent and both heels on the bench. Dig your heels in, pull your hips up, and lower slowly.'],
   'nordic-curl':       ['Band-assisted Nordic curl', 'str', 'Lower for 3 seconds and stay straight from knees to head.'],
   'hamstring-bridge':  ['Single-leg hamstring bridge', 'str', 'Dig your heel in, lift your hips, and squeeze for 2 seconds.'],
   'glute-bridge':      ['Banded glute bridge', 'str', 'Push your knees out and squeeze at the top.'],
@@ -216,11 +260,11 @@ const DRILLS = {
    options: lb + per + step (weight you can change in the parent dashboard), load (fixed text), max (weight limit)
             timer [work, rest, rounds] in seconds, rest (seconds between sets), log (what to write down)
             opt (OK to skip when short on time), pp (parent present), lift (drops a set in week 4), heavy (4 x 4 in week 3),
-            list (warm-up steps), steps ([name, seconds] list that one timer walks through),
+            list (warm-up or cool-down steps; one that ends in a time gets its own timer), img (show another drill's picture); plan option gap = seconds to switch between timed moves (3 if left out), steps ([name, seconds] list that one timer walks through),
             hold (seconds for a timed set), next (what the rest timer says), name (rename the drill for this day) */
 const PLANS = {
   lenny: {
-    nick: 'Lenny', age: 14, base: 250, bonus: 150, max: 1000, order: ['A', 'B', 'C'], minutes: '45-50 min',
+    nick: 'Lenny', age: 14, base: 250, bonus: 150, max: 1000, order: ['A', 'B', 'C'], minutes: '45-50 min', gap: 5,
     days: {
       A: { t: 'Squat, pull and rotation', d: [
         ['warmup-strength', 1, '7 minutes', { list: ['Jump rope, 1 min', "World's greatest stretch, 3 per side", '90/90 hip switch, 5 per side', 'Ankle knee-to-wall rock, 8 per side', 'Band pull-aparts, 15', 'Scap push-ups, 8'] }],
@@ -233,7 +277,7 @@ const PLANS = {
         ['pallof-press', 3, '10 per side, 3-sec hold', { load: 'Black band', rest: 45 }],
         ['landmine-rotation', 2, '10 per side', { load: 'Bar plus 5 lb plate', rest: 45, pp: 1 }],
         ['dead-bug', 2, '12 per side', { load: 'Bodyweight', rest: 30, opt: 1 }],
-        ['squat-hold-rotation', 2, '30-sec hold, then 8 open-books per side', { timer: [30, 20, 2] }]
+        ['squat-hold-rotation', 1, '3 minutes', { list: ['Deep squat hold, 30 sec', 'Open-books, 8 per side', 'Deep squat hold again, 30 sec', 'Open-books again, 8 per side'] }]
       ] },
       B: { t: 'Speed, power and upper pull', d: [
         ['warmup-speed', 1, '8 minutes', { list: ['A-march, 2 x 15 m', 'A-skip, 2 x 15 m', '90/90 hip switch, 5 per side', 'Hip circles, 5 per side', 'Pogo hops, 15', 'Build-up runs, 3 x 20 yd'] }],
@@ -247,7 +291,7 @@ const PLANS = {
         ['one-arm-row', 3, '8 per arm', { lb: 35, per: 'one dumbbell', step: 'db', rest: 60, lift: 1 }],
         ['face-pull', 2, '15 reps', { load: 'Black band', rest: 30 }],
         ['bike-sprint', 6, '10 sec hard, 50 sec easy', { timer: [10, 50, 6], log: 'Top rpm', opt: 1 }],
-        ['hip-flexor-wall-slide', 1, '30 sec per side, then 10 wall slides', { timer: [30, 10, 2] }]
+        ['hip-flexor-wall-slide', 1, '2 minutes', { list: ['Hip flexor stretch, left, 30 sec', 'Hip flexor stretch, right, 30 sec', 'Wall slides, 10'] }]
       ] },
       C: { t: 'Hinge, hamstrings and lateral strength', d: [
         ['warmup-speed', 1, '8 minutes', { list: ['A-march, 2 x 15 m', 'A-skip, 2 x 15 m', '90/90 hip switch, 5 per side', 'Hip circles, 5 per side', 'Pogo hops, 15', 'Build-up runs, 3 x 20 yd'] }],
@@ -260,7 +304,7 @@ const PLANS = {
         ['nordic-curl', 2, '4 reps, 3-sec lowering', { load: 'Band assist', rest: 90, pp: 1 }],
         ['hamstring-bridge', 2, '10 per leg', { load: 'Heel on bench', rest: 45 }],
         ['side-plank', 2, '35 sec per side', { timer: [35, 15, 4], opt: 1 }],
-        ['hamstring-adductor', 1, '30 sec per side, then 30-sec rock-back', { timer: [30, 10, 3] }]
+        ['hamstring-adductor', 1, '2 minutes', { list: ['Hamstring stretch, left, 30 sec', 'Hamstring stretch, right, 30 sec', 'Rock-back, 30 sec'] }]
       ] },
       D: { t: 'Mobility and arm care', extra: 1, base: 100, minutes: '30 min, easy effort', d: [
         ['hip-switch', 2, '6 per side'], ['worlds-greatest', 2, '4 per side'], ['cossack-squat', 2, '6 per side, 2-sec pause'],
@@ -285,16 +329,16 @@ const PLANS = {
         ['curve-sprint', 4, '20 yards, 2 each way', { rest: 90 }], ['run-intervals', 6, '20 sec run, 40 sec walk', { timer: [20, 40, 6] }],
         ['shuttle-10', 4, '10 sec hard, 50 sec easy', { timer: [10, 50, 4], opt: 1 }]
       ] },
-      V: { t: 'Vacation workout', trip: 1, minutes: '30 min', note: 'You need dumbbells, a bench and some open space. For the six strength drills, do one set of each in order, rest, then start again. Do three rounds. No matching dumbbell? Go lighter.', d: [
+      V: { t: 'Vacation workout', trip: 1, minutes: '30 min', note: 'You need dumbbells, a bench and some open space. No matching dumbbell? Go lighter, then tap the weight and enter what you used.', d: [
         ['warmup-strength', 1, '5 minutes', { list: ["Light jog or jumping jacks, 60 sec", "Bodyweight squats, 15", "Alternating reverse lunges, 10 total", "Arm circles, 10 forward and 10 back", "High knees, 30 sec", "Lateral shuffles, 30 sec", "Inchworms, 5"] }],
         ['goblet-squat', 3, '12 reps', { lb: 35, per: 'one dumbbell', step: 'db' }],
         ['push-up', 3, '15 reps', { load: 'Hands on the floor', log: 'Reps each set' }],
-        ['bent-over-row', 3, '12 reps', { lb: 20, per: 'per hand', step: 'db' }],
-        ['dumbbell-rdl', 3, '12 reps', { lb: 30, per: 'per hand', step: 'db' }],
-        ['reverse-lunge', 3, '10 total', { lb: 15, per: 'per hand', step: 'db' }],
+        ['bent-over-row', 3, '12 reps', { lb: 25, per: 'per hand', step: 'db' }],
+        ['dumbbell-rdl', 3, '12 reps', { lb: 40, per: 'per hand', step: 'db' }],
+        ['reverse-lunge', 3, '10 total', { lb: 30, per: 'per hand', step: 'db' }],
         ['plank', 3, '30 sec', { load: 'Bodyweight', hold: 30, rest: 60, next: 'Next: back to goblet squats' }],
         ['conditioning-circuit', 3, 'about 2 minutes', { load: 'Carry 35 lb per hand', steps: [['Shuttle runs', 30], ['Squat jumps', 15], ['Mountain climbers', 30], ['Farmer carry', 30], ['Rest', 35]] }],
-        ['core-finisher', 1, '6 moves, 30 sec each', { steps: [['Dead bugs', 30], ['Side plank, left', 30], ['Side plank, right', 30], ['Glute bridges', 30], ['Bird dogs', 30], ['Stretch and recover', 30]] }]
+        ['core-finisher', 1, '6 moves, 30 sec each', { img: 'dead-bug', steps: [['Dead bugs', 30], ['Side plank, left', 30], ['Side plank, right', 30], ['Russian twists', 30], ['Crunches', 30], ['Stretch and recover', 30]] }]
       ] }
     }
   },
@@ -305,7 +349,7 @@ const PLANS = {
         ['warmup-strength', 1, '4 minutes', { list: ['Jump rope, 1 min', "World's greatest stretch, 3 per side", 'Glute bridges, 10', 'Lateral shuffle, 2 x 10 yd'] }],
         ['goblet-squat', 3, '10 reps', { lb: 10, per: 'one dumbbell', step: 'db', max: 15, rest: 30 }],
         ['trx-row', 3, '10 reps', { load: 'Bodyweight', rest: 30 }],
-        ['dumbbell-rdl', 3, '10 reps', { lb: 10, per: 'per hand', step: 'db', max: 15, rest: 30 }],
+        ['bench-hamstring-curl', 3, '10 reps', { load: 'Bodyweight', rest: 30 }],
         ['push-up', 3, '10 reps', { load: 'Hands on bench if needed', rest: 30, log: 'Reps each set' }],
         ['dead-bug', 3, '10 per side', { load: 'Bodyweight', rest: 30 }],
         ['shuttle-10', 4, '10 sec fast, 40 sec easy', { timer: [10, 40, 4] }]
@@ -328,12 +372,12 @@ const PLANS = {
         ['run-climbers', 1, '200 m run, then 20 mountain climbers'],
         ['easy-run', 1, '400 m easy', { log: 'Total time' }]
       ] },
-      V: { t: 'Vacation workout', trip: 1, minutes: '30 min', note: 'You need dumbbells, a bench and some open space. For the six strength drills, do one set of each in order, rest, then start again. Do three rounds. No matching dumbbell? Go lighter.', d: [
+      V: { t: 'Vacation workout', trip: 1, minutes: '30 min', note: 'You need dumbbells, a bench and some open space. No matching dumbbell? Go lighter, then tap the weight and enter what you used.', d: [
         ['warmup-strength', 1, '5 minutes', { list: ["Light jog or jumping jacks, 60 sec", "Bodyweight squats, 15", "Alternating reverse lunges, 10 total", "Arm circles, 10 forward and 10 back", "High knees, 30 sec", "Lateral shuffles, 30 sec", "Inchworms, 5"] }],
         ['goblet-squat', 3, '12 reps', { lb: 10, per: 'one dumbbell', step: 'db', max: 15 }],
         ['push-up', 3, '10 reps', { load: 'Hands on bench if needed', log: 'Reps each set' }],
         ['bent-over-row', 3, '12 reps', { lb: 10, per: 'per hand', step: 'db', max: 15 }],
-        ['dumbbell-rdl', 3, '12 reps', { lb: 10, per: 'per hand', step: 'db', max: 15 }],
+        ['bench-hamstring-curl', 3, '12 reps', { load: 'Bodyweight' }],
         ['reverse-lunge', 3, '10 total', { load: 'Bodyweight' }],
         ['plank', 3, '30 sec', { load: 'Bodyweight', hold: 30, rest: 60, next: 'Next: back to goblet squats' }],
         ['conditioning-circuit', 3, 'about 2 minutes', { load: 'Carry 15 lb per hand', steps: [['Shuttle runs', 30], ['Squat jumps', 15], ['Mountain climbers', 30], ['Farmer carry', 30], ['Rest', 35]] }],
@@ -354,7 +398,7 @@ const PLANS = {
         ['trx-row', 3, '10 reps', { rest: 30 }]
       ] },
       B: { t: 'Agility and strength', d: [
-        ['warmup-strength', 3, '30 sec of jump rope', { name: 'Jump rope warm-up', timer: [30, 20, 3] }],
+        ['warmup-strength', 1, '3 minutes, 20 sec rest between rounds', { name: 'Jump rope warm-up', list: ['Jump rope, round 1, 30 sec', 'Jump rope, round 2, 30 sec', 'Jump rope, round 3, 30 sec'] }],
         ['red-light', 5, '10 yards', { rest: 30 }],
         ['line-hops', 2, '10 side to side', { rest: 30 }],
         ['reaction-shuffle', 4, '10 sec', { timer: [10, 30, 4] }],
@@ -371,12 +415,12 @@ const PLANS = {
         ['run-push-ups', 1, '100 m run, then 10 push-ups'],
         ['easy-run', 1, '200 m easy', { log: 'Total time' }]
       ] },
-      V: { t: 'Vacation workout', trip: 1, minutes: '25 min', note: 'You need dumbbells, a bench and some open space. For the six strength drills, do one set of each in order, rest, then start again. Do two rounds. No matching dumbbell? Go lighter.', d: [
+      V: { t: 'Vacation workout', trip: 1, minutes: '25 min', note: 'You need dumbbells, a bench and some open space. No matching dumbbell? Go lighter, then tap the weight and enter what you used.', d: [
         ['warmup-strength', 1, '5 minutes', { list: ["Light jog or jumping jacks, 60 sec", "Bodyweight squats, 10", "Alternating reverse lunges, 8 total", "Arm circles, 10 forward and 10 back", "High knees, 30 sec", "Lateral shuffles, 30 sec", "Inchworms, 3"] }],
-        ['goblet-squat', 2, '10 reps', { load: 'One 5 to 8 lb dumbbell, or no weight' }],
+        ['goblet-squat', 2, '10 reps', { lb: 10, per: 'one dumbbell', step: 'db' }],
         ['push-up', 2, '8 reps', { load: 'Hands on bench' }],
-        ['bent-over-row', 2, '10 reps', { load: '5 lb per hand' }],
-        ['dumbbell-rdl', 2, '10 reps', { load: '5 lb per hand' }],
+        ['bent-over-row', 2, '10 reps', { lb: 8, per: 'per hand', step: 'db' }],
+        ['bench-hamstring-curl', 2, '10 reps', { load: 'Bodyweight' }],
         ['reverse-lunge', 2, '8 total', { load: 'Bodyweight' }],
         ['plank', 2, '20 sec', { load: 'Bodyweight', hold: 20, rest: 60, next: 'Next: back to goblet squats' }],
         ['conditioning-circuit', 2, 'about 2 minutes', { load: 'Carry 5 to 8 lb per hand', steps: [['Shuttle runs', 20], ['Squat jumps', 10], ['Mountain climbers', 20], ['Farmer carry', 20], ['Rest', 40]] }],
@@ -385,7 +429,7 @@ const PLANS = {
     }
   }
 };
-const LEVELS = [['Rookie', 0], ['Grinder', 10], ['Contender', 25], ['Beast', 50], ['Elite', 80], ['Legend', 115], ['GOAT', 150]];
+const LEVELS = [['Rookie', 0], ['Grinder', 10], ['Contender', 20], ['Beast', 50], ['Elite', 75], ['Legend', 100], ['GOAT', 150]];
 const BADGES = [3, 6, 12, 24, 48];
 
 /* ---------- HELPERS ---------- */
@@ -541,14 +585,67 @@ const blockWeek = () => { const w = Math.round((day0(monday(today())) - day0(mon
 /* ---------- PLAN FOR A DAY, with weights and week changes applied ---------- */
 const STEPS = { db: [2.5, 5, 7.5, 10, 12.5, 15, 17.5, 20, 22.5, 25, 30, 35, 40, 45, 50, 52.5], kb: [30, 35, 40], ball: [10, 15], bar: Array.from({ length: 42 }, (_, i) => 45 + i * 5) };
 const nextLoad = (o, lb, up) => { const l = STEPS[o.step].filter(x => !o.max || x <= o.max); return up ? l.find(x => x > lb) ?? lb : l.findLast(x => x < lb) ?? lb; };
-function drills(k, D) {
+/* A drill's weight and amount can move three ways: a parent sets it (tune), a rating moves it one step, or a parent says yes to a bigger change.
+   The rating steps are worked out from the saved workouts each time, so every device agrees and nothing extra has to sync. */
+const AMOUNT = /^(\d+)(?:-(\d+))? (reps|per side|per arm|per leg|total|sec)\b/;
+const inSec = o => !!o.steps || AMOUNT.exec(o.reps)?.[3] === 'sec';
+const canAdd = (o, id) => !!o.steps || (['str', 'core', 'arm'].includes(DRILLS[id][1]) && AMOUNT.test(o.reps));
+const more = (o, add) => {                       // the same drill with a few more or fewer reps or seconds
+  if (!add) return o;
+  if (o.steps) { const steps = o.steps.map(([t, n]) => [t, t === 'Rest' ? n : Math.max(5, n + add)]); return { ...o, steps, reps: o.reps.replace(/\d+(?= sec)/, n => Math.max(5, +n + add)) }; }
+  const m = AMOUNT.exec(o.reps), up = n => Math.max(1, +n + add);
+  return { ...o, reps: o.reps.replace(m[0], up(m[1]) + (m[2] ? '-' + up(m[2]) : '') + ' ' + m[3]), ...(o.hold ? { hold: up(o.hold) } : {}), ...(o.timer && m[3] === 'sec' ? { timer: [up(o.timer[0]), ...o.timer.slice(1)] } : {}) };
+};
+const amount = (o, add) => { const x = more(o, add); return x.steps ? Math.max(...x.steps.filter(z => z[0] !== 'Rest').map(z => z[1])) + ' sec a move' : AMOUNT.exec(x.reps)[0]; };
+const wt = (s, d, j) => { const z = s?.w?.[d.id] || {}; for (let i = j; i >= 0; i--) if (z['x' + i] != null) return z['x' + i]; return s?.lb?.[d.id] ?? d.lb; };   // what he typed, else his last set, else the plan
+function tuned(k, D, o, id, sets, until = today()) {
+  const key = D + '-' + id, kd = kidData(k), t = kd.tune?.[key] || {}, set = settings(), log = [];
+  let lb = o.lb ? Number(t.lb ?? kd.loads?.[key] ?? o.lb) : null, add = t.add || 0;
+  for (const [date, s] of Object.entries(sessions(k)).sort((a, b) => a[0] < b[0] ? -1 : 1)) {
+    if (!s.fin || s.day !== D || date >= until || s.fin <= (t.ts || 0) || !s.done?.[id]) continue;
+    const f = s.feel?.[id], c = s.clean?.[id], ez = f === 'easy' || f === 'way', big = f === 'way' || f === 'max', dir = f === 'hard' || f === 'max' || (c === 0 && !ez) ? -1 : ez && (lb ? c === 1 : c !== 0) ? 1 : 0;
+    if (!dir) continue;
+    const it = { k, D, id, key, date, eid: date + '_' + key, why: [f && FEEL[f], c === 1 ? 'all clean' : c === 0 ? 'got sloppy' : ''].filter(Boolean).join(', ') };
+    const free = { step: o.step }, used = lb ? wt(s, { id, lb }, sets - 1) : 0, top = lb && nextLoad(free, lb, 1) === lb;
+    if (lb && !(top && dir > 0)) {
+      const to = dir > 0 ? Math.min(nextLoad(free, used, 1), nextLoad(free, lb, 1)) : used > lb ? lb : nextLoad(free, big ? nextLoad(free, lb, 0) : lb, 0);
+      if (dir > 0 ? to <= lb : to >= lb) continue;       // he already worked lighter or heavier than planned
+      Object.assign(it, { lb: to, add, from: lb + ' lb', to: to + ' lb', over: !!o.max && to > o.max });
+    } else {
+      if (!canAdd(o, id)) continue;
+      const sec = inSec(o), n = add + dir * (sec ? 5 : 2) * (big ? 2 : 1), low = o.steps ? 10 : Number(AMOUNT.exec(o.reps)[1]);
+      if (n > (o.steps ? 15 : sec ? 30 : 6) || (dir < 0 && low + n < (sec ? 10 : 4) && !o.steps) || (o.steps && n < -10)) continue;
+      Object.assign(it, { lb, add: n, from: amount(o, add), to: amount(o, n) });
+    }
+    it.waits = !!(o.pp || o.step === 'bar' || (k === 'pj' && it.lb !== lb) || it.over || set.auto === false || s.fin < (set.autoFrom || 0));
+    it.off = !!kd.noauto?.[it.eid];
+    if (!it.waits && !it.off) { lb = it.lb; add = it.add; }
+    log.push(it);
+  }
+  return { lb, add, log };
+}
+function drills(k, D, until) {
   return PLANS[k].days[D].d.map(([id, sets, reps, o = {}]) => {
-    const lb = o.lb ? Number(kidData(k).loads?.[D + '-' + id] ?? o.lb) : null, wk = blockWeek();
+    const { lb, add, log: hist } = tuned(k, D, { ...o, reps }, id, sets, until), wk = blockWeek();
+    o = more({ ...o, reps }, add); reps = o.reps;
     if (k === 'lenny' && o.heavy && wk === 3) reps = '4 reps, a little heavier';
     if (k === 'lenny' && o.lift && wk === 4) sets = Math.max(1, sets - 1);
-    return { ...o, id, sets, reps, lb, name: o.name || DRILLS[id][0], cat: DRILLS[id][1], cue: DRILLS[id][2], text: lb ? `${lb} lb ${o.per}` : o.load || '' };
+    return { ...o, id, sets, reps, lb, add, hist, name: o.name || DRILLS[id][0], cat: DRILLS[id][1], cue: DRILLS[id][2], text: lb ? `${lb} lb ${o.per}` : o.load || '' };
   });
 }
+/* A day in parts: warm-up and cool-down lists, circuits, timed flows, and drills done one at a time. */
+function parts(k, D, list) {
+  const out = [], one = PLANS[k].days[D].trip ? 'circ' : 'one';
+  for (const d of list) {
+    if (d.list) out.push({ type: 'warm', t: out.length ? 'Cool-down' : 'Warm-up', sum: d.reps.split(',')[0], ex: [d] });
+    else if (d.steps) out.push({ type: 'flow', t: d.name, sum: d.sets > 1 ? d.sets + ' rounds' : '1 time through', ex: [d] });
+    else if (out.at(-1)?.type === one) out.at(-1).ex.push(d); else out.push({ type: one, t: one === 'circ' ? 'Strength circuit' : 'One exercise at a time', ex: [d] });
+  }
+  for (const p of out) if (p.type === 'circ') { p.rounds = p.ex[0].sets; p.rest = Math.max(...p.ex.map(d => d.rest || 0)); p.sum = p.rounds + ' rounds'; } else if (p.type === 'one') p.sum = plural(p.ex.length, 'exercise');
+  return out;
+}
+const roundOf = (p, s) => Math.min(p.rounds, Math.min(...p.ex.map(d => s?.sets?.[d.id] || 0)) + 1);
+const FEEL = { way: 'Way too easy', easy: 'Too easy', ok: 'Just right', hard: 'Too hard', max: 'Way too hard' };
 const dayList = k => [...(k === 'lenny' ? (kidData(k).team ? ['R1', 'R2', 'D'] : ['A', 'B', 'C', 'D']) : PLANS[k].order), 'V'];   // V = vacation, picked by hand and never suggested
 const isExtra = (k, D) => !!PLANS[k].days[D].extra && !kidData(k).team;
 const dayName = D => ({ R1: 'Run 1', R2: 'Run 2', V: 'Vacation' })[D] || 'Day ' + D;
@@ -569,9 +666,10 @@ const ICON = {
 };
 const icon = c => `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ICON[c]}</svg>`;
 // images/<id>.webp is the moving picture and images/<id>.png is the still one. Add either file and it shows up, no code change needed.
+const STANDIN = { 'bench-hamstring-curl': 'hamstring-bridge' }, lent = new Set();   // a close picture to use until a drill has its own
 const still = new Set(), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const pic = d => missing.has(d.id) ? icon(d.cat) : `<img src="images/${d.id}.${calm || still.has(d.id) ? 'png' : 'webp'}" alt="${esc(d.name)}" data-pic="${d.id}" data-cat="${d.cat}" loading="lazy">`;
-addEventListener('error', e => { const i = e.target, id = i?.dataset?.pic; if (!id) return; if (i.src.endsWith('.webp')) { still.add(id); i.src = `images/${id}.png`; return; } missing.add(id); i.outerHTML = icon(i.dataset.cat); }, true);
+const pic = d => missing.has(d.id) ? icon(d.cat) : `<img src="images/${lent.has(d.id) ? STANDIN[d.id] : d.id}.${calm || (still.has(d.id) && !lent.has(d.id)) ? 'png' : 'webp'}" alt="${esc(d.name)}" data-pic="${d.id}" data-cat="${d.cat}" loading="lazy">`;
+addEventListener('error', e => { const i = e.target, id = i?.dataset?.pic; if (!id) return; if (i.src.endsWith('.webp')) { still.add(id); i.src = `images/${id}.png`; return; } if (STANDIN[id] && !lent.has(id)) { lent.add(id); i.src = `images/${STANDIN[id]}.${calm ? 'png' : 'webp'}`; return; } missing.add(id); i.outerHTML = icon(i.dataset.cat); }, true);
 function plateArt(part) {
   const c = 2 * Math.PI * 88;
   return `<svg class="plate" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="106" fill="#0003"/><circle cx="110" cy="110" r="100" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="4"/><circle cx="110" cy="110" r="88" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="9"/><circle cx="110" cy="110" r="88" fill="none" stroke="currentColor" stroke-width="9" stroke-dasharray="${c * part} ${c}" transform="rotate(-90 110 110)"/><circle cx="110" cy="110" r="58" fill="#0002"/>${[0, 120, 240].map(a => `<rect x="84" y="36" width="52" height="15" rx="7.5" fill="#0005" transform="rotate(${a} 110 110)"/>`).join('')}<circle cx="110" cy="110" r="30" fill="#d9d9d6"/><circle cx="110" cy="110" r="23" fill="#a3a3a0"/><circle cx="110" cy="110" r="15" fill="#2a2a2a"/></svg>`;
@@ -589,7 +687,7 @@ function barbell(done, n) {
 }
 
 /* ---------- SCREENS ---------- */
-let V = { kid: null, tab: 'work', day: null, ptab: 'home', open: false, cash: null, arm: null, msg: '' };
+let V = { kid: null, tab: 'work', day: null, ptab: 'rev', adj: {}, did: {}, open: false, cash: null, arm: null, msg: '' };
 const status = () => mode === 'local' ? 'On this device only' : net === 'blocked' ? 'Sync blocked' : net === 'on' && !queue.length ? 'Synced' : net === 'on' ? 'Saving' : 'Offline, saved here';
 const chip = () => document.querySelectorAll('.net').forEach(e => e.textContent = status());
 
@@ -616,32 +714,69 @@ function workout(k, D, list, s) {
   <h2 style="margin-top:14px">${esc(day.t)}</h2><p class="mut">${day.minutes || P.minutes}${k === 'lenny' && !day.team && !day.extra && !day.trip ? `. Week ${wk} of 4${wk === 4 ? ', the lighter week' : ''}` : ''}</p>
   ${paid ? '' : '<p class="note" style="margin-top:12px">You already have three workouts this week. This one counts for your level, but it earns no more XP.</p>'}
   ${day.note ? `<p class="note" style="margin-top:12px">${esc(day.note)}</p>` : ''}
-  <div class="list">${list.map(d => drillCard(k, d, s, each)).join('')}</div>
+  ${body(k, D, list, s, each)}
   <div class="fin">${s?.fin ? `<h2>Workout done</h2><p>${num(b.pay[today()])} XP earned today. Rest up and come back next training day.</p>` : `<div class="row"><button class="btn" id="finish" data-a="finish" ${s && !must ? '' : 'disabled'}>Finish workout</button><span>${must ? plural(must, 'drill') + ' to go' : `Adds ${Math.round(.2 * base)} XP`}</span></div>
-  ${s ? `<p style="margin-top:14px"><button class="line sm" id="clear" data-a="clear">${V.arm === 'clear' ? 'Tap again to clear today' : "Clear today's workout"}</button></p>` : ''}`}</div>${commentBox(k)}`;
+  ${s ? `<p style="margin-top:14px"><button class="line sm" id="clear" data-a="clear">${V.arm === 'clear' ? 'Tap again to clear today' : "Clear today's workout"}</button></p>` : ''}`}</div>${askBox(k, D, list)}`;
 }
-const FEEL = { easy: 'Too easy', ok: 'Just right', hard: 'Too hard' };
 const ABOUT = { workout: 'The workout', app: 'The app' };
 const comments = k => Object.entries(kidData(k).comments || {}).sort((a, b) => b[1].ts - a[1].ts);
-function commentBox(k) {
-  const P = PLANS[k], w = V.about || 'workout';
-  return `<section style="margin:36px 0 0;max-width:640px"><h2>Leave a comment</h2><p class="mut">Say what to change. Want more or fewer reps? Different weights? Something in the app that bugs you?</p>
-  <form id="commentform" data-k="${k}" style="display:grid;gap:12px;margin-top:12px"><div class="choice"><span>About</span>${Object.entries(ABOUT).map(([v, t]) => `<button type="button" class="line" id="ab-${v}" data-a="about" data-v="${v}" aria-pressed="${v === w}">${t}</button>`).join('')}</div>
-  <label>Comment<textarea id="ctext" rows="3" maxlength="500"></textarea></label><button class="btn" style="justify-self:start">Send comment</button></form>
-  ${comments(k).slice(0, 5).map(([, c]) => `<div class="it"><span>${esc(c.text)}<br><span class="sm mut">${nice(c.date)}, ${(ABOUT[c.about] || 'comment').toLowerCase()}</span></span><b class="sm">${c.seen ? 'Read' : 'Sent'}</b></div>`).join('')}</section>`;
+const KIND = { up: 'More weight', down: 'Less weight', more: 'More reps or time', less: 'Fewer reps or time', swap: 'Swap exercise', app: 'App idea' };
+function askBox(k, D, list) {
+  const w = V.kind || 'up', fit = list.filter(d => d.cat !== 'mob' || !d.list), says = c => c.kind ? (c.st === 'y' ? (c.build ? 'On the build list' : 'Approved') : c.st === 'n' ? 'Not this time' : 'Waiting') : c.seen ? 'Read' : 'Sent';
+  return `<section class="ask"><h2>Ask for a change</h2><p class="mut">Pick what you want changed. A parent decides.</p>
+  <form id="commentform" data-k="${k}"><div class="kinds">${Object.entries(KIND).map(([v, t]) => `<button type="button" class="line" id="kd-${v}" data-a="kind" data-v="${v}" aria-pressed="${v === w}">${t}</button>`).join('')}</div>
+  ${w === 'app' ? '' : `<label>Exercise<select id="qx" data-pick="1">${fit.map(d => `<option value="${d.id}" ${d.id === V.pick ? 'selected' : ''}>${esc(d.name)}</option>`).join('')}</select></label>`}
+  <label>${w === 'app' ? 'Your idea' : w === 'swap' ? 'Swap it for what, and why' : 'How much, or why'}<textarea id="ctext" rows="2" maxlength="300"></textarea></label><button class="btn" style="justify-self:start">Send</button></form>
+  ${comments(k).slice(0, 6).map(([, c]) => `<div class="it"><span>${c.kind ? `<b>${KIND[c.kind] || 'Change'}${c.drill ? ', ' + esc(drillName(c.drill)) : ''}</b><br>` : ''}${esc(c.text)}<br><span class="sm mut">${nice(c.date)}</span></span><b class="sm">${says(c)}</b></div>`).join('')}</section>`;
 }
-const shown = (k, D, list, s, each) => `<div class="days">${dayList(k).map(x => `<button class="line" id="day-${x}" data-a="day" data-d="${x}" aria-pressed="${x === D}" ${s && x !== D ? 'disabled' : ''}>${dayName(x)}</button>`).join('')}</div><h2 style="margin-top:14px">${esc(PLANS[k].days[D].t)}</h2><div class="list">${list.map(d => drillCard(k, d, s, each)).join('')}</div>`;
-function drillCard(k, d, s, each) {
-  const n = s?.sets?.[d.id] || 0, done = !!s?.done?.[d.id], off = s?.fin || !can(k) ? 'disabled' : '', cl = s?.clean?.[d.id], last = lastEntry(k, d.id, 'note');
-  return `<article class="dr"><button class="pic" id="pic-${d.id}" data-a="look" data-d="${d.id}" data-n="${esc(d.name)}" aria-label="See ${esc(d.name)} bigger">${pic(d)}</button>
-  <div><h3>${esc(d.name)}<small>${done ? 'Done' : '+' + each + ' XP'}</small></h3><p>${esc(d.cue)}</p><p class="rx">${d.sets > 1 ? plural(d.sets, d.timer || d.steps ? 'round' : 'set') + ' of ' : ''}${esc(d.reps)}${d.text ? '. ' + esc(d.text) : ''}</p>
-  ${d.pp ? '<span class="tag pp">Parent present</span>' : ''}${d.opt ? '<span class="tag">OK to skip if short on time</span>' : ''}</div>
-  ${d.list || d.steps ? `<ul>${(d.list || d.steps.map(([t, n]) => `${t}, ${n} sec`)).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-  <div class="act">${Array.from({ length: d.sets }, (_, i) => `<button class="set ${i < n ? 'on' : ''}" id="s-${d.id}-${i}" data-a="set" data-d="${d.id}" data-i="${i}" aria-pressed="${i < n}" aria-label="${esc(d.name)}, ${d.timer || d.steps ? 'round' : 'set'} ${i + 1}" ${off}>${i + 1}</button>`).join('')}
-  ${(d.timer || d.steps || d.hold) && !off ? `<button class="btn" id="t-${d.id}" data-a="timer" data-d="${d.id}">Start timer</button>` : ''}
-  ${d.log && (can(k) || s?.note?.[d.id]) ? `<span class="log"><input id="n-${d.id}" data-log="${d.id}" maxlength="60" placeholder="${esc(d.log)}" aria-label="${esc(d.name + ': ' + d.log)}" value="${esc(s?.note?.[d.id])}" ${off}>${last ? `<span class="sm mut">Last time: ${esc(last[1].note[d.id])}</span>` : ''}</span>` : ''}</div>
-  ${done && d.cat !== 'mob' && (can(k) || s?.feel?.[d.id]) ? `<div class="act choice"><span class="sm">It felt</span>${Object.entries(FEEL).map(([v, t]) => `<button class="line" id="f-${d.id}-${v}" data-a="feel" data-d="${d.id}" data-v="${v}" aria-pressed="${s?.feel?.[d.id] === v}" ${can(k) ? '' : 'disabled'}>${t}</button>`).join('')}</div>` : ''}
-  ${d.lb && done ? `<div class="act choice"><span class="sm">How were the reps?</span>${[[1, 'All clean'], [0, 'Got sloppy']].map(([v, t]) => `<button class="line" id="c-${d.id}-${v}" data-a="clean" data-d="${d.id}" data-v="${v}" aria-pressed="${cl === v}" ${off}>${t}</button>`).join('')}</div>` : ''}</article>`;
+const drillName = id => DRILLS[id]?.[0] || id;
+const shown = (k, D, list, s, each) => `<div class="days">${dayList(k).map(x => `<button class="line" id="day-${x}" data-a="day" data-d="${x}" aria-pressed="${x === D}" ${s && x !== D ? 'disabled' : ''}>${dayName(x)}</button>`).join('')}</div><h2 style="margin-top:14px">${esc(PLANS[k].days[D].t)}</h2>${body(k, D, list, s, each)}`;
+const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 13 5 5L20 6"/></svg>', TRI = '<svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0v14l12-7z"/></svg>';
+const thick = d => `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const LOOP = thick('<path d="M8 22a16 16 0 0 1 28-9l4 4M40 7v10H30M40 26a16 16 0 0 1-28 9l-4-4M8 41V31h10"/>'), DOWN = thick('<path d="M24 6v34M12 29l12 12 12-12"/>'), CLOCK = thick('<circle cx="24" cy="27" r="16"/><path d="M24 18v9l6 4M18 5h12"/>');
+const clockText = s => s > 59 ? Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') : s + ' sec';
+const timed = x => { const m = /^(.*), (\d+) (sec|min)$/.exec(x); return m ? [m[1], m[2] * (m[3] === 'min' ? 60 : 1)] : [x]; };   // 'High knees, 30 sec' gets a 30-second timer
+const photo = x => { const d = x.img ? { id: x.img, name: DRILLS[x.img][0], cat: DRILLS[x.img][1] } : x; return `<button class="pic" id="pic-${d.id}" data-a="look" data-d="${d.id}" data-n="${esc(d.name)}" aria-label="See ${esc(d.name)} bigger">${pic(d)}</button>`; };
+function body(k, D, list, s, each) {
+  const ps = parts(k, D, list), off = s?.fin || !can(k) ? 'disabled' : '', fin = p => p.ex.every(d => s?.done?.[d.id]);
+  return `<ol class="plan">${ps.map((p, i) => `<li class="${fin(p) ? 'ok' : ''}"><i>${i + 1}</i><b>${esc(p.t)}</b><span>${fin(p) ? 'Done' : `${p.sum}, ${p.ex.length * each} XP`}</span></li>`).join('')}</ol>${ps.map((p, i) => PART[p.type](p, k, s, off, i)).join('')}`;
+}
+const PART = {
+  warm(p, k, s, off) {
+    const d = p.ex[0], all = s?.done?.[d.id];
+    return `<section class="warm" id="part-${d.id}"><div class="ban0"><div><h2>${p.t}</h2><p>Do each one once, in order. ${p.t === 'Warm-up' ? 'Keep moving.' : 'Slow and easy.'}</p><p class="mut sm">${esc(d.reps)}</p></div>${photo(d)}</div>
+    ${d.list.map((x, i) => { const [t, n] = timed(x), on = all || !!s?.tick?.[d.id]?.['x' + i]; return `<div class="tick ${on ? 'on' : ''}"><button class="ck" id="k-${d.id}-${i}" data-a="tick" data-d="${d.id}" data-i="${i}" aria-pressed="${on}" aria-label="${esc(t)} done" ${off}>${TICK}</button><b>${esc(t)}</b>${n && !off ? `<button class="play" id="p-${d.id}-${i}" data-a="play" data-d="${d.id}" data-i="${i}" aria-label="Start ${esc(t)}, ${clockText(n)}">${TRI}${clockText(n)}</button>` : n ? `<span>${clockText(n)}</span>` : ''}</div>`; }).join('')}</section>`;
+  },
+  circ(p, k, s, off, i) {
+    const r = roundOf(p, s), end = p.ex.every(d => s?.done?.[d.id]);
+    return `<section class="part circ" id="part-${i}"><div class="ban">${LOOP}<h2>${p.t}</h2><p>${end ? `All ${p.rounds} rounds done. Nice work.` : 'Do 1 set of each exercise, top to bottom, without stopping. Then rest and start the next round.'}</p><div class="rounds">${Array.from({ length: p.rounds }, (_, j) => `<span class="${end || j + 1 < r ? 'was' : j + 1 === r ? 'now' : ''}">${end || j + 1 < r ? 'Done' : 'Round ' + (j + 1)}</span>`).join('')}</div></div>
+    ${p.ex.map((d, j) => { const on = (s?.sets?.[d.id] || 0) >= r, was = r > 1 ? wt(s, d, r - 2) : null;
+      return `<div class="ex"><span class="num">${j + 1}</span>${photo(d)}<div><h3>${esc(d.name)}</h3><p class="rx">${esc(d.reps)}${d.lb ? '' : d.text ? '. ' + esc(d.text) : ''}</p>${d.lb ? (end ? `<p>${Array.from({ length: d.sets }, (_, x) => wt(s, d, x)).join(', ')} lb</p>` : chipW(s, d, r - 1, 'round ' + r, off)) + `<p class="cue">${[d.per, end ? '' : was != null ? 'last round: ' + was + ' lb' : wt(s, d, 0) !== d.lb ? 'plan: ' + d.lb + ' lb' : ''].filter(Boolean).join(', ')}</p>` : ''}</div>
+      <button class="big" id="b-${d.id}" data-a="big" data-d="${d.id}" aria-pressed="${on}" aria-label="${esc(d.name)}, round ${r} done" ${off}>${TICK}</button><p class="cue act">${esc(d.cue)}</p>${d.hold && !end && !off ? `<div class="act"><button class="play" id="t-${d.id}" data-a="timer" data-d="${d.id}">${TRI}Start ${d.hold} sec</button></div>` : ''}${extras(k, d, s, off)}</div>`; }).join('')}
+    <div class="back">${LOOP}<span>${end ? 'Circuit finished' : r < p.rounds ? `Rest ${p.rest} sec, then back to 1 for round ${r + 1}` : 'Last round. Move on when you finish.'}</span></div></section>`;
+  },
+  flow(p, k, s, off) {
+    const d = p.ex[0], c = d.sets > 1, end = s?.done?.[d.id];
+    return `<section class="part ${c ? 'circ' : 'one'}" id="part-${d.id}"><div class="ban">${c ? LOOP : CLOCK}<h2>${esc(d.name)}</h2><p>${end ? 'Done. Nice work.' : c ? `Press start once. The timer calls every move and every rest for all ${d.sets} rounds, with ${gap(k)} seconds to switch between moves.` : `Press start once. Go through each move one time, with ${gap(k)} seconds to switch between them.`}</p></div>
+    <div class="moves"><div class="flowpic">${photo(d)}<p>${d.text ? `<b>${esc(d.text)}</b><br>` : ''}<span class="mut">${esc(d.cue)}</span></p></div>${d.steps.map(([t, n], i) => `<div class="${t === 'Rest' ? 'rs' : ''}"><span class="num">${i + 1}</span><b>${esc(t)}</b><span>${n} sec</span></div>`).join('')}
+    ${off ? '' : `<button class="play" id="t-${d.id}" data-a="timer" data-d="${d.id}">${TRI}${end ? 'Do it again' : c ? `Start all ${d.sets} rounds` : 'Start'}</button><button class="line" id="m-${d.id}" data-a="flowdone" data-d="${d.id}" aria-pressed="${!!end}">${end ? 'Mark as not done' : 'Mark as done'}</button>`}${extras(k, d, s, off)}</div></section>`;
+  },
+  one(p, k, s, off, i) {
+    return `<section class="part one" id="part-${i}"><div class="ban">${DOWN}<h2>${p.t}</h2><p>Finish every set of an exercise before you move to the next one. The rest timer starts when you tap a set.</p></div>
+    ${p.ex.map((d, j) => { const n = s?.sets?.[d.id] || 0, w = d.timer ? 'round' : 'set';
+      return `<div class="ex"><span class="num ${s?.done?.[d.id] ? 'did' : ''}">${j + 1}</span>${photo(d)}<div style="grid-column:3/-1"><h3>${esc(d.name)}</h3><p class="rx">${d.sets > 1 ? plural(d.sets, w) + ' of ' : ''}${esc(d.reps)}${d.text ? '. ' + esc(d.text) : ''}</p><p class="cue">${esc(d.cue)}${d.rest && d.sets > 1 ? ` Rest ${d.rest} sec between sets.` : ''}</p>${d.pp ? '<span class="tag pp">Parent present</span>' : ''}${d.opt ? '<span class="tag">OK to skip if short on time</span>' : ''}</div>
+      <div class="sets">${Array.from({ length: d.sets }, (_, x) => `<div class="sw"><button class="set" id="s-${d.id}-${x}" data-a="set" data-d="${d.id}" data-i="${x}" aria-pressed="${x < n}" aria-label="${esc(d.name)}, ${w} ${x + 1}" ${off}>${x + 1}</button>${d.lb ? chipW(s, d, x, 'set ' + (x + 1), off) : ''}</div>`).join('')}</div>
+      ${d.timer && !off ? `<div class="act"><button class="play" id="t-${d.id}" data-a="timer" data-d="${d.id}">${TRI}Start timer</button></div>` : ''}${extras(k, d, s, off)}</div>`; }).join('')}</section>`;
+  }
+};
+const gap = k => PLANS[k].gap || 3;   // seconds to switch between timed moves
+const chipW = (s, d, j, l, off) => `<button class="wt ${wt(s, d, j) !== d.lb ? 'diff' : ''}" id="w-${d.id}-${j}" data-a="weight" data-d="${d.id}" data-j="${j}" aria-label="${esc(d.name)}, ${l}: ${wt(s, d, j)} pounds. Change" ${off}>${wt(s, d, j)} lb</button>`;
+/* what he logs and how it felt */
+function extras(k, d, s, off) {
+  const done = !!s?.done?.[d.id], cl = s?.clean?.[d.id], last = lastEntry(k, d.id, 'note'), ro = can(k) ? '' : 'disabled';
+  return `${d.log && (can(k) || s?.note?.[d.id]) ? `<div class="act"><span class="log"><input id="n-${d.id}" data-log="${d.id}" maxlength="60" placeholder="${esc(d.log)}" aria-label="${esc(d.name + ': ' + d.log)}" value="${esc(s?.note?.[d.id])}" ${off}>${last ? `<span class="sm mut">Last time: ${esc(last[1].note[d.id])}</span>` : ''}</span></div>` : ''}
+  ${done && d.cat !== 'mob' && (can(k) || s?.feel?.[d.id]) ? `<div class="act choice"><span class="sm">How did it feel?</span>${Object.entries(FEEL).map(([v, t]) => `<button class="line" id="f-${d.id}-${v}" data-a="feel" data-d="${d.id}" data-v="${v}" aria-pressed="${s?.feel?.[d.id] === v}" ${ro}>${t}</button>`).join('')}</div>` : ''}
+  ${d.lb && done && (can(k) || cl != null) ? `<div class="act choice"><span class="sm">How were the reps?</span>${[[1, 'All clean'], [0, 'Got sloppy']].map(([v, t]) => `<button class="line" id="c-${d.id}-${v}" data-a="clean" data-d="${d.id}" data-v="${v}" aria-pressed="${cl === v}" ${ro}>${t}</button>`).join('')}</div>` : ''}`;
 }
 function bankTab(k) {
   const b = bank(k), P = PLANS[k], set = settings(), max = Math.floor(b.free / set.rate), min = Math.max(1, Math.ceil(set.minXp / set.rate));
@@ -676,26 +811,54 @@ function parents() {
     <label>PIN<input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8"></label>${pin ? '' : '<label>PIN again<input id="pin2" type="password" inputmode="numeric" autocomplete="off" maxlength="8"></label>'}
     <p class="err" role="alert">${esc(V.msg)}</p><button class="btn">${pin ? 'Open' : 'Save PIN'}</button>
     ${pin && mode === 'cloud' ? '<button type="button" class="line" id="forgot" data-a="forgot">Forgot PIN</button>' : ''}</form>`}</div>`;
-  const tabs = [['home', 'Overview'], ['loads', 'Weights'], ['set', 'Settings']];
+  const left = asks().filter(x => !x.c.st).length + waiting().length + notes().length, tabs = [['rev', left ? `Review (${left})` : 'Review'], ['home', 'Overview'], ['loads', 'Weights'], ['set', 'Settings']];
   return `<div><header class="top"><div class="wrap"><h1>Parents</h1><div class="row"><span class="sm net">${status()}</span><button id="back" data-a="lock">Lock</button></div></div><div class="wrap tabs" style="display:flex">${tabs.map(([t, n]) => `<button role="tab" id="pt-${t}" data-a="ptab" data-t="${t}" aria-selected="${V.ptab === t}" style="box-shadow:none">${n}</button>`).join('')}</div></header>
-  <main class="wrap">${net === 'blocked' ? '<p class="note"><b>Firebase refused to sync.</b> Publish the security rules that came with the app, then <button class="line" id="retry" data-a="retry">Try again</button></p>' : ''}${mode === 'local' ? '<p class="note">This copy saves on this device only. Sign in on the hosted app to sync all devices.</p>' : ''}${V.ptab === 'home' ? overview() : V.ptab === 'loads' ? loads() : settingsTab()}</main></div>`;
+  <main class="wrap">${net === 'blocked' ? '<p class="note"><b>Firebase refused to sync.</b> Publish the security rules that came with the app, then <button class="line" id="retry" data-a="retry">Try again</button></p>' : ''}${mode === 'local' ? '<p class="note">This copy saves on this device only. Sign in on the hosted app to sync all devices.</p>' : ''}${V.ptab === 'rev' ? review() : V.ptab === 'home' ? overview() : V.ptab === 'loads' ? loads() : settingsTab()}</main></div>`;
+}
+/* ---------- REVIEW: what the boys asked for, and what their ratings changed ---------- */
+const asks = () => KIDS.flatMap(k => comments(k).filter(([id, c]) => c.kind && (!c.st || V.did[id] || (c.st === 'y' && c.build && !c.sent))).map(([id, c]) => ({ k, id, c }))).sort((a, b) => a.c.ts - b.c.ts);
+const notes = () => KIDS.flatMap(k => comments(k).filter(([, c]) => !c.kind && !c.seen).map(([id, c]) => ({ k, id, ...c }))).sort((a, b) => a.ts - b.ts);
+const everyDay = k => [...PLANS[k].order, ...(k === 'lenny' ? ['D', 'R1', 'R2'] : []), 'V'];
+const ratings = () => KIDS.flatMap(k => everyDay(k).flatMap(D => drills(k, D, '9999').flatMap(d => d.hist.map(x => ({ ...x, name: d.name, last: x === d.hist.at(-1) })))));
+const waiting = () => ratings().filter(x => x.waits && x.last && !x.off);
+const planOf = (k, D, id) => { const e = PLANS[k].days[D]?.d.find(x => x[0] === id); return e && { ...(e[3] || {}), reps: e[2] }; };
+/* what a request would change, or null when it needs building */
+function askPlan({ k, id, c }) {
+  const d = c.drill && PLANS[k].days[c.day] && drills(k, c.day, '9999').find(x => x.id === c.drill), o = d && planOf(k, c.day, c.drill); if (!d) return null;
+  const up = c.kind === 'up' || c.kind === 'more', said = Number(/(\d+(?:\.\d+)?)/.exec(c.text)?.[1]);
+  if (['up', 'down'].includes(c.kind) && d.lb) { const first = up === said > d.lb && said > 0 && said <= d.lb * 2 + 5 ? said : nextLoad({ step: o.step }, d.lb, up), lb = V.adj[id] ?? first; return { d, now: d.lb + ' lb', to: lb + ' lb', step: o.step === 'bar' ? 5 : lb < 25 ? (lb < 12 ? 1 : 2.5) : 5, v: lb, val: { lb, add: d.add }, unit: d.per, over: o.max && lb > o.max ? `His limit is ${o.max} lb.` : '' }; }
+  if (['more', 'less'].includes(c.kind) && canAdd(o, c.drill)) { const st = inSec(o) ? 5 : 2, add = V.adj[id] ?? d.add + (up ? st : -st); return { d, now: amount(o, d.add), to: amount(o, add), step: st, v: add, val: { ...(d.lb ? { lb: d.lb } : {}), add }, unit: '' }; }
+  return null;
+}
+const nick = k => `<span class="who ${k}">${PLANS[k].nick}</span>`;
+function review() {
+  const all = asks(), need = all.filter(x => x.c.kind !== 'app'), idea = all.filter(x => x.c.kind === 'app'), wait = waiting(), auto = ratings().filter(x => !x.waits).sort((a, b) => a.date < b.date ? 1 : -1).slice(0, 20), on = settings().auto !== false;
+  const list = all.filter(x => x.c.st === 'y' && x.c.build && !x.c.sent), open = a => a.filter(x => !x.c.st).length, n1 = open(need) + wait.length, n2 = open(idea), old = notes(), cash = KIDS.flatMap(k => Object.values(kidData(k).requests || {})).filter(r => r.status === 'pending').length;
+  const decide = ({ k, id, c }, build) => c.st ? `<div class="dec"><b>${c.st === 'n' ? 'Declined' : c.build ? 'On the build list' : 'Approved'}</b>${V.did[id] || c.build ? `<button class="line" id="un-${id}" data-a="unask" data-k="${k}" data-c="${id}">Undo</button>` : ''}</div>` : `<div class="yn"><button class="yes" id="y-${id}" data-a="ansask" data-k="${k}" data-c="${id}" data-v="y">${build ? 'Add to the build list' : 'Approve'}</button><button class="line" id="n-${id}" data-a="ansask" data-k="${k}" data-c="${id}" data-v="n">No</button></div>`;
+  const card = x => { const p = x.c.st ? null : askPlan(x); return `<article>${nick(x.k)}<h3>${x.c.kind === 'app' ? 'App idea' : `${KIND[x.c.kind] || 'Change'}: ${esc(drillName(x.c.drill))}`}</h3><p class="mut">${x.c.text ? 'He wrote: ' + esc(x.c.text) : ''} <span class="sm">${nice(x.c.date)}${x.c.day && x.c.kind !== 'app' ? ', ' + dayName(x.c.day) : ''}</span></p>${p ? `<div class="chg"><span>${p.now} now. Change to</span><div><button class="line" id="d-${x.id}" data-a="adj" data-c="${x.id}" data-v="${Math.max(p.val.lb && p.v === p.val.lb ? 1 : -20, p.v - p.step)}" aria-label="Lower">&minus;</button><b>${p.to}</b><button class="line" id="u-${x.id}" data-a="adj" data-c="${x.id}" data-v="${p.v + p.step}" aria-label="Higher">+</button></div></div>${p.over ? `<p class="err">${p.over}</p>` : ''}` : ''}${decide(x, !p)}</article>`; };
+  return `<div class="rv"><section><h2>Needs your OK <span>${n1 ? n1 + ' left' : 'all done'}</span></h2><p class="mut">Changes to weights and exercises. Approve one and his next workout uses it.</p>${cash ? `<p class="note" style="margin-top:12px">${plural(cash, 'cash-out or reward request')} waiting. <button class="line" id="tocash" data-a="ptab" data-t="home">Open</button></p>` : ''}
+  ${wait.map(x => `<article>${nick(x.k)}<h3>${esc(x.name)}</h3><p>${x.from} to <b>${x.to}</b></p><p class="mut">${esc(x.why)} on ${nice(x.date)}, ${dayName(x.D)}.${x.over ? ' This is over his weight limit.' : ''}</p><div class="yn"><button class="yes" id="wy-${x.eid}" data-a="okstep" data-k="${x.k}" data-e="${x.eid}">Approve</button><button class="line" id="wn-${x.eid}" data-a="nostep" data-k="${x.k}" data-e="${x.eid}">No</button></div></article>`).join('')}${need.map(card).join('')}</section>
+  ${old.length ? `<section><h2>Comments</h2>${old.map(c => `<div class="it ${c.k}"><span><b>${PLANS[c.k].nick}, about ${(ABOUT[c.about] || 'something').toLowerCase()}</b><br>${esc(c.text)}<br><span class="sm mut">${nice(c.date)}${c.day ? ', ' + dayName(c.day) : ''}</span></span><button class="line" id="seen-${c.id}" data-a="seen" data-k="${c.k}" data-c="${c.id}">Mark as read</button></div>`).join('')}</section>` : ''}
+  <section><h2>App ideas <span>${n2 ? n2 + ' left' : 'all done'}</span></h2><p class="mut">These need building, so nothing changes until Claude makes them.</p>${idea.map(card).join('')}
+  ${list.length ? `<div class="send"><b>${list.length} on the build list</b><span class="row"><button class="yes" id="copy" data-a="copylist">Copy the list for Claude</button><button class="line" id="sentlist" data-a="sentlist">${V.arm === 'sent' ? 'Tap again to clear' : 'Clear the list'}</button></span></div>` : ''}</section>
+  <section><h2>Changed automatically</h2><p class="mut">Based on how each workout was rated. A change starts with the next workout.</p><div class="it"><b>Automatic changes</b><button class="${on ? 'yes' : 'line'}" id="auto" data-a="auto" aria-pressed="${on}">${on ? 'On' : 'Off'}</button></div>${on ? '' : '<p>Off. Every change waits for your OK.</p>'}
+  ${auto.map(x => `<article class="au">${nick(x.k)}<div><h3>${esc(x.name)}</h3><p>${x.off ? `Stayed at ${x.from}` : `${x.from} to <b>${x.to}</b>`}</p><p class="mut sm">${esc(x.why)}, ${nice(x.date)}, ${dayName(x.D)}</p></div><button class="line" id="au-${x.eid}" data-a="undostep" data-k="${x.k}" data-e="${x.eid}">${x.off ? 'Redo' : 'Undo'}</button></article>`).join('') || '<p class="mut">Nothing yet.</p>'}
+  <div class="rules"><h3>How automatic changes work</h3><ul><li><b>Too easy with clean reps:</b> one small step up, such as the next dumbbell, 2 more reps or 5 more seconds.</li><li><b>Too hard or sloppy:</b> one step down.</li><li><b>Way too easy or way too hard:</b> two steps instead of one, but a weight never goes up more than one step at a time.</li><li><b>Just right:</b> stays the same.</li><li><b>Always waits for you:</b> barbell lifts, lifts that need a parent, PJ's weights, and anything over a boy's weight limit.</li><li><b>Never changes by itself:</b> sprints, jumps, runs and mobility.</li></ul></div></section></div>`;
 }
 function overview() {
   const pend = KIDS.flatMap(k => Object.entries(kidData(k).requests || {}).filter(x => x[1].status === 'pending').map(([id, r]) => ({ k, id, ...r }))).sort((a, b) => a.ts - b.ts);
-  const open = KIDS.flatMap(k => comments(k).filter(x => !x[1].seen).map(([id, c]) => ({ k, id, ...c }))).sort((a, b) => a.ts - b.ts);
-  return `<section><h2>Comments</h2>${open.map(c => `<div class="it ${c.k}"><span><b>${PLANS[c.k].nick}, about ${(ABOUT[c.about] || 'something').toLowerCase()}</b><br>${esc(c.text)}<br><span class="sm mut">${nice(c.date)}${c.day ? ', ' + dayName(c.day) : ''}</span></span><button class="line" id="seen-${c.id}" data-a="seen" data-k="${c.k}" data-c="${c.id}">Mark as read</button></div>`).join('') || '<p class="mut">No new comments.</p>'}</section>
-  <section><h2>Requests</h2>${pend.map(r => `<div class="it ${r.k}"><span><b>${PLANS[r.k].nick}: ${esc(r.label)}</b><br><span class="sm mut">${nice(r.date)}, ${num(r.xp)} XP</span></span><span class="row"><button class="btn" id="ok-${r.id}" data-a="decide" data-k="${r.k}" data-r="${r.id}" data-v="approved">Approve</button><button class="line" id="no-${r.id}" data-a="decide" data-k="${r.k}" data-r="${r.id}" data-v="declined">Decline</button></span></div>`).join('') || '<p class="mut">No requests waiting.</p>'}${pend.length ? '<p class="sm mut">Approving takes the XP out of the bank. You hand over the cash or reward yourself.</p>' : ''}</section>
+  return `<section><h2>Requests</h2>${pend.map(r => `<div class="it ${r.k}"><span><b>${PLANS[r.k].nick}: ${esc(r.label)}</b><br><span class="sm mut">${nice(r.date)}, ${num(r.xp)} XP</span></span><span class="row"><button class="btn" id="ok-${r.id}" data-a="decide" data-k="${r.k}" data-r="${r.id}" data-v="approved">Approve</button><button class="line" id="no-${r.id}" data-a="decide" data-k="${r.k}" data-r="${r.id}" data-v="declined">Decline</button></span></div>`).join('') || '<p class="mut">No requests waiting.</p>'}${pend.length ? '<p class="sm mut">Approving takes the XP out of the bank. You hand over the cash or reward yourself.</p>' : ''}</section>
   <div class="two">${KIDS.map(k => { const b = bank(k), l = level(k), s = Object.entries(sessions(k)).sort().reverse().slice(0, 6);
     return `<section class="${k}"><div class="boyhead"><h2>${PLANS[k].nick}</h2><b>${l.name}</b></div>
     <div class="it"><span>This week</span><b>${b.week.fin > 3 ? b.week.fin : b.week.fin + ' of 3'} workouts, ${num(b.week.total)} XP</b></div><div class="it"><span>Streak</span><b>${plural(streak(k), 'training day')}</b></div>
     <div class="it"><span>Balance</span><b>${num(b.balance)} XP, ${usd(b.balance / settings().rate)}</b></div><div class="it"><span>Paid out so far</span><b>${usd(b.paidOut)}</b></div>
-    <h3 style="margin-top:18px">Recent workouts</h3>${s.map(([d, x]) => `<div class="it"><span><b>${nice(d)}, ${dayName(x.day)}</b><br><span class="sm mut">${x.fin ? 'Finished' + (x.start ? ` in ${Math.max(1, Math.round((x.fin - x.start) / 6e4))} min` : '') : 'Not finished'}, ${doneCount(x)} of ${x.n} drills, ${num(b.pay[d])} XP${Object.entries(x.note || {}).map(([i, t]) => `<br>${esc(DRILLS[i]?.[0] || i)}: ${esc(t)}`).join('')}${['easy', 'hard'].map(v => { const l = Object.entries(x.feel || {}).filter(f => f[1] === v).map(f => DRILLS[f[0]]?.[0] || f[0]); return l.length ? `<br><b>${FEEL[v]}:</b> ${esc(l.join(', '))}` : ''; }).join('')}</span></span><button class="line sm" id="rm-${k}-${d}" data-a="remove" data-k="${k}" data-d="${d}">${V.arm === 'rm-' + k + d ? 'Tap again to remove' : 'Remove'}</button></div>`).join('') || '<p class="mut">No workouts yet.</p>'}
+    <h3 style="margin-top:18px">Recent workouts</h3>${s.map(([d, x]) => `<div class="it"><span><b>${nice(d)}, ${dayName(x.day)}</b><br><span class="sm mut">${x.fin ? 'Finished' + (x.start ? ` in ${Math.max(1, Math.round((x.fin - x.start) / 6e4))} min` : '') : 'Not finished'}, ${doneCount(x)} of ${x.n} drills, ${num(b.pay[d])} XP${Object.entries(x.note || {}).map(([i, t]) => `<br>${esc(DRILLS[i]?.[0] || i)}: ${esc(t)}`).join('')}${['way', 'easy', 'hard', 'max'].map(v => { const l = Object.entries(x.feel || {}).filter(f => f[1] === v).map(f => DRILLS[f[0]]?.[0] || f[0]); return l.length ? `<br><b>${FEEL[v]}:</b> ${esc(l.join(', '))}` : ''; }).join('')}</span></span><button class="line sm" id="rm-${k}-${d}" data-a="remove" data-k="${k}" data-d="${d}">${V.arm === 'rm-' + k + d ? 'Tap again to remove' : 'Remove'}</button></div>`).join('') || '<p class="mut">No workouts yet.</p>'}
     <form class="grid2" data-gift="${k}"><label>Bonus XP<input id="gx-${k}" inputmode="numeric" maxlength="5"></label><label>For<input id="gn-${k}" maxlength="60"></label><button class="btn">Give</button></form></section>`; }).join('')}</div>`;
 }
 function loads() {
-  return `<p style="margin-bottom:18px;max-width:64ch">Raise a weight only when every set last time was clean. Weights move in the steps your dumbbells and plates allow.</p><div class="two">${['lenny', 'oz'].map(k => `<section class="${k}"><div class="boyhead"><h2>${PLANS[k].nick}</h2></div>${[...PLANS[k].order, 'V'].map(D => { const list = drills(k, D).filter(d => d.lb); return list.length ? `<h3 style="margin:16px 0 4px">${dayName(D)}</h3>${list.map(d => {
-    const key = D + '-' + d.id, last = Object.entries(sessions(k)).filter(([, s]) => s.fin && s.day === D && s.lb?.[d.id]).sort().at(-1)?.[1], up = nextLoad(d, d.lb, 1), ready = last?.clean?.[d.id] === 1 && last.lb[d.id] === d.lb && up > d.lb;
-    return `<div class="it"><span><b>${esc(d.name)}</b><br><span class="sm mut">${last ? `Last: ${last.lb[d.id]} lb, ${last.clean?.[d.id] === 1 ? 'all clean' : last.clean?.[d.id] === 0 ? 'got sloppy' : 'not rated'}${last.feel?.[d.id] ? ', ' + FEEL[last.feel[d.id]].toLowerCase() : ''}` : 'Not done yet'}${ready ? `. <b style="color:var(--ink)">Ready for ${up} lb</b>` : ''}</span></span><span class="row" style="flex-wrap:nowrap"><button class="line" id="ld-${key}" data-a="load" data-k="${k}" data-key="${key}" data-v="${nextLoad(d, d.lb, 0)}" aria-label="Lower ${esc(d.name)}">&minus;</button><b style="min-width:62px;text-align:center">${d.lb} lb</b><button class="${ready ? 'btn' : 'line'}" id="lu-${key}" data-a="load" data-k="${k}" data-key="${key}" data-v="${up}" aria-label="Raise ${esc(d.name)}">+</button></span></div>`; }).join('')}` : ''; }).join('')}</section>`).join('')}</div>`;
+  return `<p style="margin-bottom:18px;max-width:64ch">These are the weights for each boy's next workout. Change one here and it replaces any automatic step.</p><div class="two">${KIDS.map(k => `<section class="${k}"><div class="boyhead"><h2>${PLANS[k].nick}</h2></div>${[...PLANS[k].order, 'V'].map(D => { const list = drills(k, D, '9999').filter(d => d.lb); return list.length ? `<h3 style="margin:16px 0 4px">${dayName(D)}</h3>${list.map(d => {
+    const key = D + '-' + d.id, last = Object.entries(sessions(k)).filter(([, s]) => s.fin && s.day === D && s.lb?.[d.id]).sort().at(-1)?.[1], used = last && Array.from({ length: last.sets?.[d.id] || d.sets }, (_, j) => wt(last, d, j));
+    return `<div class="it"><span><b>${esc(d.name)}</b><br><span class="sm mut">${last ? `Last: ${new Set(used).size > 1 ? used.join(', ') : used[0]} lb, ${last.clean?.[d.id] === 1 ? 'all clean' : last.clean?.[d.id] === 0 ? 'got sloppy' : 'not rated'}${last.feel?.[d.id] ? ', ' + FEEL[last.feel[d.id]].toLowerCase() : ''}` : 'Not done yet'}</span></span><span class="row" style="flex-wrap:nowrap"><button class="line" id="ld-${key}" data-a="load" data-k="${k}" data-key="${key}" data-n="${d.add}" data-v="${nextLoad(d, d.lb, 0)}" aria-label="Lower ${esc(d.name)}">&minus;</button><b style="min-width:62px;text-align:center">${d.lb} lb</b><button class="line" id="lu-${key}" data-a="load" data-k="${k}" data-key="${key}" data-n="${d.add}" data-v="${nextLoad(d, d.lb, 1)}" aria-label="Raise ${esc(d.name)}">+</button></span></div>`; }).join('')}` : ''; }).join('')}</section>`).join('')}</div>`;
 }
 function settingsTab() {
   const s = settings(), t = kidData('lenny').team;
@@ -706,6 +869,7 @@ function settingsTab() {
   <section class="lenny"><h2>Lenny's block</h2><div class="it"><span><b>Team lifting weeks</b><br><span class="sm mut">Swaps his lifting days for two run days plus mobility.</span></span><button class="${t ? 'btn' : 'line'}" id="team" data-a="team" aria-pressed="${!!t}">${t ? 'On' : 'Off'}</button></div>
   <label style="margin-top:10px">First Monday of the 4-week block<input id="start" type="date" value="${esc(s.start)}"></label><p class="sm mut" style="margin-top:6px">Now in week ${blockWeek()}. Week 3 is heavier and week 4 is lighter.</p></section>
   <section><h2>Boys' logins</h2>${mode === 'cloud' ? `<p class="mut">Each boy signs in on his own device. He can see his brothers' pages, but he can only change his own. Use 6 or more characters.</p>${KIDS.map(k => `<form class="grid2 ${k}" data-login="${k}" style="grid-template-columns:minmax(0,1fr) auto"><label>${PLANS[k].nick}: ${s.logins?.[k] ? 'new password' : 'password'}<input id="lp-${k}" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40"></label><button class="btn">${s.logins?.[k] ? 'Replace' : 'Create'}</button></form>`).join('')}<p class="sm mut" style="margin-top:8px">Replacing a password signs that boy out everywhere. His XP and workouts stay.</p>` : '<p class="mut">Sign in to sync first.</p>'}</section>
+  <section><h2>Phone alerts</h2><p class="mut">Emails you when a boy asks for something, or when a rating needs your OK.</p><form id="alertform" style="display:grid;gap:12px;margin-top:10px"><label>Google script address<input id="aurl" type="url" autocomplete="off" value="${esc(s.alert)}"></label><div class="row"><button class="btn">Save</button>${s.alert ? '<button type="button" class="line" id="atest" data-a="alerttest">Send a test</button>' : ''}</div></form></section>
   <section><h2>Parent PIN</h2><form id="newpin" style="display:grid;gap:12px;margin-top:10px"><label>New PIN, 4 to 8 digits<input id="np" type="password" inputmode="numeric" autocomplete="off" maxlength="8"></label><button class="btn">Change PIN</button></form></section>
   <section><h2>This device</h2><p style="margin:8px 0">${mode === 'cloud' ? `Signed in as ${esc(user?.email)}.${queue.length ? ` ${plural(queue.length, 'change')} still to sync.` : ''}` : 'Not signed in.'}</p>${mode === 'cloud' ? `<button class="line" id="signout" data-a="signout">${V.arm === 'out' ? (queue.length ? 'Unsynced changes will be lost. Tap again' : 'Tap again to sign out') : 'Sign out'}</button>` : fb ? '<button class="btn" id="tosignin" data-a="tosignin">Sign in to sync</button>' : ''}</section></div>`;
 }
@@ -726,38 +890,71 @@ function render(remote) {
   $('#app').innerHTML = mode === 'boot' ? '<div class="gate"><h1>Training</h1><p>Loading</p></div>' : mode === 'signin' ? signin() : V.kid === 'parents' ? parents() : V.kid ? kidScreen(V.kid) : home();
   for (const i in vals) { const e = document.getElementById(i); if (e && vals[i]) e.value = vals[i]; }
   if (id) document.getElementById(id)?.focus({ preventScroll: true });
+  if (!T && !flash) bar();
 }
 const view = () => [mode, V.who, V.kid, V.open, V.ptab, V.tab].join();
 document.addEventListener('focusout', () => setTimeout(() => dirty && render(true), 50));
 
 /* ---------- SOUND, TIMER, CONFETTI ---------- */
-let ac = null;
-function wake() { try { ac ??= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') ac.resume(); } catch {} }
-function beep(f = 660, len = .12, at = 0) { if (!ac || store.get('trainapp:mute')) return; const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at; o.frequency.value = f; o.type = 'square'; g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len); }
-let T = null, screenLock = null;
-function startTimer(name, phases, done) {
-  wake(); clearInterval(T?.iv);
-  T = { name, phases, i: 0, end: Date.now() + phases[0].s * 1000, said: null, done, iv: setInterval(tick, 150) };
-  navigator.wakeLock?.request('screen').then(l => T ? screenLock = l : l.release()).catch(() => {});
-  $('#timer').className = V.kid; $('#timer').hidden = false; drawTimer(); tick();
+let ac = null, bus = null;
+const VOL = .42, PITCH = .75;
+function wake() {
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
+  try {
+    if (!ac) {   // several tones pushed through a limiter, so they are loud without crackling
+      ac = new (window.AudioContext || window.webkitAudioContext)(); const k = ac.createDynamicsCompressor(), out = ac.createGain();
+      k.threshold.value = -10; k.ratio.value = 12; out.gain.value = VOL; bus = ac.createGain(); bus.gain.value = 2.2; bus.connect(k).connect(out).connect(ac.destination);
+    }
+    if (ac.state !== 'running') ac.resume();
+  } catch {}
 }
-function stopTimer() { clearInterval(T?.iv); T = null; $('#timer').hidden = true; screenLock?.release?.(); screenLock = null; }
-function drawTimer() {
-  const p = T.phases[T.i]; $('#timer').classList.toggle('go', p.k !== 'work');
-  $('#timer').innerHTML = `<div class="wrap"><div class="n" id="tn" role="timer"></div><div><h2>${p.t}</h2><p>${p.r != null || T.phases[T.i + 1]?.r != null ? `${p.r || ''}${T.phases[T.i + 1] ? 'Next: ' + T.phases[T.i + 1].t : 'Last one'}` : esc(T.name)}</p></div><div class="row"><button id="tp" data-a="tpause">${T.left ? 'Resume' : 'Pause'}</button><button id="ts" data-a="tskip">Skip</button><button id="tm" data-a="tmute">${store.get('trainapp:mute') ? 'Sound off' : 'Sound on'}</button><button id="tx" data-a="tstop">Close</button></div></div>`;
-  showTime();
+function note(f, at, len) {
+  if (!ac || store.get('trainapp:mute')) return;
+  const t = ac.currentTime + at, g = ac.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.5, t + .01); g.gain.setValueAtTime(.5, t + len * .75); g.gain.exponentialRampToValueAtTime(.0001, t + len); g.connect(bus);
+  for (const [m, w] of [[1, 'square'], [1.005, 'sawtooth'], [2, 'square']]) { const o = ac.createOscillator(); o.type = w; o.frequency.value = f * m * PITCH; o.connect(g); o.start(t); o.stop(t + len); }
 }
-const showTime = () => { const s = Math.max(0, Math.ceil((T.left ?? T.end - Date.now()) / 1000)); $('#tn').textContent = s > 99 ? Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') : s; return s; };
+const SND = { tick: () => note(880, 0, .16), go: () => note(1320, 0, .75), ready() {}, switch: () => { note(700, 0, .12); note(1050, .15, .2); }, rest: () => { note(620, 0, .28); note(415, .32, .55); }, done: () => [784, 988, 1175, 1568].forEach((f, i) => note(f, i * .16, i === 3 ? .7 : .15)) };
+/* The timer sits at the bottom of every workout. T = the running timer, a list of phases: k = ready | go | rest | switch. */
+const WORD = { ready: 'GET READY', go: 'GO', rest: 'REST', switch: 'SWITCH' };
+let T = null, screenLock = null, full = false, flash = 0;
+const left = () => Math.max(0, (T.left ?? T.end - Date.now()) / 1000);
+function startTimer(name, ph, done) {
+  wake(); clearInterval(T?.iv); clearTimeout(flash); flash = 0;
+  T = { name, ph, i: 0, end: Date.now() + ph[0].s * 1000, said: null, done, iv: setInterval(tick, 100) };
+  if (!screenLock) navigator.wakeLock?.request('screen').then(l => T ? screenLock = l : l.release()).catch(() => {});
+  SND[ph[0].k](); bar(); tick();
+}
+function stopTimer() { clearInterval(T?.iv); T = null; full = false; screenLock?.release?.(); screenLock = null; bar(); }
+function bar() {
+  const t = $('#timer'), k = V.kid, on = T || (PLANS[k] && V.tab === 'work' && can(k) && !sessions(k)[today()]?.fin && mode !== 'signin' && mode !== 'boot');
+  t.hidden = !on; document.body.classList.toggle('bar', !!on); if (!on) { t.innerHTML = ''; return; }
+  t.className = T && full ? 'full' : ''; t.dataset.k = T ? T.ph[T.i].k : '';
+  const a = document.activeElement, id = t.contains(a) ? a.id : '', loud = !store.get('trainapp:mute');
+  if (!T) t.innerHTML = `<div class="w"><div class="lab"><span>Quick timer, in seconds</span><button id="tm" data-a="tmute">Sound ${loud ? 'on' : 'off'}</button></div><div class="quick">${[20, 30, 45, 60, 90].map(s => `<button id="q${s}" data-a="quick" data-s="${s}" aria-label="Start ${s} seconds">${s}</button>`).join('')}</div></div>`;
+  else {
+    const p = T.ph[T.i], q = T.ph[T.i + 1], next = q && p.k !== 'switch' && q.t !== p.t ? (q.k === 'switch' ? T.ph[T.i + 2].t : q.t) : '';
+    t.innerHTML = `<div class="w run"><button class="n" id="tn" data-a="tfull" aria-label="Make the timer bigger or smaller"></button><div aria-live="polite"><p class="k">${T.left != null ? 'PAUSED' : WORD[p.k]}</p><p><b>${esc(p.t)}</b>${p.r ? '<br>' + esc(p.r) : ''}${next ? '<br>Next: ' + esc(next) : ''}</p></div><div class="pr"><i id="tb"></i></div><div class="btns"><button id="tp" data-a="tpause">${T.left != null ? 'Resume' : 'Pause'}</button><button id="ts" data-a="tskip">Skip</button><button id="tf" data-a="tfull">${full ? 'Smaller' : 'Bigger'}</button><button id="tx" data-a="tstop">Stop</button></div></div>`;
+    showTime();
+  }
+  if (id) document.getElementById(id)?.focus({ preventScroll: true });
+}
+const showTime = () => { const s = Math.ceil(left()); $('#tn').textContent = s > 99 ? clockText(s) : s; $('#tb').style.width = 100 * (1 - left() / T.ph[T.i].s) + '%'; return s; };
 function tick() {
-  if (!T || T.left) return;
-  const s = showTime();
-  if (s <= 3 && s > 0 && T.said !== s) { T.said = s; beep(520); }
+  if (!T || T.left != null) return;
   while (T && Date.now() >= T.end) nextPhase(T.end);
+  if (!T || T.left != null) return;
+  const s = showTime(), sw = T.ph[T.i].k === 'switch', hot = s <= 3 && s > 0;
+  $('#timer').classList.toggle('hot', hot && !sw && left() % 1 > .5);
+  if (hot && T.said !== s && !(sw && s === T.ph[T.i].s)) { T.said = s; SND.tick(); }
 }
 function nextPhase(from = Date.now()) {
   T.i++; T.said = null; T.left = null;
-  if (T.i >= T.phases.length) { const f = T.done; beep(880, .18); beep(1175, .35, .18); stopTimer(); f?.(); return; }
-  T.end = from + T.phases[T.i].s * 1000; beep(T.phases[T.i].k === 'work' ? 990 : 440, .35); drawTimer();
+  if (T.i < T.ph.length) { T.end = from + T.ph[T.i].s * 1000; if (T.end > Date.now()) SND[T.ph[T.i].k](); return bar(); }
+  const f = T.done, w = T.ph.at(-1).k === 'rest'; clearInterval(T.iv); T = null; full = false; screenLock?.release?.(); screenLock = null;
+  SND[w ? 'go' : 'done']();
+  const t = $('#timer'); t.className = ''; t.dataset.k = w ? 'go' : 'done'; t.innerHTML = `<div class="w"><p class="k">${w ? 'GO' : 'DONE'}</p></div>`;
+  flash = setTimeout(() => { flash = 0; if (!T) bar(); }, 1600);
+  f?.();
 }
 function confetti() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -781,12 +978,45 @@ function setSets(k, d, n) {
   s.sets = { ...s.sets, [d.id]: n }; s.done = { ...s.done };
   if (n >= d.sets) { s.done[d.id] = 1; if (d.lb) s.lb = { ...s.lb, [d.id]: d.lb }; } else delete s.done[d.id];
   put(sPath(k), s);
-  if (!was && s.done[d.id]) { wake(); beep(880); beep(1175, .16, .1); }
 }
+/* Emails the parent when something needs an OK. The address of the parent's own Google script is kept in the household data, never in this file. */
+const SCRIPT = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/;
+let mailing = false;
+async function mail() {
+  const url = settings().alert, list = store.get('trainapp:mail') || []; if (mailing || !list.length) return;
+  if (!SCRIPT.test(url || '')) return store.del('trainapp:mail');
+  mailing = true;
+  try { await fetch(url, { method: 'POST', mode: 'no-cors', body: list.join('\n') }); store.set('trainapp:mail', (store.get('trainapp:mail') || []).slice(list.length)); } catch {}   // offline: tried again later
+  mailing = false;
+}
+function tell(text) { if (!SCRIPT.test(settings().alert || '')) return; store.set('trainapp:mail', [...(store.get('trainapp:mail') || []), text].slice(-20)); mail(); }
+addEventListener('online', mail); setInterval(mail, 60000);
+const todays = (k, id) => { const D = ensure(k).day; return drills(k, D).find(x => x.id === id); };   // starts today's workout if needed
+const live = (k, d) => { const s = sessions(k)[today()]; return s && !s.fin && PLANS[k].days[s.day].d.some(x => x[0] === d.id); };
+const ready = (t, s = 5) => ({ k: 'ready', t, s });
+const setTune = (k, key, v) => put(`kids/${k}/tune/${key}`, { ...v, ts: Date.now() });
+function tickOff(k, d, i, on) {
+  const s = structuredClone(ensure(k)), cur = s.done?.[d.id] ? Object.fromEntries(d.list.map((_, j) => ['x' + j, 1])) : { ...s.tick?.[d.id] };
+  on || !cur['x' + i] ? cur['x' + i] = 1 : delete cur['x' + i];
+  s.tick = { ...s.tick, [d.id]: cur }; const all = d.list.every((_, j) => cur['x' + j]);
+  s.sets = { ...s.sets, [d.id]: all ? d.sets : 0 }; s.done = { ...s.done }; if (all) s.done[d.id] = 1; else delete s.done[d.id];
+  put(sPath(k), s);
+}
+/* weight for one set */
+let E = null;
+function sheet(k, d, j) {
+  E = { k, d, j }; $('#shT').textContent = d.name; $('#shS').textContent = `${PLANS[k].days[V.day].trip ? 'Round' : 'Set'} ${j + 1}. The plan is ${d.lb} lb ${d.per}.`;
+  $('#shV').value = wt(sessions(k)[today()], d, j); $('#shM').textContent = ''; $('#sh').className = k; $('#sh').showModal();
+}
+$('#sh').addEventListener('click', e => {
+  if (e.target.id === 'sh') return $('#sh').close(); const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.b) $('#shV').value = Math.max(0, Math.round(((parseFloat($('#shV').value) || 0) + +b.dataset.b) * 10) / 10);
+  if (b.id === 'shP') $('#shV').value = E.d.lb; if (b.id === 'shX') $('#sh').close();
+});
 const mine = fn => e => can(V.kid) && fn(e);
 const armed = (key, fn) => { if (V.arm === key) { V.arm = null; fn(); } else { V.arm = key; render(); setTimeout(() => { if (V.arm === key) { V.arm = null; render(true); } }, 4000); } };
-function ask(k, r) { put(`kids/${k}/requests/${uid()}`, { ...r, status: 'pending', ts: Date.now(), date: today() }); V.cash = null; toast('Request sent to your parents'); render(); }
-const go = (kid, o = {}) => { V = { ...V, day: null, cash: null, arm: null, msg: '', open: false, tab: 'work', ptab: 'home', ...o, kid }; try { history.replaceState(null, '', kid ? '#' + kid : '#home'); } catch {} render(); scrollTo(0, 0); };
+function ask(k, r) { put(`kids/${k}/requests/${uid()}`, { ...r, status: 'pending', ts: Date.now(), date: today() }); V.cash = null; tell(`${PLANS[k].nick} asked for: ${r.label}`); toast('Request sent to your parents'); render(); }
+const go = (kid, o = {}) => { V = { ...V, day: null, cash: null, arm: null, msg: '', open: false, tab: 'work', ptab: 'rev', adj: {}, did: {}, ...o, kid }; try { history.replaceState(null, '', kid ? '#' + kid : '#home'); } catch {} render(); scrollTo(0, 0); };
 const A = {
   home: () => { stopTimer(); go(null); }, parents: () => { if (mode === 'local' || role === 'parent') go('parents'); }, lock: () => go(null), kid: e => { wake(); go(e.k); }, tab: e => { V.tab = e.t; V.cash = null; render(); }, ptab: e => { V.ptab = e.t; render(); scrollTo(0, 0); },
   day: e => {
@@ -796,24 +1026,54 @@ const A = {
     Object.values(s.sets || {}).some(n => n > 0) || Object.keys(s.note || {}).length ? armed('day-' + e.d, swap) : swap();
   },
   set: e => {
-    const k = V.kid, D = ensure(k).day, d = drills(k, D).find(x => x.id === e.d), i = +e.i, n = sessions(k)[today()].sets?.[d.id] || 0, m = i + 1 === n ? i : i + 1;
+    const k = V.kid, d = todays(k, e.d), i = +e.i, n = sessions(k)[today()].sets?.[d.id] || 0, m = i + 1 === n ? i : i + 1;
     wake(); setSets(k, d, m);
-    if (m > n && m < d.sets && d.rest) startTimer(d.next || 'Next: ' + d.name + ', set ' + (m + 1), [{ t: 'Rest', s: d.rest, k: 'rest' }]);
-    else if (T && !d.timer && !d.steps) stopTimer();
+    if (m > n && m < d.sets && d.rest) startTimer(d.name, [{ k: 'rest', t: `Then set ${m + 1} of ${d.sets}`, s: d.rest, r: d.name }]);
+    else { if (T && !d.timer) stopTimer(); if (m > n && m >= d.sets) SND.done(); }
   },
+  big: e => {
+    const k = V.kid; ensure(k); const p = parts(k, V.day, drills(k, V.day)).find(x => x.type === 'circ' && x.ex.some(d => d.id === e.d)), s = sessions(k)[today()], r = roundOf(p, s), d = p.ex.find(x => x.id === e.d), on = (s.sets?.[d.id] || 0) < r;
+    wake(); setSets(k, d, on ? r : r - 1);
+    if (!on || !p.ex.every(x => (sessions(k)[today()].sets?.[x.id] || 0) >= r)) return;
+    if (r < p.rounds) startTimer('Rest', [{ k: 'rest', t: 'Rest up', s: p.rest || 60, r: `Then round ${r + 1}: ${p.ex[0].name}` }]); else SND.done();
+  },
+  tick: e => tickOff(V.kid, todays(V.kid, e.d), +e.i),
+  play: e => { const k = V.kid, d = todays(k, e.d), [t, n] = timed(d.list[e.i]); startTimer(t, [ready(t), { k: 'go', t, s: n }], () => { if (live(k, d)) tickOff(k, d, +e.i, true); }); },
+  flowdone: e => { const k = V.kid, d = todays(k, e.d), was = sessions(k)[today()].done?.[d.id]; stopTimer(); setSets(k, d, was ? 0 : d.sets); },
   timer: e => {
-    const k = V.kid, D = ensure(k).day, d = drills(k, D).find(x => x.id === e.d), ph = [{ t: 'Get ready', s: 5, k: 'rest' }];
-    if (d.hold) {   // times one set, marks it, then rests
-      ph.push({ t: 'Go', s: d.hold, k: 'work' });
-      return startTimer(d.name, ph, () => { const x = sessions(k)[today()]; if (!x || x.fin) return; const m = Math.min(d.sets, (x.sets?.[d.id] || 0) + 1); setSets(k, d, m); if (m < d.sets) startTimer(d.next, [{ t: 'Rest', s: d.rest, k: 'rest' }]); });
-    }
-    if (d.steps) for (let i = 1; i <= d.sets; i++) d.steps.forEach(([t, n], j) => { const rest = t === 'Rest'; if (!(rest && i === d.sets && j === d.steps.length - 1)) ph.push({ t, s: n, k: rest ? 'rest' : 'work', r: d.sets > 1 ? `Round ${i} of ${d.sets}. ` : '' }); });
-    const [w, r, n] = d.timer || [0, 0, 0];
-    for (let i = 1; i <= n; i++) { ph.push({ t: `Go, round ${i} of ${n}`, s: w, k: 'work' }); if (i < n) ph.push({ t: 'Easy', s: r, k: 'rest' }); }
-    startTimer(d.name, ph, () => { if (!sessions(k)[today()]?.fin) setSets(k, d, d.sets); });
+    const k = V.kid, d = todays(k, e.d);
+    if (d.hold) return startTimer(d.name, [ready(d.name), { k: 'go', t: d.name, s: d.hold }], () => { if (live(k, d) && $('#b-' + d.id)?.getAttribute('aria-pressed') === 'false') A.big({ d: d.id }); });
+    const ph = [ready(d.steps ? d.steps[0][0] : d.name)];
+    if (d.steps) for (let i = 1; i <= d.sets; i++) d.steps.forEach(([t, s], j) => {
+      const rest = t === 'Rest', r = d.sets > 1 ? `Round ${i} of ${d.sets}` : ''; if (rest && i === d.sets && j === d.steps.length - 1) return;
+      if (!rest && ph.at(-1).k === 'go') ph.push({ k: 'switch', t: 'Get set for: ' + t, s: gap(k), r });
+      ph.push({ k: rest ? 'rest' : 'go', t, s, r });
+    });
+    else { const [w, r, n] = d.timer; for (let i = 1; i <= n; i++) { ph.push({ k: 'go', t: d.name, s: w, r: `Round ${i} of ${n}` }); if (i < n) ph.push({ k: 'rest', t: 'Easy', s: r, r: `Then round ${i + 1} of ${n}` }); } }
+    startTimer(d.name, ph, () => { if (live(k, d)) setSets(k, d, d.sets); });
   },
+  quick: e => startTimer('Timer', [ready('Quick timer', 3), { k: 'go', t: 'Quick timer', s: +e.s }]),
+  weight: e => sheet(V.kid, todays(V.kid, e.d), +e.j),
   feel: e => { const p = `${sPath(V.kid)}/feel/${e.d}`; put(p, getIn(p) === e.v ? null : e.v); },
-  about: e => { V.about = e.v; render(); },
+  kind: e => { V.kind = e.v; render(); },
+  adj: e => { V.adj[e.c] = +e.v; render(); },
+  ansask: e => {
+    const c = kidData(e.k).comments[e.c], at = `kids/${e.k}/comments/${e.c}`, p = e.v === 'y' ? askPlan({ k: e.k, id: e.c, c }) : null, key = c.day + '-' + c.drill; V.did[e.c] = 1;
+    if (p) { put(at + '/was', kidData(e.k).tune?.[key] || 0); setTune(e.k, key, p.val); }
+    put(at, { ...kidData(e.k).comments[e.c], st: e.v, seen: 1, build: e.v === 'y' && !p ? 1 : null });
+  },
+  unask: e => { const c = kidData(e.k).comments[e.c]; if (c.was != null) put(`kids/${e.k}/tune/${c.day}-${c.drill}`, c.was || null); put(`kids/${e.k}/comments/${e.c}`, { ...c, st: null, seen: null, build: null, was: null }); },
+  copylist: () => { const t = "Please build these for the boys' training app:\n" + asks().filter(x => x.c.st === 'y' && x.c.build).map(x => `- ${PLANS[x.k].nick}, ${KIND[x.c.kind].toLowerCase()}${x.c.drill ? ` (${drillName(x.c.drill)}, ${dayName(x.c.day)})` : ''}: ${x.c.text}`).join('\n'); (navigator.clipboard?.writeText(t) || Promise.reject()).then(() => toast('Copied. Paste it to Claude.'), () => pop(`<h2>Copy this</h2><p style="white-space:pre-wrap;user-select:text">${esc(t)}</p>`)); },
+  sentlist: () => armed('sent', () => { for (const x of asks()) if (x.c.st === 'y' && x.c.build) put(`kids/${x.k}/comments/${x.id}/sent`, 1); }),
+  okstep: e => { const x = ratings().find(x => x.eid === e.e && x.k === e.k); if (x) setTune(x.k, x.key, { ...(x.lb ? { lb: x.lb } : {}), add: x.add }); toast('Approved'); },
+  nostep: e => { put(`kids/${e.k}/noauto/${e.e}`, 1); toast('Declined, nothing changes'); },
+  undostep: e => { const p = `kids/${e.k}/noauto/${e.e}`; put(p, getIn(p) ? null : 1); },
+  alerttest: () => { tell('This is a test from the training app.'); toast('Test sent. Check your email.'); },
+  auto: () => {
+    if (settings().auto === false) { put('settings/autoFrom', Date.now()); return put('settings/auto', null); }
+    for (const k of KIDS) for (const D of everyDay(k)) for (const d of drills(k, D, '9999')) if (d.hist.some(x => !x.waits && !x.off)) setTune(k, D + '-' + d.id, { ...(d.lb ? { lb: d.lb } : {}), add: d.add });   // keep what already changed
+    put('settings/auto', false);
+  },
   seen: e => put(`kids/${e.k}/comments/${e.c}/seen`, 1),
   clean: e => { const s = structuredClone(sessions(V.kid)[today()]); s.clean = { ...s.clean, [e.d]: +e.v }; put(sPath(V.kid), s); },
   finish: () => {
@@ -821,7 +1081,8 @@ const A = {
     put(sPath(k) + '/fin', Date.now());
     const l = level(k), st = streak(k), b = bank(k);
     for (const n of BADGES) if (st >= n && !kidData(k).badges?.['b' + n]) put(`kids/${k}/badges/b${n}`, today());
-    confetti(); [660, 880, 1100, 1320].forEach((f, i) => beep(f, .2, i * .12));
+    const w = waiting().filter(x => x.k === k && x.date === today()); if (w.length) tell(`${PLANS[k].nick} finished ${dayName(s.day)}. ${plural(w.length, 'weight change')} for you to review: ${w.map(x => `${x.name}, ${x.from} to ${x.to}`).join('; ')}`);
+    confetti(); SND.done();
     pop(`<h2>${l.i > before ? `New level: ${l.name}` : 'Workout done'}</h2><p style="font-size:20px">${num(b.pay[today()])} XP today${b.week.fin === 3 && s.kind !== 'extra' ? `, plus the ${PLANS[k].bonus} XP bonus for three workouts this week` : ''}. ${st > 1 ? plural(st, 'training day') + ' in a row.' : ''}</p>`);
   },
   clear: () => armed('clear', () => { stopTimer(); put(sPath(V.kid), null); }),
@@ -832,7 +1093,7 @@ const A = {
   reward: e => { const r = settings().rewards?.[e.r]; if (r && r.xp <= bank(V.kid).free) ask(V.kid, { kind: 'reward', xp: r.xp, usd: 0, label: r.name }); },
   decide: e => { put(`kids/${e.k}/requests/${e.r}/status`, e.v); toast(e.v === 'approved' ? 'Approved' : 'Declined, XP stays in the bank'); },
   remove: e => armed('rm-' + e.k + e.d, () => put(`kids/${e.k}/sessions/${e.d}`, null)),
-  load: e => put(`kids/${e.k}/loads/${e.key}`, +e.v),
+  load: e => setTune(e.k, e.key, { lb: +e.v, add: +e.n }),
   rmreward: e => put('settings/rewards/' + e.r, null),
   wday: e => { const s = new Set(schedule(e.k)), d = +e.d; s.has(d) ? s.delete(d) : s.add(d); if (!s.size) return toast('Keep at least one training day'); put('settings/days/' + e.k, [...s].join(',')); },
   team: () => put('kids/lenny/team', kidData('lenny').team ? null : true),
@@ -840,14 +1101,15 @@ const A = {
   tosignin: () => { store.del('trainapp:mode'); mode = 'signin'; S = {}; queue = []; go(null); }, who: e => { V.who = e.k; V.msg = ''; render(); }, local: () => { store.set('trainapp:mode', 'local'); load('local'); go(null); },
   retry: () => { net = 'off'; watch(); render(); },
   forgot: () => pop(`<h2>Reset the PIN</h2><p>Enter your household password.</p><form id="resetpin" style="display:grid;gap:12px;width:100%"><label>Household password<input id="rpw" type="password" autocomplete="current-password" style="color:var(--ink)"></label><button class="btn">Reset PIN</button></form>`),
-  tpause: () => { if (T.left) { T.end = Date.now() + T.left; T.left = null; } else T.left = Math.max(1, T.end - Date.now()); drawTimer(); },
-  tskip: () => nextPhase(), tstop: stopTimer, tmute: () => { store.set('trainapp:mute', !store.get('trainapp:mute')); drawTimer(); }
+  tpause: () => { if (T.left != null) { T.end = Date.now() + T.left; T.left = null; } else T.left = Math.max(1, T.end - Date.now()); bar(); },
+  tskip: () => nextPhase(), tstop: () => stopTimer(), tfull: () => { full = !full; bar(); }, tmute: () => { store.set('trainapp:mute', !store.get('trainapp:mute')); bar(); }
 };
-for (const n of ['set', 'timer', 'feel', 'clean', 'finish', 'clear', 'request', 'reward']) A[n] = mine(A[n]);
+for (const n of ['set', 'big', 'tick', 'play', 'flowdone', 'weight', 'timer', 'feel', 'clean', 'finish', 'clear', 'request', 'reward']) A[n] = mine(A[n]);
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) A[b.dataset.a]?.(b.dataset); });
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.dataset.log && can(V.kid)) { const v = t.value.trim(); ensure(V.kid); put(`${sPath(V.kid)}/note/${t.dataset.log}`, v || null); }
+  if (t.dataset.pick) V.pick = t.value;
   if (t.id === 'start' && /^\d{4}-\d\d-\d\d$/.test(t.value)) put('settings/start', monday(t.value));
 });
 const int = id => { const v = $('#' + id).value.replace(/[,\s]/g, ''); return /^\d+$/.test(v) ? +v : 0; };
@@ -869,9 +1131,13 @@ document.addEventListener('submit', async e => {
     }
   } else if (f.id === 'newpin') { const p = $('#np').value; if (!okPin(p)) return toast('Use 4 to 8 digits'); $('#np').value = ''; savePin(p); toast('PIN changed');
   } else if (f.id === 'moneyform') { const r = int('rate'), m = int('minxp'); if (!r) return toast('Enter how much XP equals $1'); put('settings/rate', r); put('settings/minXp', m); toast('Saved');
+  } else if (f.id === 'alertform') { const u = $('#aurl').value.trim(); if (u && !SCRIPT.test(u)) return toast('That is not a Google script address'); document.activeElement?.blur(); put('settings/alert', u || null); toast(u ? 'Alerts are on' : 'Alerts are off');
   } else if (f.id === 'rewardform') { const n = $('#rname').value.trim(), x = int('rxp'); if (!n || !x) return toast('Enter a name and an XP price'); $('#rname').value = $('#rxp').value = ''; put('settings/rewards/' + uid(), { name: n, xp: x });
   } else if (f.dataset.gift) { const k = f.dataset.gift, x = int('gx-' + k), n = $('#gn-' + k).value.trim(); if (!x) return toast('Enter an XP amount'); $('#gx-' + k).value = $('#gn-' + k).value = ''; put(`kids/${k}/gifts/${uid()}`, { xp: x, note: n, ts: Date.now(), date: today() }); toast(`${num(x)} XP added for ${PLANS[k].nick}`);
-  } else if (f.id === 'commentform') { const k = f.dataset.k, t = $('#ctext').value.trim(); if (!can(k)) return; if (!t) return toast('Write a comment first'); $('#ctext').value = ''; document.activeElement?.blur(); put(`kids/${k}/comments/${uid()}`, { about: V.about || 'workout', text: t, day: sessions(k)[today()]?.day || V.day, ts: Date.now(), date: today() }); toast('Comment sent to your parents');
+  } else if (f.id === 'shF') { const v = parseFloat($('#shV').value); if (!(v >= 0 && v <= 500)) return $('#shM').textContent = 'Enter a weight from 0 to 500.'; ensure(E.k); $('#sh').close(); put(`${sPath(E.k)}/w/${E.d.id}/x${E.j}`, v);
+  } else if (f.id === 'commentform') {
+    const k = f.dataset.k, t = $('#ctext').value.trim(), kind = V.kind || 'up', drill = $('#qx')?.value; if (!can(k)) return; if (!t && (kind === 'app' || kind === 'swap')) return toast('Write what you want first');
+    $('#ctext').value = ''; document.activeElement?.blur(); put(`kids/${k}/comments/${uid()}`, { kind, ...(kind === 'app' ? {} : { drill }), text: t, day: sessions(k)[today()]?.day || V.day, ts: Date.now(), date: today() }); tell(`${PLANS[k].nick} asked for a change. ${KIND[kind]}${drill ? ': ' + drillName(drill) : ''}${t ? '. He wrote: ' + t : ''}`); toast('Sent. A parent will see it.');
   } else if (f.dataset.login) {
     const k = f.dataset.login, pw = $('#lp-' + k).value.trim(), b = f.querySelector('.btn');
     if (pw.length < 6) return toast('Use 6 or more characters');
@@ -896,13 +1162,13 @@ document.addEventListener('submit', async e => {
 
 /* ---------- UPDATES: load a newer version of the app as soon as one is online ---------- */
 async function checkUpdate() {
-  if (!/^https?:$/.test(location.protocol) || T || $('#pop').open || document.activeElement?.matches?.('input, textarea')) return;
+  if (!/^https?:$/.test(location.protocol) || T || $('#pop').open || $('#sh').open || document.activeElement?.matches?.('input, textarea')) return;
   try {
     const r = await fetch(location.pathname, { cache: 'no-store' }), b = r.ok && (await r.text()).match(/const BUILD = '(\w+)'/)?.[1];
     if (!b || b === BUILD || sessionStorage.getItem('trainapp:tried') === b) return;
     sessionStorage.setItem('trainapp:tried', b);          // reload once per version, never in a loop
     await fetch(location.pathname, { cache: 'reload' });
-    if (!T && !$('#pop').open && !document.activeElement?.matches?.('input, textarea')) location.reload();
+    if (!T && !$('#pop').open && !$('#sh').open && !document.activeElement?.matches?.('input, textarea')) location.reload();
   } catch {}
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate(); });
