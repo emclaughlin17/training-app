@@ -155,6 +155,23 @@ body.bar main{padding-bottom:230px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.chips button{padding:0 12px}.chips [aria-pressed=true]{background:var(--c);color:var(--on);box-shadow:none}
 .shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;margin-top:14px}.shop article{background:var(--soft);border-radius:12px;padding:12px;display:grid;gap:8px;align-content:space-between}.shop svg{width:100%;height:92px;display:block}.shop button{width:100%;padding:0 8px}.shop .have{min-height:44px;display:grid;place-items:center;font-weight:700;color:var(--mut);text-align:center}
 @media(min-width:900px){.gym{grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:28px}.gym .room{margin:0;border-radius:12px;overflow:hidden;position:sticky;top:12px;align-self:start}}
+/* one exercise at a time */
+.startb{width:100%;max-width:760px;min-height:64px;font-size:22px;margin-top:16px}
+.focus{max-width:760px;margin:auto}.focus section{margin-bottom:18px}.dots{display:flex;gap:4px;margin-bottom:16px}.dots i{flex:1;height:8px;border-radius:4px;background:var(--line)}.dots .did{background:var(--c)}.dots .now{outline:2px solid var(--ink);outline-offset:2px}
+.nx{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}.nx button{min-height:60px;font-size:18px}
+.solo .ex{grid-template-columns:minmax(0,1fr);gap:12px}.solo .ex>*{grid-column:1/-1!important}.solo .num{display:none}.solo .ex .pic{display:grid!important;width:min(100%,170px);margin:auto}.solo h3{font-size:36px}.solo .rx{font-size:20px}.solo .cue{font-size:17px}.solo .set{width:64px;height:64px;font-size:24px}.solo .sets{gap:10px 4px}.solo .sw .wt{min-height:48px;font-size:17px}
+/* something hurts */
+.hurt{padding:0;min-height:44px;text-decoration:underline;color:light-dark(#a80f24,#ff9d9d)}.ache{display:block;background:light-dark(#fdeaea,#3b1a1d);border-radius:8px;padding:10px 12px}.ache button{margin-top:6px}
+#hurtform{display:grid;gap:12px;width:100%}.spots{display:flex;flex-wrap:wrap;gap:6px}.spots label{display:block}.spots input{position:absolute;opacity:0;width:1px;min-height:0;height:1px}.spots span{display:grid;place-items:center;min-height:44px;padding:0 12px;border-radius:8px;box-shadow:inset 0 0 0 2px #fff9}.spots :checked+span{background:#fff;color:#111;box-shadow:none}.spots :focus-visible+span{outline:3px solid #fff;outline-offset:2px}#pop{max-height:92dvh;overflow:auto}
+/* stats */
+.lvls,.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin-top:14px}.lvls span,.badges span{display:grid;gap:2px;padding:10px 8px;border-radius:10px;background:var(--soft);color:var(--mut);text-align:center;font-size:14px}.lvls b,.badges b{font:700 23px/1 "Barlow Condensed",sans-serif;color:var(--ink)}.lvls .now,.badges .got{background:var(--c);color:var(--on)}.lvls .now b,.badges .got b{color:var(--on)}.lvls .got{box-shadow:inset 0 0 0 2.5px var(--c)}
+.rec{display:grid;grid-template-columns:minmax(0,1fr) 92px 82px;gap:10px;align-items:center;width:100%;text-align:left;padding:10px 0;border-top:1.5px solid var(--line);border-radius:0;font-weight:500}.rec strong{font:700 24px/1 "Barlow Condensed",sans-serif;text-align:right}.spark{width:100%;color:var(--c)}.lenny .spark{color:light-dark(#c4122d,#ff6b7f)}.oz .spark{color:light-dark(#0c4da2,#7fb2ff)}.pj .spark{color:light-dark(#0b7d7b,#4fd0cc)}.chart{width:100%}.chart text{font:700 17px Barlow,sans-serif}.pr1{font-size:20px;background:#ffd21f;color:#111;padding:10px 14px;border-radius:10px;width:100%}
+/* home */
+.boy .me{position:absolute;right:max(6px,3%);bottom:0;height:min(92%,420px);z-index:1}.boy .tod{display:grid;gap:1px;font-size:16px;font-weight:500;line-height:1.3;max-width:58%}.boy .tod>*{display:block}.boy .tod b{font:700 24px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}
+@media(min-width:761px){.boy .me{bottom:auto;top:50%;transform:translateY(-50%);height:min(56%,420px)}.boy .plate{bottom:auto;top:26%}}
+/* trophies and money chart */
+.cups{display:grid;gap:8px;margin-top:14px}.cups article{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--soft);border-radius:12px;padding:12px}.cups svg{width:44px;fill:currentColor;color:light-dark(#b9b5ae,#5f5c58)}.cups .got{box-shadow:inset 0 0 0 2.5px var(--c)}.cups .got svg{color:#e0a100}.cb{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:8px 0 2px}.cb i{display:block;height:100%;background:var(--c)}
+.moneyc [aria-pressed=true]{background:var(--c);color:var(--on);box-shadow:none}.moneyc svg{display:block;width:100%;max-width:560px;touch-action:pan-y;--mk:var(--c)}.lenny .moneyc svg{--mk:light-dark(#c4122d,#ff6b7f)}.oz .moneyc svg{--mk:light-dark(#0c4da2,#7fb2ff)}.pj .moneyc svg{--mk:light-dark(#0b7d7b,#4fd0cc)}.moneyc text{font:500 12px Barlow,sans-serif;fill:var(--mut)}.ml{fill:none;stroke:var(--mk);stroke-width:2;stroke-linejoin:round}.md{fill:var(--mk);stroke:var(--bg);stroke-width:2}.mo{fill:var(--bg);stroke:var(--ink);stroke-width:2.5}.mcr{font-weight:700;min-height:1.45em;margin:6px 0}
 </style>
 </head>
 <body>
@@ -176,7 +193,7 @@ const firebaseConfig = {
   messagingSenderId: "918568066537",
   appId: "1:918568066537:web:3d9dd889fbb62d05103f78"
 };
-const BUILD = 'a771e8d6c8';
+const BUILD = 'e4ef1c78b9';
 const FIREBASE_VERSION = '13.5.1';
 
 /* ---------- DRILLS: name, type, coach's cue. Picture = images/<id>.png ---------- */
@@ -442,15 +459,17 @@ const PLANS = {
     }
   }
 };
-const LEVELS = [['Rookie', 0], ['Grinder', 10], ['Contender', 20], ['Beast', 50], ['Elite', 75], ['Legend', 100], ['GOAT', 150]];
-const BADGES = [3, 6, 12, 24, 48];
+const LEVELS = [['Rookie', 0], ['Grinder', 10], ['Contender', 20], ['Beast', 40], ['Elite', 60], ['Legend', 85], ['GOAT', 125]];
+/* training days in a row: [XP, Builder Bucks]. Each one is earned once. */
+const STREAKS = { 3: [25, 100], 6: [50, 200], 9: [75, 300], 12: [100, 400], 18: [150, 600], 24: [200, 800], 30: [250, 1000], 42: [400, 1500] };
+const BADGES = Object.keys(STREAKS).map(Number);
 
 /* ---------- HOME GYM: bucks, shop, and an athlete who grows with finished workouts ----------
    Saved under kids/<boy>/gym: own/<item> and wear/<item> hold the price he paid, on/<slot> is what he is wearing.
    Bucks are worked out from finished workouts each time, so nothing extra has to sync. */
 const GYM = (() => {
-const PAY = 250, WEEK = 250, UP = 500, NS = 'http://www.w3.org/2000/svg';
-const LOOK = { lenny: { h: 1.06, hair: '#4a2a17', c: '#c4122d', d: '#8d0b1f' }, oz: { h: .96, hair: '#6b4321', c: '#0c4da2', d: '#083674' }, pj: { h: .86, hair: '#4a2a17', c: '#0b7d7b', d: '#075856' } };
+const PAY = 250, WEEK = 250, UP = 500, BEST = 100, NS = 'http://www.w3.org/2000/svg';
+const LOOK = { lenny: { h: 1.06, long: 1, hair: '#4a2a17', c: '#c4122d', d: '#8d0b1f' }, oz: { h: .96, hair: '#6b4321', c: '#0c4da2', d: '#083674' }, pj: { h: .86, hair: '#e8b83e', c: '#0b7d7b', d: '#075856' } };
 const steel='#c9ccd1',dk='#2b2d33',md='#4a4e57';
 const mix=(h,a)=>'#'+[1,3,5].map(i=>Math.max(0,Math.min(255,Math.round(parseInt(h.slice(i,i+2),16)*(a<0?1+a:1-a)+(a>0?255*a:0)))).toString(16).padStart(2,'0')).join('');
 /* a block seen from above and in front: x = middle, y = front edge on the floor, w wide, d deep, h tall */
@@ -505,14 +524,14 @@ const WE = [
 const SLOT = { top: 'Shirts', leg: 'Bottoms', feet: 'Shoes', head: 'Headwear', extra: 'Extras' }, FREE = { top: 'tee', leg: 'shorts', feet: 'shoes' };
 const MOVES = [['curl','Curls',null,206,386],['press','Overhead press','bells',206,386],['squat','Back squats','rack',66,254],['punch','Bag punches','bag',236,274],['run','Treadmill','treadmill',360,268],['ski','SkiErg','skierg',362,200]];
 let C = null, R = {}, av = null, move = 'curl', tab = 'gym', zone = 'Strength', slot = 'top', raf = 0;
-const muscle = n => Math.min(1, .12 + .88 * Math.pow(n / 150, .6));
+const muscle = n => Math.min(1, .12 + .88 * Math.pow(n / 125, .6));
 const col = (c, x) => x === 'own' ? c.c : x;
 const wears = (c, id) => { const s = WE.find(w => w[0] === id)[3]; return s === 'extra' ? !!c.on['x' + id] : c.on[s] === id; };
 const add = o => Object.values(o || {}).reduce((t, n) => t + (+n || 0), 0);
 function earned(k) {
   const wk = {}; let n = 0;
   for (const [d, s] of Object.entries(sessions(k))) if (s.fin) { n++; const m = monday(d); wk[m] = (wk[m] || 0) + 1; }
-  return n * PAY + Object.values(wk).filter(x => x >= 3).length * WEEK + level(k).i * UP;
+  return n * PAY + Object.values(wk).filter(x => x >= 3).length * WEEK + level(k).i * UP + Object.keys(records(k).wins).length * BEST + prizes(k).reduce((t, p) => t + p.bucks, 0);
 }
 function data(k) {
   const g = kidData(k).gym || {}, l = level(k);
@@ -557,11 +576,11 @@ function garb([id, , , s, x, p], c) {
 /* things worn on the head, with the head centred at 0,-32 */
 function gear(id,x){return id==='band'||id==='teamband'?L('M-20-41q20-7 40 0',x,5):id==='cap'||id==='whitecap'?`<path d="M-22-40q2-24 22-24t22 24z" fill="${x}"/><path d="M-24-41q24-8 48 0l-2 7q-22-9-44 0z" fill="${mix(x,-.3)}"/>`:id==='back'?`<path d="M-22-38q2-26 22-26t22 26q-22-9-44 0z" fill="${x}"/><path d="M-9-44q9-7 18 0" fill="none" stroke="#fff8" stroke-width="2.500"/>`:id==='beanie'||id==='teambeanie'?`<path d="M-22-39q0-28 22-28t22 28z" fill="${x}"/><rect x="-23" y="-45" width="46" height="9" rx="4" fill="${mix(x,.25)}"/>`:id==='crown'?`<path d="M-19-44-22-68l11 11L0-71l11 14 11-11-3 24z" fill="${x}"/><circle cy="-52" r="3" fill="#c4122d"/>`:id==='shades'?`<rect x="-16" y="-36" width="14" height="9" rx="3" fill="${x}"/><rect x="2" y="-36" width="14" height="9" rx="3" fill="${x}"/>`+L('M-20-33H20',x,2):id==='helmet'?`<path d="M-24-34q-1-32 24-32t24 30l1 12h-8l-2-14q-19-7-39 4z" fill="${x}"/><path d="M-22-40q22-10 48 1l-1 6q-23-9-47 0z" fill="${mix(x,-.3)}"/><path d="M-8-62q10-4 18 2" fill="none" stroke="#fff8" stroke-width="3"/>`:id==='bucket'?`<path d="M-17-43q1-22 17-22t17 22z" fill="${x}"/><path d="M-18-46h36l9 11q-27-8-54 0z" fill="${mix(x,-.25)}"/>`:id==='cowboy'?`<path d="M-16-44q0-26 9-24l7 4 7-4q9-2 9 24z" fill="${x}"/><path d="M-34-49q34 14 68 0-6 14-34 14t-34-14z" fill="${mix(x,-.25)}"/>`:id==='viking'?`<path d="M-20-48q-16-2-15-20 6 9 17 10zM20-48q16-2 15-20-6 9-17 10z" fill="#f4f2ee"/><path d="M-22-39q0-27 22-27t22 27z" fill="${x}"/><rect x="-23" y="-45" width="46" height="8" rx="3" fill="#b98a00"/><path d="M-3-66h6v24h-6z" fill="#b98a00"/>`:id==='phones'?L('M-22-32q0-32 22-32t22 32','#222',5)+`<rect x="-27" y="-39" width="9" height="17" rx="4" fill="${x}"/><rect x="18" y="-39" width="9" height="17" rx="4" fill="${x}"/>`:id==='eyeblack'?L('M-12-25h9M4-25h9','#111',4):''}
 /* the athlete: joints worked out each frame, limb thickness from finished workouts */
-function rig(){av=$('#av');const g=av,c=C,m=muscle(c.w),mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const i in a)e.setAttribute(i,a[i]);g.append(e);return e},ln=(s,w)=>mk('path',{fill:'none',stroke:s,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'});
+function rig(el=$('#av')){av=el;const g=av,c=C,m=muscle(c.w),mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const i in a)e.setAttribute(i,a[i]);g.append(e);return e},ln=(s,w)=>mk('path',{fill:'none',stroke:s,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'});
  const skin='#f2a261',sh='#d98647';mk('ellipse',{cx:200,cy:294,rx:40,ry:9,fill:'#0004'});const it=s=>WE.find(w=>w[0]===c.on[s]),T=it('top'),P=it('leg'),F=it('feet'),H=it('head'),X=id=>wears(c,id),tc=col(c,T[4]),td=mix(tc,-.28),pc=col(c,P[4]),bare=T[5]==='tank',long=T[5]==='hood';
  R={m,h:c.h,bar:mk('g',{}),cape:X('cape')?mk('path',{fill:c.d,stroke:c.c,'stroke-width':3,'stroke-linejoin':'round'}):null,lt:[0,1].map(()=>ln(pc,15+7*m)),ls:[0,1].map(()=>ln(P[5]==='long'?pc:skin,10+5*m)),ft:[0,1].map(()=>ln(col(c,F[4]),11)),body:mk('g',{}),au:[0,1].map(()=>ln(sh,8+11*m)),slv:[0,1].map(()=>ln(bare?'transparent':T[5]==='raglan'?c.c:tc,11+12*m)),af:[0,1].map(()=>ln(long?tc:skin,8+7*m)),wb:[0,1].map(()=>ln(X('wrist')?c.c:'transparent',10+7*m)),hd:[0,1].map(()=>mk('circle',{r:6+2*m,fill:X('gloves')?c.d:skin})),wt:mk('g',{})};
  const S=17+14*m,W=13+4*m;R.S=S;
- R.body.innerHTML=`<path d="M${-W} 58 ${W} 58 ${W+1} 72 ${-W-1} 72z" fill="${pc}"/><path d="M${-S} 5Q${-S+2}-3 -8-6H8Q${S-2}-3 ${S} 5L${S-1} 24 ${W} 60H${-W}L${-S+1} 24z" fill="${tc}"/><path d="M${S*.35}-5 ${S} 5 ${S-1} 24 ${W} 60H${W*.35}z" fill="${td}" opacity=".55"/>${print(T[5],S,26,td)}${X('belt')?`<rect x="${-W-1}" y="48" width="${2*W+2}" height="11" rx="3" fill="#7a4d2a"/><rect x="-5" y="46" width="10" height="15" rx="2" fill="none" stroke="#ffd21f" stroke-width="2.500"/>`:''}${m>.35?`<path d="M${-S*.62} 20q${S*.3} 8 ${S*.6} 0q${S*.3} 8 ${S*.64} 0" fill="none" stroke="#0005" stroke-width="2"/>`:''}<rect x="${-5-3*m}" y="-15" width="${10+6*m}" height="13" fill="${sh}"/><circle cy="-32" r="21" fill="${skin}"/><path d="M-21-33C-24-60-8-60-2-57 10-64 27-50 21-32 17-40 12-45 6-45-4-42-14-44-17-42-19-39-20-36-21-33z" fill="${c.hair}"/><circle cx="-7" cy="-31" r="2.4" fill="#222"/><circle cx="8" cy="-31" r="2.4" fill="#222"/><path d="M-6-21q7 6 13 0" fill="none" stroke="#8a4620" stroke-width="2.4" stroke-linecap="round"/>${H?gear(H[0],col(c,H[4])):''}${X('eyeblack')?gear('eyeblack'):''}${X('shades')?gear('shades','#111111'):''}${X('phones')?gear('phones',c.c):''}${X('chain')?L('M-9-3q9 22 18 0','#e0a100',3.5)+O(0,10,4,'#e0a100',1):''}${X('medal')?L('M-8-4 0 24 8-4',c.c,4)+O(0,27,7,'#ffd21f',1)+O(0,27,3.5,'#e0a100',1):''}`;
+ R.body.innerHTML=`<path d="M${-W} 58 ${W} 58 ${W+1} 72 ${-W-1} 72z" fill="${pc}"/><path d="M${-S} 5Q${-S+2}-3 -8-6H8Q${S-2}-3 ${S} 5L${S-1} 24 ${W} 60H${-W}L${-S+1} 24z" fill="${tc}"/><path d="M${S*.35}-5 ${S} 5 ${S-1} 24 ${W} 60H${W*.35}z" fill="${td}" opacity=".55"/>${print(T[5],S,26,td)}${X('belt')?`<rect x="${-W-1}" y="48" width="${2*W+2}" height="11" rx="3" fill="#7a4d2a"/><rect x="-5" y="46" width="10" height="15" rx="2" fill="none" stroke="#ffd21f" stroke-width="2.500"/>`:''}${m>.35?`<path d="M${-S*.62} 20q${S*.3} 8 ${S*.6} 0q${S*.3} 8 ${S*.64} 0" fill="none" stroke="#0005" stroke-width="2"/>`:''}${c.long?`<path d="M-22-38Q-27-24-25-16L-30-12Q-23-9-18-13L-13-6H13L18-13Q23-9 30-12L25-16Q27-24 22-38z" fill="${mix(c.hair,-.18)}"/>`:''}<rect x="${-5-3*m}" y="-15" width="${10+6*m}" height="13" fill="${sh}"/><circle cy="-32" r="21" fill="${skin}"/><path d="M-21-33C-24-60-8-60-2-57 10-64 27-50 21-32 17-40 12-45 6-45-4-42-14-44-17-42-19-39-20-36-21-33z" fill="${c.hair}"/>${c.long?`<path d="M-21-46Q-28-32-24-20l5 2Q-19-28-15-37-4-36 4-44 10-37 17-36 18-27 19-18l5-2Q28-32 21-46 0-60-21-46z" fill="${c.hair}"/>`:''}<circle cx="-7" cy="-31" r="2.4" fill="#222"/><circle cx="8" cy="-31" r="2.4" fill="#222"/><path d="M-6-21q7 6 13 0" fill="none" stroke="#8a4620" stroke-width="2.4" stroke-linecap="round"/>${H?gear(H[0],col(c,H[4])):''}${X('eyeblack')?gear('eyeblack'):''}${X('shades')?gear('shades','#111111'):''}${X('phones')?gear('phones',c.c):''}${X('chain')?L('M-9-3q9 22 18 0','#e0a100',3.5)+O(0,10,4,'#e0a100',1):''}${X('medal')?L('M-8-4 0 24 8-4',c.c,4)+O(0,27,7,'#ffd21f',1)+O(0,27,3.5,'#e0a100',1):''}`;
  pose(0)}
 const ik=(ax,ay,bx,by,l1,l2,side)=>{const dx=bx-ax,dy=by-ay,d=Math.min(l1+l2-.1,Math.hypot(dx,dy)||1),a=Math.atan2(dy,dx),q=Math.acos(Math.max(-1,Math.min(1,(l1*l1+d*d-l2*l2)/(2*l1*d))));return[ax+l1*Math.cos(a+side*q),ay+l1*Math.sin(a+side*q)]};
 function pose(t){const u=(1-Math.cos(t*2.6))/2,sq=move==='squat'?u*26:move==='ski'?u*14:move==='run'?-Math.abs(Math.sin(t*9))*4:move==='press'?(1-u)*3:0,h=R.h;av.setAttribute('transform',`translate(200 294) scale(${h}) translate(-200 -294)`);
@@ -595,12 +614,14 @@ function html(k) {
   return `<div class="gym"><div class="room"><svg id="rm" viewBox="0 0 400 600" role="img" aria-label="${c.n}'s home gym with ${plural(c.own.length, 'item')}">${room()}</svg></div>
   <div><div class="bucks">${COIN}<b>${num(c.b)}</b><span>Builder Bucks${ok ? '' : `. Only ${c.n} can shop here.`}</span></div>
   <div class="chips">${MOVES.map(([m, t, q]) => `<button class="line" id="gm-${m}" data-a="gmove" data-m="${m}" aria-pressed="${m === move}" ${able(m) ? '' : `disabled title="Needs the ${EQ.find(e => e[0] === q)[1].toLowerCase()}"`}>${t}</button>`).join('')}</div>
-  <h2>${ok ? 'Build the gym' : c.n + "'s stuff"}</h2>${ok ? '<p class="mut">Each finished workout earns 250 bucks. The third in a week adds 250, and a new level adds 500.</p>' : ''}
+  <h2>${ok ? 'Build the gym' : c.n + "'s stuff"}</h2>${ok ? '<p class="mut">Each finished workout earns 250 bucks. The third in a week adds 250, a new level adds 500, and a workout with a new record adds 100.</p>' : ''}
   <div class="chips">${[['gym', 'Gym'], ['wear', 'Clothing']].map(([t, n]) => `<button class="line" id="gt-${t}" data-a="gtab" data-t="${t}" aria-pressed="${t === tab}">${n}</button>`).join('')}</div>
   <div class="chips zn">${chips.map(([z, n], i) => `<button class="line" id="gz-${i}" data-a="gzone" data-z="${z}" aria-pressed="${z === (tab === 'gym' ? zone : slot)}">${n}</button>`).join('')}</div>
   <div class="shop">${tab === 'gym' ? EQ.filter(e => e[3] === zone).map(gear1).join('') : WE.filter(e => e[3] === slot).map(wear1).join('')}</div>
   <h2>Visit a brother</h2><div class="chips">${KIDS.filter(x => x !== k).map(x => `<button class="line" id="gv-${x}" data-a="gvisit" data-k="${x}">${PLANS[x].nick}'s gym</button>`).join('')}</div></div></div>`;
 }
+/* a still picture of him for the home screen */
+function still(k) { const old = [C, R, av, move], g = document.createElementNS(NS, 'g'); C = data(k); move = 'curl'; rig(g); pose(.5); const out = g.outerHTML; [C, R, av, move] = old; return `<svg class="me" viewBox="120 58 160 246" aria-hidden="true">${out}</svg>`; }
 const mount = () => { if (!$('#rm')) return; rig(); look(); if (!raf && !calm.matches) raf = requestAnimationFrame(loop); };
 const acts = {
   gmove: e => { move = e.m; render(); }, gtab: e => { tab = e.t; render(); }, gzone: e => { if (tab === 'gym') zone = e.z; else slot = e.z; render(); },
@@ -614,7 +635,7 @@ const acts = {
   }); },
   gwear: e => { const k = V.kid, c = data(k), w = WE.find(x => x[0] === e.i); if (!mayBuy(k) || !c.wear.includes(e.i)) return; const x = w[3] === 'extra', off = wears(c, e.i); put(`kids/${k}/gym/on/` + (x ? 'x' + e.i : w[3]), off ? null : x ? 1 : e.i); }
 };
-return { html, mount, acts, earned, info: { EQ, WE } };
+return { html, still, mount, acts, earned, info: { EQ, WE } };
 })();
 
 /* ---------- HELPERS ---------- */
@@ -649,7 +670,7 @@ const setIn = (o, path, v) => {
 };
 const getIn = path => path.split('/').reduce((x, k) => x?.[k], S);
 const saveCache = () => { if (!store.set(cacheKey(), { S, queue })) toast('This browser is blocking storage, so progress may not be kept.'); };
-function put(path, value) {
+function put(path, value, quiet) {   // quiet: save without redrawing, so the tap that left a text box still lands
   value = value === undefined ? null : JSON.parse(JSON.stringify(value));
   setIn(S, path, value);
   if (mode === 'cloud') {
@@ -657,7 +678,7 @@ function put(path, value) {
     if (parent) setIn(parent.v, path.slice(parent.p.length + 1), value);
     else { queue = queue.filter(q => q.sent || (q.p !== path && !q.p.startsWith(path + '/'))); queue.push({ p: path, v: value, n: ++seq }); }
   }
-  saveCache(); flush(); render();
+  saveCache(); flush(); if (!quiet) render();
 }
 async function flush() {
   if (!fb || !user || !synced || flushing || !queue.length) return;
@@ -738,6 +759,7 @@ function bank(k) {
     if (w.fin >= 3) w.total += P.bonus;
     earned += w.total;
   }
+  earned += prizes(k).reduce((t, p) => t + p.xp, 0);
   const gifts = Object.values(kidData(k).gifts || {}).reduce((t, g) => t + (g.xp || 0), 0);
   const req = Object.values(kidData(k).requests || {});
   const sum = st => req.filter(r => r.status === st).reduce((t, r) => t + r.xp, 0);
@@ -787,7 +809,7 @@ function tuned(k, D, o, id, sets, until = today()) {
   const key = D + '-' + id, kd = kidData(k), t = kd.tune?.[key] || {}, set = settings(), log = [];
   let lb = o.lb ? Number(t.lb ?? kd.loads?.[key] ?? o.lb) : null, add = t.add || 0;
   for (const [date, s] of Object.entries(sessions(k)).sort((a, b) => a[0] < b[0] ? -1 : 1)) {
-    if (!s.fin || s.day !== D || date >= until || s.fin <= (t.ts || 0) || !s.done?.[id]) continue;
+    if (!s.fin || s.day !== D || date >= until || s.fin <= (t.ts || 0) || !s.done?.[id] || s.hurt?.[id]) continue;
     const f = s.feel?.[id], c = s.clean?.[id], ez = f === 'easy' || f === 'way', big = f === 'way' || f === 'max', dir = f === 'hard' || f === 'max' || (c === 0 && !ez) ? -1 : ez && (lb ? c === 1 : c !== 0) ? 1 : 0;
     if (!dir) continue;
     const it = { k, D, id, key, date, eid: date + '_' + key, why: [f && FEEL[f], c === 1 ? 'all clean' : c === 0 ? 'got sloppy' : ''].filter(Boolean).join(', ') };
@@ -834,14 +856,112 @@ const FEEL = { way: 'Way too easy', easy: 'Too easy', ok: 'Just right', hard: 'T
 const dayList = k => [...(k === 'lenny' ? (kidData(k).team ? ['R1', 'R2', 'D'] : ['A', 'B', 'C', 'D']) : PLANS[k].order), 'V'];   // V = vacation, picked by hand and never suggested
 const isExtra = (k, D) => !!PLANS[k].days[D].extra && !kidData(k).team;
 const dayName = D => ({ R1: 'Run 1', R2: 'Run 2', V: 'Vacation' })[D] || 'Day ' + D;
+/* The same workout can't be done three times in a row. Vacation is left out, because it may be the only one that works on a trip. */
+function thirdInRow(k, D, on = today()) {
+  if (D === 'V') return false;
+  const by = {}; for (const [d, p] of Object.entries(kidData(k).plan || {})) if (d >= today() && d < on) by[d] = p;
+  for (const [d, s] of Object.entries(sessions(k))) if (d < on && s.fin) by[d] = s.day;
+  const last = Object.entries(by).sort().slice(-2); return last.length === 2 && last.every(x => x[1] === D);
+}
 function suggest(k) {
-  const plan = kidData(k).plan?.[today()]; if (dayList(k).includes(plan)) return plan;
+  const plan = kidData(k).plan?.[today()]; if (dayList(k).includes(plan) && !thirdInRow(k, plan)) return plan;
   const list = dayList(k), past = Object.entries(sessions(k)).filter(x => x[0] < today()).sort().map(x => x[1]);
-  if (k === 'lenny' && !kidData(k).team && new Date().getDay() === 5 && !Object.entries(sessions(k)).some(([d, s]) => s.day === 'D' && monday(d) === monday(today()))) return 'D';
+  if (k === 'lenny' && !kidData(k).team && new Date().getDay() === 5 && !Object.entries(sessions(k)).some(([d, s]) => s.day === 'D' && monday(d) === monday(today())) && !thirdInRow(k, 'D')) return 'D';
   const main = list.filter(D => D !== 'V' && !isExtra(k, D)), last = past.findLast(s => main.includes(s.day));
   return last ? main[(main.indexOf(last.day) + 1) % main.length] : main[0];
 }
 const lastEntry = (k, id, field) => Object.entries(sessions(k)).filter(([d, s]) => d < today() && s[field]?.[id] != null).sort().at(-1);
+
+/* ---------- RECORDS: worked out from saved workouts, so nothing extra has to sync ----------
+   A weight counts when every set was done, the reps were rated all clean, and it was no more than one step over the plan. That way typing a big number never earns anything. */
+const NOTES = { 'Best time (sec)': ['sec', -1], 'Best hold (sec)': ['sec', 1], 'Box height': ['in', 1], 'Top rpm': ['rpm', 1], 'Targets hit': ['hits', 1], 'Best catches in a row': ['catches', 1] };
+function records(k) {
+  const out = {}, wins = {};
+  for (const [date, s] of Object.entries(sessions(k)).sort((a, b) => a[0] < b[0] ? -1 : 1)) {
+    if (!s.fin || date > today() || !PLANS[k].days[s.day]) continue;
+    for (const [id, sets, , o = {}] of PLANS[k].days[s.day].d) {
+      if (!s.done?.[id] || s.hurt?.[id]) continue;
+      const name = o.name || DRILLS[id][0], n = NOTES[o.log], said = n && /\d+(\.\d+)?/.exec(s.note?.[id] || ''); let v = null, unit = 'lb', dir = 1;
+      if (o.lb && s.clean?.[id] === 1) { const plan = s.lb?.[id] ?? o.lb; v = Math.max(...Array.from({ length: Math.min(sets, s.sets?.[id] || sets) }, (_, j) => wt(s, { id, lb: plan }, j))); if (v > nextLoad({ step: o.step }, plan, 1)) v = null; }
+      else if (!o.lb && said) { v = +said[0]; [unit, dir] = n; }
+      if (!v) continue;
+      const r = out[name] ??= { name, unit, dir, per: o.lb ? o.per : '', pts: [] }, old = r.best;
+      r.pts.push({ date, v }); if (old == null || (v - old) * dir > 0) { r.best = v; r.on = date; if (old != null) (wins[date] ||= []).push({ name, v, old, unit }); }
+    }
+  }
+  return { list: Object.values(out), wins };
+}
+const chart = (r, big) => {
+  const W = big ? 340 : 120, H = big ? 180 : 40, px = big ? 34 : 5, py = big ? 30 : 7, v = r.pts.map(p => p.v), lo = Math.min(...v), hi = Math.max(...v), x = i => r.pts.length < 2 ? W / 2 : px + i * (W - 2 * px) / (r.pts.length - 1), y = n => hi === lo ? H / 2 : H - py - (n - lo) * (H - 2 * py) / (hi - lo);
+  const pt = r.pts.map((p, i) => [x(i), y(p.v)]), at = r.pts.findIndex(p => p.v === r.best), lab = big ? [...new Set([0, at, r.pts.length - 1])] : [];
+  return `<svg class="${big ? 'chart' : 'spark'}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(r.name)}: ${r.pts.map(p => nice(p.date) + ' ' + p.v + ' ' + r.unit).join(', ')}"><path d="M${pt.map(q => q.join(' ')).join('L')}" fill="none" stroke="currentColor" stroke-width="${big ? 3 : 2.5}" stroke-linejoin="round" stroke-linecap="round"/>${pt.map((q, i) => big || i === at ? `<circle cx="${q[0]}" cy="${q[1]}" r="${i === at ? (big ? 7 : 4.5) : 4}" fill="currentColor"/>` : '').join('')}${lab.map(i => `<text x="${pt[i][0]}" y="${pt[i][1] + (i !== at && pt.some((q, j) => Math.abs(j - i) === 1 && q[1] < pt[i][1] - 4) ? 25 : -13)}" text-anchor="${r.pts.length < 2 ? 'middle' : i === 0 ? 'start' : i === r.pts.length - 1 ? 'end' : 'middle'}" fill="currentColor">${r.pts[i].v}</text>`).join('')}</svg>`;
+};
+
+/* ---------- TROPHIES: also worked out from saved workouts. Each lists the days that count, and the day that reaches the goal wins it. ---------- */
+function trophies(k) {
+  const all = Object.entries(sessions(k)).filter(x => x[1].fin && x[0] <= today() && PLANS[k].days[x[1].day]).sort((a, b) => a[0] < b[0] ? -1 : 1), days = all.map(x => x[0]), wk = {}, seen = new Set();
+  const full = days.filter(d => (wk[monday(d)] = (wk[monday(d)] || 0) + 1) === 3), each = f => all.flatMap(([d, s]) => PLANS[k].days[s.day].d.filter((x, i) => s.done?.[x[0]] && !s.hurt?.[x[0]] && f(x, s, i)).map(() => d));
+  const recs = Object.entries(records(k).wins).flatMap(([d, w]) => w.map(() => d)).sort();
+  return [
+    ['first', 'First Rep', 'Finish your first workout', 1, days, 25, 100],
+    ['week', 'Full Week', 'Finish 3 workouts in one week', 1, full, 25, 100],
+    ['round', 'All-Rounder', 'Finish Day A, Day B and Day C', 3, all.filter(([, s]) => 'ABC'.includes(s.day) && !seen.has(s.day) && seen.add(s.day)).map(x => x[0]), 25, 150],
+    ['road', 'Road Warrior', 'Finish 3 vacation workouts', 3, all.filter(x => x[1].day === 'V').map(x => x[0]), 25, 200],
+    ['pr', 'Record Breaker', 'Set 5 personal records', 5, recs, 50, 250],
+    ['clean', 'Clean Machine', 'Rate 50 exercises all clean', 50, each((x, s) => s.clean?.[x[0]] === 1), 50, 300],
+    ['mob', 'Mobility Master', 'Finish 25 cool-downs', 25, each((x, s, i) => i && x[3]?.list), 50, 300],
+    ['speed', 'Speed Demon', 'Finish 25 speed drills', 25, each(x => DRILLS[x[0]][1] === 'spd'), 50, 300],
+    ['bros', 'Band of Brothers', 'All three of you finish on the same day, 5 times', 5, days.filter(d => KIDS.every(x => sessions(x)[d]?.fin)), 50, 500],
+    ['month', 'Iron Month', 'Finish 4 full weeks', 4, full, 100, 500],
+    ['pr20', 'Record Smasher', 'Set 20 personal records', 20, recs, 100, 750],
+    ['season', 'Iron Season', 'Finish 12 full weeks', 12, full, 200, 1000],
+    ['owner', 'Gym Owner', 'Buy 10 things for your gym', 10, Object.keys(kidData(k).gym?.own || {}).map(() => ''), 0, 500]
+  ].map(([id, name, how, goal, at, xp, bucks]) => ({ id, name, how, goal, n: Math.min(goal, at.length), won: at.length >= goal, on: at[goal - 1], xp, bucks }));
+}
+const prizes = k => [...trophies(k).filter(t => t.won), ...BADGES.filter(n => kidData(k).badges?.['b' + n]).map(n => ({ id: 'b' + n, name: `${n}-day streak`, on: kidData(k).badges['b' + n], xp: STREAKS[n][0], bucks: STREAKS[n][1] }))];
+const worth = p => [p.xp && num(p.xp) + ' XP', num(p.bucks) + ' bucks'].filter(Boolean).join(', ');
+
+/* ---------- MONEY OVER TIME ---------- */
+function ledger(k) {
+  const b = bank(k), kd = kidData(k), out = [], wk = {};
+  for (const [d, s] of Object.entries(sessions(k)).sort((a, c) => a[0] < c[0] ? -1 : 1)) {
+    if (b.pay[d]) out.push({ d, t: 'Workout, ' + dayName(s.day), xp: b.pay[d] });
+    if (s.fin && s.kind !== 'extra') { const m = monday(d); wk[m] = (wk[m] || 0) + 1; if (wk[m] === 3) out.push({ d, t: '3 workouts in a week', xp: PLANS[k].bonus }); }
+  }
+  for (const p of prizes(k)) if (p.xp) out.push({ d: p.on, t: p.name, xp: p.xp });
+  for (const g of Object.values(kd.gifts || {})) out.push({ d: g.date, t: g.note || 'Bonus from a parent', xp: g.xp || 0 });
+  for (const r of Object.values(kd.requests || {})) if (r.status === 'approved') out.push({ d: r.date, t: r.label, xp: -r.xp, out: 1 });
+  return out.sort((a, c) => a.d < c.d ? -1 : a.d > c.d ? 1 : c.xp - a.xp);
+}
+let MC = null;   // the money chart on screen, so a finger can read any day on it
+function moneyChart(k) {
+  const L = ledger(k), t = today(), rate = settings().rate; if (!L.length) return '';
+  const start = L[0].d, all = V.range === 'all', from = all || start > addDays(t, -29) ? addDays(start, -1) : addDays(t, -29), days = []; let sum = L.filter(x => x.d < from).reduce((n, x) => n + x.xp, 0);
+  for (let d = from; d <= t && days.length < 1500; d = addDays(d, 1)) { const on = L.filter(x => x.d === d); sum += on.reduce((n, x) => n + x.xp, 0); days.push({ d, v: Math.max(0, sum) / rate, in: on.filter(x => !x.out).reduce((n, x) => n + x.xp, 0) / rate, out: -on.filter(x => x.out).reduce((n, x) => n + x.xp, 0) / rate }); }
+  const W = 360, H = 200, l = 40, r = 12, top = 16, bot = 28, max = Math.max(1, ...days.map(x => x.v)), step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 500].find(s => max / s <= 4) || 1000, hi = Math.ceil(max / step) * step, x = i => days.length < 2 ? l : l + i * (W - l - r) / (days.length - 1), y = v => H - bot - v * (H - top - bot) / hi;
+  const line = days.map((p, i) => i ? `H${x(i).toFixed(1)}V${y(p.v).toFixed(1)}` : `M${x(0)} ${y(p.v)}`).join(''), short = d => day0(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), last = days.at(-1), outs = days.map((p, i) => [p, i]).filter(q => q[0].out);
+  MC = { days, x, y, W };
+  return `<section class="moneyc"><div class="row sp"><h2>Money over time</h2>${start < addDays(t, -29) ? `<div class="row" style="gap:6px">${[['30', '30 days'], ['all', 'All']].map(([v, n]) => `<button class="line" id="rg-${v}" data-a="range" data-v="${v}" aria-pressed="${(V.range || '30') === v}">${n}</button>`).join('')}</div>` : ''}</div>
+  <p class="mcr" id="mcr" aria-live="polite">${usd(last.v)} today${outs.length ? '. A ring marks a cash-out.' : ''}</p>
+  <svg id="mc" viewBox="0 0 ${W} ${H}" role="img" aria-label="Bank balance from ${nice(from)} to today, now ${usd(last.v)}. Every change is listed below.">${Array.from({ length: hi / step + 1 }, (_, i) => `<path d="M${l} ${y(i * step)}H${W - r}" stroke="var(--line)" stroke-width="1"/><text x="${l - 6}" y="${y(i * step) + 4}" text-anchor="end">$${i * step}</text>`).join('')}<text x="${l}" y="${H - 8}">${short(from)}</text><text x="${W - r}" y="${H - 8}" text-anchor="end">Today</text>
+  <path class="ml" d="${line}"/>${outs.map(([p, i]) => `<circle class="mo" cx="${x(i)}" cy="${y(p.v)}" r="5"/>`).join('')}<circle class="md" cx="${x(days.length - 1)}" cy="${y(last.v)}" r="4.5"/><g id="mch" hidden><path d="M0 ${top}V${H - bot}" stroke="var(--mut)" stroke-width="1"/><circle class="md" r="5"/></g></svg>
+  <h3 style="margin-top:18px">What changed</h3>${L.slice().reverse().slice(0, V.more ? 200 : 6).map(e => `<div class="it"><span>${esc(e.t)}<br><span class="sm mut">${nice(e.d)}</span></span><b>${e.xp < 0 ? '&minus;' : '+'}${usd(Math.abs(e.xp) / rate)}</b></div>`).join('')}${L.length > 6 ? `<button class="line" id="mmore" data-a="mmore">${V.more ? 'Show less' : 'Show all'}</button>` : ''}</section>`;
+}
+const readMoney = e => { const v = e.target.closest?.('#mc'); if (!v || !MC) return; const b = v.getBoundingClientRect(), px = (e.clientX - b.left) * MC.W / b.width; let i = 0; for (let j = 1; j < MC.days.length; j++) if (Math.abs(MC.x(j) - px) < Math.abs(MC.x(i) - px)) i = j; const p = MC.days[i], g = $('#mch'); g.removeAttribute('hidden'); g.firstChild.setAttribute('transform', `translate(${MC.x(i)})`); g.lastChild.setAttribute('cx', MC.x(i)); g.lastChild.setAttribute('cy', MC.y(p.v)); $('#mcr').textContent = `${nice(p.d)}: ${usd(p.v)}${p.in ? ', earned ' + usd(p.in) : ''}${p.out ? ', cashed out ' + usd(p.out) : ''}`; };
+document.addEventListener('pointermove', readMoney); document.addEventListener('pointerdown', readMoney);
+
+/* ---------- SOMETHING HURTS: stops the exercise, keeps his XP, and tells a parent ---------- */
+const SPOTS = ['Head or neck', 'Shoulder', 'Elbow', 'Wrist or hand', 'Back', 'Hip or groin', 'Thigh', 'Knee', 'Shin or calf', 'Ankle or foot', 'Somewhere else'], BAD = { 1: 'A little', 2: 'It hurts', 3: 'It hurts a lot' };
+const aches = k => Object.entries(kidData(k).comments || {}).filter(([, c]) => c.kind === 'hurt').map(([id, c]) => ({ k, id, ...c })).sort((a, b) => b.ts - a.ts);
+const watchOut = (k, id) => aches(k).find(a => a.drill === id && !a.seen);
+const hurtLine = (k, d, s, off) => {
+  const now = s?.hurt?.[d.id], w = watchOut(k, d.id);
+  return now ? `<p class="ache act"><b>Stopped. ${esc(now)}.</b> You still get the XP. Don't do this one again today.${off ? '' : ` <button class="line" id="uh-${d.id}" data-a="unhurt" data-d="${d.id}">That was a mistake</button>`}</p>`
+    : (w ? `<p class="ache act"><b>${esc(w.spot)} hurt last time.</b> Check with a parent before you do this one.</p>` : '') + (off ? '' : `<div class="act"><button class="hurt" id="h-${d.id}" data-a="hurt" data-d="${d.id}">Something hurts</button></div>`);
+};
+function hurtForm(d) {
+  pop(`<h2>What hurts?</h2><form id="hurtform" data-d="${d}"><div class="spots">${SPOTS.map((t, i) => `<label><input type="radio" name="spot" value="${t}" ${i ? '' : 'required'}><span>${t}</span></label>`).join('')}</div><h3>How bad is it?</h3><div class="spots">${Object.entries(BAD).map(([v, t], i) => `<label><input type="radio" name="bad" value="${v}" ${i ? '' : 'required'}><span>${t}</span></label>`).join('')}</div><button class="btn">Stop and tell a parent</button></form>`);
+}
 
 /* ---------- PICTURES ---------- */
 const missing = new Set();
@@ -873,19 +993,21 @@ function barbell(done, n) {
 }
 
 /* ---------- SCREENS ---------- */
-let V = { kid: null, tab: 'work', day: null, ptab: 'rev', adj: {}, did: {}, open: false, cash: null, arm: null, msg: '' };
+let V = { kid: null, tab: 'work', day: null, ptab: 'rev', adj: {}, did: {}, open: false, cash: null, arm: null, msg: '', focus: null };
 const status = () => mode === 'local' ? 'On this device only' : net === 'blocked' ? 'Sync blocked' : net === 'on' && !queue.length ? 'Synced' : net === 'on' ? 'Saving' : 'Offline, saved here';
 const chip = () => document.querySelectorAll('.net').forEach(e => e.textContent = status());
 
 function home() {
   return `<div class="home"><header class="top"><div class="wrap"><h1>Training</h1><div class="row"><span class="sm net">${status()}</span>${role === 'parent' || mode === 'local' ? '<button id="go-parents" data-a="parents">Parents</button>' : `<button id="signout" data-a="signout">${V.arm === 'out' ? (queue.length ? 'Not synced yet. Sign out?' : 'Tap again') : 'Sign out'}</button>`}</div></div></header>
-  <div class="boys">${KIDS.map(k => { const l = level(k), b = bank(k), s = streak(k), t = sessions(k)[today()];
-    return `<button class="boy ${k}" id="go-${k}" data-a="kid" data-k="${k}">${plateArt(l.part)}<span><span class="nm">${PLANS[k].nick}</span><span class="fig">${l.name}${mode === 'cloud' && role === k ? ', signed in' : ''}</span></span>
-    <span class="fig"><span>${b.week.fin > 3 ? b.week.fin : b.week.fin + ' of 3'} workouts this week</span><span>${s ? s + '-day streak' : 'Start a streak'}</span><span>${usd(b.balance / settings().rate)} in the bank</span><span>${t?.fin ? 'Done for today' : t ? 'Workout started' : ''}</span></span></button>`; }).join('')}</div></div>`;
+  <div class="boys">${KIDS.map(k => { const l = level(k), b = bank(k), s = streak(k), t = sessions(k)[today()], D = t?.day || suggest(k), on = kidData(k).plan?.[today()] || schedule(k).includes(new Date().getDay());
+    return `<button class="boy ${k}" id="go-${k}" data-a="kid" data-k="${k}">${plateArt(l.part)}${GYM.still(k)}<span><span class="nm">${PLANS[k].nick}</span><span class="fig">${l.name}${mode === 'cloud' && role === k ? ', signed in' : ''}</span></span>
+    <span class="tod"><b>${t?.fin ? 'Done for today' : t ? 'Workout started' : on ? 'Today: ' + dayName(D) : 'Rest day'}</b>${t?.fin || (!t && !on) ? '' : `<span>${esc(PLANS[k].days[D].t)}</span>`}<span>${b.week.fin > 3 ? b.week.fin : b.week.fin + ' of 3'} workouts this week</span><span>${s ? s + '-day streak' : 'Start a streak'}, ${usd(b.balance / settings().rate)}</span></span></button>`; }).join('')}</div></div>`;
 }
 function kidScreen(k) {
-  const P = PLANS[k], s = sessions(k)[today()], D = V.day = s ? s.day : dayList(k).includes(V.day) ? V.day : suggest(k), list = drills(k, D);
-  const l = level(k), tabs = [['work', 'Workout'], ['gym', 'Gym'], ['bank', 'Bank'], ['level', 'Level'], ['cal', 'Calendar']];
+  const P = PLANS[k], s = sessions(k)[today()], D = V.day = s ? s.day : dayList(k).includes(V.day) && !thirdInRow(k, V.day) ? V.day : suggest(k), list = drills(k, D);
+  const focus = V.tab === 'work' && V.focus != null && can(k) && !s?.fin; if (!focus && s?.fin) V.focus = null;
+  if (focus) return `<div class="${k}"><header class="field"><div class="wrap"><div class="bar1"><button id="unfocus" data-a="unfocus" class="pill" style="padding-left:0">Full list</button><h1 style="font-size:30px;text-align:right">${P.nick}, ${dayName(D)}</h1></div>${barbell(list.filter(d => s?.done?.[d.id]).length, list.length)}<div style="height:8px"></div></div></header><main class="wrap">${focusView(k, D, list, s)}</main></div>`;
+  const l = level(k), tabs = [['work', 'Workout'], ['gym', 'Gym'], ['bank', 'Bank'], ['level', 'Stats'], ['cal', 'Calendar']];
   return `<div class="${k}"><header class="field"><div class="wrap"><div class="bar1"><button id="back" data-a="home" class="pill" style="padding-left:0">Back</button><h1>${P.nick}</h1><span class="pill">${l.name}</span></div>
     ${V.tab === 'work' ? barbell(list.filter(d => s?.done?.[d.id]).length, list.length) : '<div style="height:14px"></div>'}
     <div class="tabs" role="tablist">${tabs.map(([t, n]) => `<button role="tab" id="tab-${t}" data-a="tab" data-t="${t}" aria-selected="${V.tab === t}">${n}</button>`).join('')}</div></div></header>
@@ -896,10 +1018,11 @@ function workout(k, D, list, s) {
   const must = list.filter(d => !d.opt && !s?.done?.[d.id]).length, wk = blockWeek();
   if (!can(k)) return `<p class="note">${s ? `This is ${P.nick}'s workout today.` : `${P.nick} hasn't started today.`} You can look, but only ${P.nick} can change it.</p>${shown(k, D, list, s, each)}`;
   const paid = isExtra(k, D) ? 1 : b.week.main.filter(x => x[0] !== today()).length < 3;
-  return `<div class="days">${dayList(k).map(x => `<button class="line" id="day-${x}" data-a="day" data-d="${x}" aria-pressed="${x === D}" ${s?.fin && x !== D ? 'disabled' : ''}>${V.arm === 'day-' + x ? 'Tap again to switch' : dayName(x)}</button>`).join('')}</div>${V.arm?.startsWith('day-') ? '<p class="sm" style="margin-top:8px">Switching clears the drills you checked off today.</p>' : ''}
+  return `<div class="days">${dayList(k).map(x => `<button class="line" id="day-${x}" data-a="day" data-d="${x}" aria-pressed="${x === D}" ${(s?.fin && x !== D) || (x !== D && thirdInRow(k, x)) ? 'disabled' : ''}>${V.arm === 'day-' + x ? 'Tap again to switch' : dayName(x)}</button>`).join('')}</div>${V.arm?.startsWith('day-') ? '<p class="sm" style="margin-top:8px">Switching clears the drills you checked off today.</p>' : ''}${!s?.fin && dayList(k).some(x => x !== D && thirdInRow(k, x)) ? `<p class="sm mut" style="margin-top:8px">You did ${dayName(dayList(k).find(x => thirdInRow(k, x)))} two times in a row, so pick a different one today.</p>` : ''}
   <h2 style="margin-top:14px">${esc(day.t)}</h2><p class="mut">${day.minutes || P.minutes}${k === 'lenny' && !day.team && !day.extra && !day.trip ? `. Week ${wk} of 4${wk === 4 ? ', the lighter week' : ''}` : ''}</p>
   ${paid ? '' : '<p class="note" style="margin-top:12px">You already have three workouts this week. This one counts for your level, but it earns no more XP.</p>'}
   ${day.note ? `<p class="note" style="margin-top:12px">${esc(day.note)}</p>` : ''}
+  ${s?.fin ? '' : `<button class="btn startb" id="startb" data-a="focus" data-i="go">${s ? 'Keep going' : 'Start workout'}</button>`}
   ${body(k, D, list, s, each)}
   <div class="fin">${s?.fin ? `<h2>Workout done</h2><p>${num(b.pay[today()])} XP earned today. Rest up and come back next training day.</p>` : `<div class="row"><button class="btn" id="finish" data-a="finish" ${s && !must ? '' : 'disabled'}>Finish workout</button><span>${must ? plural(must, 'drill') + ' to go' : `Adds ${Math.round(.2 * base)} XP`}</span></div>
   ${s ? `<p style="margin-top:14px"><button class="line sm" id="clear" data-a="clear">${V.arm === 'clear' ? 'Tap again to clear today' : "Clear today's workout"}</button></p>` : ''}`}</div>${askBox(k, D, list)}`;
@@ -908,14 +1031,14 @@ const ABOUT = { workout: 'The workout', app: 'The app' };
 const comments = k => Object.entries(kidData(k).comments || {}).sort((a, b) => b[1].ts - a[1].ts);
 const KIND = { up: 'More weight', down: 'Less weight', more: 'More reps or time', less: 'Fewer reps or time', swap: 'Swap exercise', app: 'App idea' };
 function askBox(k, D, list) {
-  const w = V.kind || 'up', fit = list.filter(d => d.cat !== 'mob' || !d.list), says = c => c.kind ? (c.st === 'y' ? (c.build ? 'On the build list' : 'Approved') : c.st === 'n' ? 'Not this time' : 'Waiting') : c.seen ? 'Read' : 'Sent';
+  const w = V.kind || 'up', fit = list.filter(d => d.cat !== 'mob' || !d.list), says = c => c.kind === 'hurt' ? (c.seen ? 'OK to train again' : 'A parent was told') : c.kind ? (c.st === 'y' ? (c.build ? 'On the build list' : 'Approved') : c.st === 'n' ? 'Not this time' : 'Waiting') : c.seen ? 'Read' : 'Sent';
   return `<section class="ask"><h2>Ask for a change</h2><p class="mut">Pick what you want changed. A parent decides.</p>
   <form id="commentform" data-k="${k}"><div class="kinds">${Object.entries(KIND).map(([v, t]) => `<button type="button" class="line" id="kd-${v}" data-a="kind" data-v="${v}" aria-pressed="${v === w}">${t}</button>`).join('')}</div>
   ${w === 'app' ? '' : `<label>Exercise<select id="qx" data-pick="1">${fit.map(d => `<option value="${d.id}" ${d.id === V.pick ? 'selected' : ''}>${esc(d.name)}</option>`).join('')}</select></label>`}
   <label>${w === 'app' ? 'Your idea' : w === 'swap' ? 'Swap it for what, and why' : 'How much, or why'}<textarea id="ctext" rows="2" maxlength="300"></textarea></label><button class="btn" style="justify-self:start">Send</button></form>
   ${comments(k).slice(0, 6).map(([, c]) => `<div class="it"><span>${c.kind ? `<b>${esc(kindName(c))}</b><br>` : ''}${esc(c.text)}<br><span class="sm mut">${nice(c.date)}</span></span><b class="sm">${says(c)}</b></div>`).join('')}</section>`;
 }
-const kindName = c => c.kind === 'freeze' ? 'Streak freeze, ' + nice(c.on) : (KIND[c.kind] || 'Change') + (c.drill ? ', ' + drillName(c.drill) : '');
+const kindName = c => c.kind === 'hurt' ? `${c.spot} hurt, ${drillName(c.drill)}` : c.kind === 'freeze' ? 'Streak freeze, ' + nice(c.on) : (KIND[c.kind] || 'Change') + (c.drill ? ', ' + drillName(c.drill) : '');
 const drillName = id => DRILLS[id]?.[0] || id;
 const shown = (k, D, list, s, each) => `<div class="days">${dayList(k).map(x => `<button class="line" id="day-${x}" data-a="day" data-d="${x}" aria-pressed="${x === D}" ${s && x !== D ? 'disabled' : ''}>${dayName(x)}</button>`).join('')}</div><h2 style="margin-top:14px">${esc(PLANS[k].days[D].t)}</h2>${body(k, D, list, s, each)}`;
 const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 13 5 5L20 6"/></svg>', TRI = '<svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0v14l12-7z"/></svg>';
@@ -928,11 +1051,17 @@ function body(k, D, list, s, each) {
   const ps = parts(k, D, list), off = s?.fin || !can(k) ? 'disabled' : '', fin = p => p.ex.every(d => s?.done?.[d.id]);
   return `<ol class="plan">${ps.map((p, i) => `<li class="${fin(p) ? 'ok' : ''}"><i>${i + 1}</i><b>${esc(p.t)}</b><span>${fin(p) ? 'Done' : `${p.sum}, ${p.ex.length * each} XP`}</span></li>`).join('')}</ol>${ps.map((p, i) => PART[p.type](p, k, s, off, i)).join('')}`;
 }
+function oneEx(d, j, k, s, off) {
+  const n = s?.sets?.[d.id] || 0, w = d.timer ? 'round' : 'set';
+      return `<div class="ex"><span class="num ${s?.done?.[d.id] ? 'did' : ''}">${j + 1}</span>${photo(d)}<div style="grid-column:3/-1"><h3>${esc(d.name)}</h3><p class="rx">${d.sets > 1 ? plural(d.sets, w) + ' of ' : ''}${esc(d.reps)}${d.text ? '. ' + esc(d.text) : ''}</p><p class="cue">${esc(d.cue)}${d.rest && d.sets > 1 ? ` Rest ${d.rest} sec between sets.` : ''}</p>${d.pp ? '<span class="tag pp">Parent present</span>' : ''}${d.opt ? '<span class="tag">OK to skip if short on time</span>' : ''}</div>
+      <div class="sets">${Array.from({ length: d.sets }, (_, x) => `<div class="sw"><button class="set" id="s-${d.id}-${x}" data-a="set" data-d="${d.id}" data-i="${x}" aria-pressed="${x < n}" aria-label="${esc(d.name)}, ${w} ${x + 1}" ${off}>${x + 1}</button>${d.lb ? chipW(s, d, x, 'set ' + (x + 1), off) : ''}</div>`).join('')}</div>
+      ${d.timer && !off ? `<div class="act"><button class="play" id="t-${d.id}" data-a="timer" data-d="${d.id}">${TRI}Start timer</button></div>` : ''}${extras(k, d, s, off)}</div>`;
+}
 const PART = {
   warm(p, k, s, off) {
     const d = p.ex[0], all = !!s?.done?.[d.id];
     return `<section class="warm" id="part-${d.id}"><div class="ban0"><div><h2>${p.t}</h2><p>Do each one once, in order. ${p.t === 'Warm-up' ? 'Keep moving.' : 'Slow and easy.'}</p><p class="mut sm">${esc(d.reps)}</p></div>${photo(d)}</div>
-    ${d.list.map((x, i) => { const [t, n] = timed(x), on = all || !!s?.tick?.[d.id]?.['x' + i]; return `<div class="tick ${on ? 'on' : ''}"><button class="ck" id="k-${d.id}-${i}" data-a="tick" data-d="${d.id}" data-i="${i}" aria-pressed="${on}" aria-label="${esc(t)} done" ${off}>${TICK}</button><b>${esc(t)}</b>${n && !off ? `<button class="play" id="p-${d.id}-${i}" data-a="play" data-d="${d.id}" data-i="${i}" aria-label="Start ${esc(t)}, ${clockText(n)}">${TRI}${clockText(n)}</button>` : n ? `<span>${clockText(n)}</span>` : ''}</div>`; }).join('')}</section>`;
+    ${d.list.map((x, i) => { const [t, n] = timed(x), on = all || !!s?.tick?.[d.id]?.['x' + i]; return `<div class="tick ${on ? 'on' : ''}"><button class="ck" id="k-${d.id}-${i}" data-a="tick" data-d="${d.id}" data-i="${i}" aria-pressed="${on}" aria-label="${esc(t)} done" ${off}>${TICK}</button><b>${esc(t)}</b>${n && !off ? `<button class="play" id="p-${d.id}-${i}" data-a="play" data-d="${d.id}" data-i="${i}" aria-label="Start ${esc(t)}, ${clockText(n)}">${TRI}${clockText(n)}</button>` : n ? `<span>${clockText(n)}</span>` : ''}</div>`; }).join('')}${hurtLine(k, d, s, off)}</section>`;
   },
   circ(p, k, s, off, i) {
     const r = roundOf(p, s), end = p.ex.every(d => s?.done?.[d.id]);
@@ -950,33 +1079,40 @@ const PART = {
   },
   one(p, k, s, off, i) {
     return `<section class="part one" id="part-${i}"><div class="ban">${DOWN}<h2>${p.t}</h2><p>Finish every set of an exercise before you move to the next one. The rest timer starts when you tap a set.</p></div>
-    ${p.ex.map((d, j) => { const n = s?.sets?.[d.id] || 0, w = d.timer ? 'round' : 'set';
-      return `<div class="ex"><span class="num ${s?.done?.[d.id] ? 'did' : ''}">${j + 1}</span>${photo(d)}<div style="grid-column:3/-1"><h3>${esc(d.name)}</h3><p class="rx">${d.sets > 1 ? plural(d.sets, w) + ' of ' : ''}${esc(d.reps)}${d.text ? '. ' + esc(d.text) : ''}</p><p class="cue">${esc(d.cue)}${d.rest && d.sets > 1 ? ` Rest ${d.rest} sec between sets.` : ''}</p>${d.pp ? '<span class="tag pp">Parent present</span>' : ''}${d.opt ? '<span class="tag">OK to skip if short on time</span>' : ''}</div>
-      <div class="sets">${Array.from({ length: d.sets }, (_, x) => `<div class="sw"><button class="set" id="s-${d.id}-${x}" data-a="set" data-d="${d.id}" data-i="${x}" aria-pressed="${x < n}" aria-label="${esc(d.name)}, ${w} ${x + 1}" ${off}>${x + 1}</button>${d.lb ? chipW(s, d, x, 'set ' + (x + 1), off) : ''}</div>`).join('')}</div>
-      ${d.timer && !off ? `<div class="act"><button class="play" id="t-${d.id}" data-a="timer" data-d="${d.id}">${TRI}Start timer</button></div>` : ''}${extras(k, d, s, off)}</div>`; }).join('')}</section>`;
+    ${p.ex.map((d, j) => oneEx(d, j, k, s, off)).join('')}</section>`;
   }
 };
+/* One thing at a time: each step is a warm-up, a whole circuit, a timed flow, or a single exercise. */
+const steps = (k, D, list) => parts(k, D, list).flatMap(p => p.type === 'one' ? p.ex.map(d => ({ p, d, t: d.name, ids: [d] })) : [{ p, t: p.type === 'flow' ? p.ex[0].name : p.t, ids: p.ex }]);
+const stepDone = (x, s) => x.ids.every(d => s?.done?.[d.id]);
+function focusView(k, D, list, s) {
+  const all = steps(k, D, list), i = V.focus = Math.min(Math.max(0, V.focus), all.length - 1), x = all[i], ok = stepDone(x, s), next = all[i + 1], must = list.filter(d => !d.opt && !s?.done?.[d.id]).length;
+  return `<div class="focus"><div class="dots" role="img" aria-label="Step ${i + 1} of ${all.length}">${all.map((y, j) => `<i class="${stepDone(y, s) ? 'did' : ''} ${j === i ? 'now' : ''}"></i>`).join('')}</div>
+  ${x.d ? `<section class="part one solo">${oneEx(x.d, i, k, s, '')}</section>` : PART[x.p.type](x.p, k, s, '', i)}
+  <div class="nx">${i ? `<button class="line" id="fx-back" data-a="focus" data-i="${i - 1}">Back</button>` : '<span></span>'}${next ? `<button class="${ok ? 'btn' : 'line'}" id="fx-next" data-a="focus" data-i="${i + 1}">${ok ? 'Next' : 'Skip to'}: ${esc(next.t)}</button>` : `<button class="btn" id="finish" data-a="finish" ${s && !must ? '' : 'disabled'}>${must ? plural(must, 'drill') + ' to go' : 'Finish workout'}</button>`}</div>
+  ${!next && must ? `<p style="margin-top:12px"><button class="line" id="fx-left" data-a="focus" data-i="${all.findIndex(y => y.ids.some(d => !d.opt && !s?.done?.[d.id]))}">Go to what's left</button></p>` : ''}</div>`;
+}
 const gap = k => PLANS[k].gap || 3;   // seconds to switch between timed moves
 const chipW = (s, d, j, l, off) => `<button class="wt ${wt(s, d, j) !== d.lb ? 'diff' : ''}" id="w-${d.id}-${j}" data-a="weight" data-d="${d.id}" data-j="${j}" aria-label="${esc(d.name)}, ${l}: ${wt(s, d, j)} pounds. Change" ${off}>${wt(s, d, j)} lb</button>`;
 /* what he logs and how it felt */
 function extras(k, d, s, off) {
-  const done = !!s?.done?.[d.id], cl = s?.clean?.[d.id], last = lastEntry(k, d.id, 'note'), ro = can(k) ? '' : 'disabled';
+  const done = !!s?.done?.[d.id] && !s.hurt?.[d.id], cl = s?.clean?.[d.id], last = lastEntry(k, d.id, 'note'), ro = can(k) ? '' : 'disabled';
   return `${d.log && (can(k) || s?.note?.[d.id]) ? `<div class="act"><span class="log"><input id="n-${d.id}" data-log="${d.id}" maxlength="60" placeholder="${esc(d.log)}" aria-label="${esc(d.name + ': ' + d.log)}" value="${esc(s?.note?.[d.id])}" ${off}>${last ? `<span class="sm mut">Last time: ${esc(last[1].note[d.id])}</span>` : ''}</span></div>` : ''}
   ${done && d.cat !== 'mob' && (can(k) || s?.feel?.[d.id]) ? `<div class="act choice"><span class="sm">How did it feel?</span>${Object.entries(FEEL).map(([v, t]) => `<button class="line" id="f-${d.id}-${v}" data-a="feel" data-d="${d.id}" data-v="${v}" aria-pressed="${s?.feel?.[d.id] === v}" ${ro}>${t}</button>`).join('')}</div>` : ''}
-  ${d.lb && done && (can(k) || cl != null) ? `<div class="act choice"><span class="sm">How were the reps?</span>${[[1, 'All clean'], [0, 'Got sloppy']].map(([v, t]) => `<button class="line" id="c-${d.id}-${v}" data-a="clean" data-d="${d.id}" data-v="${v}" aria-pressed="${cl === v}" ${ro}>${t}</button>`).join('')}</div>` : ''}`;
+  ${d.lb && done && (can(k) || cl != null) ? `<div class="act choice"><span class="sm">How were the reps?</span>${[[1, 'All clean'], [0, 'Got sloppy']].map(([v, t]) => `<button class="line" id="c-${d.id}-${v}" data-a="clean" data-d="${d.id}" data-v="${v}" aria-pressed="${cl === v}" ${ro}>${t}</button>`).join('')}</div>` : ''}${hurtLine(k, d, s, off)}`;
 }
 function bankTab(k) {
   const b = bank(k), P = PLANS[k], set = settings(), max = Math.floor(b.free / set.rate), min = Math.max(1, Math.ceil(set.minXp / set.rate));
   V.cash = Math.min(max, Math.max(min, V.cash ?? max));
   const reqs = Object.entries(kidData(k).requests || {}).sort((a, c) => c[1].ts - a[1].ts), rewards = Object.entries(set.rewards || {});
-  const gifts = Object.values(kidData(k).gifts || {}).sort((a, c) => c.ts - a.ts);
+  const L = moneyChart(k);
   return `<div class="two"><div><p class="money">${usd(b.balance / set.rate)}</p><p style="font-size:20px">${num(b.balance)} XP saved. ${num(set.rate)} XP is $1.</p>
   <h3 style="margin-top:26px">This week</h3><div class="meter"><i style="width:${Math.min(100, 100 * b.week.total / P.max)}%"></i></div><p>${num(b.week.total)} of ${num(P.max)} XP. ${b.week.fin >= 3 ? `The ${P.bonus} XP bonus is yours.` : `Finish ${plural(3 - b.week.fin, 'more workout')} for a ${P.bonus} XP bonus.`}</p></div>
+  ${L ? `<div>${L}</div>` : ''}
   ${can(k) ? `<div><h2>Cash out</h2>${max >= min ? `<div class="step"><button class="line" id="cash-dn" data-a="cash" data-v="-1" aria-label="One dollar less" ${V.cash <= min ? 'disabled' : ''}>&minus;</button><output>$${V.cash}</output><button class="line" id="cash-up" data-a="cash" data-v="1" aria-label="One dollar more" ${V.cash >= max ? 'disabled' : ''}>+</button></div>
   <button class="btn" id="cash-go" data-a="request">Request cash-out</button><p class="sm mut" style="margin-top:8px">A parent approves it before any XP leaves your bank.</p>` : `<p>You can cash out at ${num(min * set.rate)} XP. ${num(Math.max(0, min * set.rate - b.free))} XP to go.</p>`}
   ${rewards.length ? `<h2 style="margin:28px 0 8px">Rewards</h2>${rewards.map(([id, r]) => `<div class="it"><span><b>${esc(r.name)}</b><br><span class="mut">${num(r.xp)} XP</span></span><button class="btn" id="rw-${id}" data-a="reward" data-r="${id}" ${b.free < r.xp ? 'disabled' : ''}>Request</button></div>`).join('')}` : ''}</div>` : ''}
-  <div><h2 style="margin-bottom:8px">Requests</h2>${reqs.slice(0, 12).map(([, r]) => `<div class="it"><span><b>${esc(r.label)}</b><br><span class="sm mut">${nice(r.date)}, ${num(r.xp)} XP</span></span><b>${{ pending: 'Waiting', approved: 'Approved', declined: 'Not this time' }[r.status]}</b></div>`).join('') || '<p class="mut">Nothing requested yet.</p>'}</div>
-  ${gifts.length ? `<div><h2 style="margin-bottom:8px">Bonus XP</h2>${gifts.slice(0, 12).map(g => `<div class="it"><span>${esc(g.note || 'From a parent')}<br><span class="sm mut">${nice(g.date)}</span></span><b>+${num(g.xp)}</b></div>`).join('')}</div>` : ''}</div>`;
+  <div><h2 style="margin-bottom:8px">Requests</h2>${reqs.slice(0, 12).map(([, r]) => `<div class="it"><span><b>${esc(r.label)}</b><br><span class="sm mut">${nice(r.date)}, ${num(r.xp)} XP</span></span><b>${{ pending: 'Waiting', approved: 'Approved', declined: 'Not this time' }[r.status]}</b></div>`).join('') || '<p class="mut">Nothing requested yet.</p>'}</div></div>`;
 }
 /* ---------- CALENDAR: plan workouts, ask for a streak freeze, send the plan to a phone calendar ---------- */
 const FLAKE = '<svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M9 4l3 3 3-3M9 20l3-3 3 3"/></svg>';
@@ -990,20 +1126,22 @@ function calTab(k) {
   const freeze = kd.freeze?.[on] ? '<p>This day has a streak freeze. Missing it won\'t break the streak.</p>' : ask ? '<p>Streak freeze asked for. Waiting for a parent.</p>' : ok && tr && !s?.fin && on >= addDays(t, -7) && on <= addDays(t, 21) ? `<button class="line" id="askfreeze" data-a="askfreeze" data-d="${on}">Ask for a streak freeze</button>` : '';
   return `<div class="calwrap"><h2>${up.length ? plural(up.length, 'workout') + ' planned' : 'Plan your workouts'}</h2><p class="mut">Tap a day, then pick a workout. Days with a thick edge are training days.</p>
   <div class="cal5">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => `<i>${x}</i>`).join('')}${Array.from({ length: 35 }, (_, i) => cell(addDays(from, i))).join('')}</div>
-  <section class="dayplan"><h2>${on === t ? 'Today' : nice(on)}</h2>${s?.fin ? `<p>${dayName(s.day)} is done.</p>` : on < t ? `<p>${s ? 'Started but not finished.' : 'No workout.'}</p>` : ok ? `<div class="days">${dayList(k).map(x => `<button class="line" id="pl-${x}" data-a="plan" data-d="${on}" data-v="${x}" aria-pressed="${D === x}">${dayName(x)}</button>`).join('')}</div>${D && PLANS[k].days[D] ? `<p>${esc(PLANS[k].days[D].t)}</p>` : ''}` : `<p>${D ? dayName(D) + ' is planned.' : 'Nothing planned.'}</p>`}${freeze}</section>
+  <section class="dayplan"><h2>${on === t ? 'Today' : nice(on)}</h2>${s?.fin ? `<p>${dayName(s.day)} is done.</p>` : on < t ? `<p>${s ? 'Started but not finished.' : 'No workout.'}</p>` : ok ? `<div class="days">${dayList(k).map(x => `<button class="line" id="pl-${x}" data-a="plan" data-d="${on}" data-v="${x}" aria-pressed="${D === x}" ${D !== x && thirdInRow(k, x, on) ? 'disabled title="That would be three in a row"' : ''}>${dayName(x)}</button>`).join('')}</div>${D && PLANS[k].days[D] ? `<p>${esc(PLANS[k].days[D].t)}</p>` : ''}` : `<p>${D ? dayName(D) + ' is planned.' : 'Nothing planned.'}</p>`}${freeze}</section>
   ${ok ? `<section><h2>Phone reminders</h2><p class="mut">Adds your planned workouts to your phone's calendar, with an alert 30 minutes before. Do it again if your plan changes.</p><form id="icsform"><label>Workout time<input id="ictime" type="time" value="${store.get('trainapp:time') || '16:00'}" required></label><button class="btn" ${up.length ? '' : 'disabled'}>Add to my calendar</button></form>${up.length ? '' : '<p class="sm mut" style="margin-top:8px">Plan a workout first.</p>'}</section>` : ''}</div>`;
 }
 function icsFile(k, time) {
   const at = (d, m) => { const x = day0(d); x.setHours(+time.slice(0, 2), +time.slice(3) + m); return ymd(x).replace(/-/g, '') + 'T' + String(x.getHours()).padStart(2, '0') + String(x.getMinutes()).padStart(2, '0') + '00'; }, now = new Date().toISOString().replace(/[-:]|\.\d+/g, '');
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Training//Workouts//EN', ...coming(k).flatMap(([d, D]) => ['BEGIN:VEVENT', `UID:${k}-${d}@training-app`, 'DTSTAMP:' + now, 'DTSTART:' + at(d, 0), 'DTEND:' + at(d, 45), `SUMMARY:Workout: ${dayName(D)}`, 'DESCRIPTION:' + PLANS[k].days[D].t.replace(/,/g, '\\,'), 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Workout in 30 minutes', 'TRIGGER:-PT30M', 'END:VALARM', 'END:VEVENT']), 'END:VCALENDAR', ''].join('\r\n');
 }
+const CUP = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 6h22v12a11 11 0 0 1-22 0z"/><path d="M13 10H5c0 9 4 13 10 13M35 10h8c0 9-4 13-10 13" fill="none" stroke="currentColor" stroke-width="4"/><path d="M21 28h6v7h6v7H15v-7h6z"/></svg>';
 function levelTab(k) {
-  const l = level(k), st = streak(k), start = addDays(monday(today()), -21), all = sessions(k);
-  return `<div class="two"><div><h2>${l.next ? `${plural(l.next[1] - l.n, 'workout')} to ${l.next[0]}` : 'You made GOAT'}</h2><div class="meter"><i style="width:${l.part * 100}%"></i></div><p style="margin-bottom:14px">${plural(l.n, 'workout')} finished</p>
-  ${LEVELS.map(([n, w], i) => `<div class="lv ${i === l.i ? 'now' : i < l.i ? 'got' : ''}"><i></i><b>${n}</b><span>${w ? w + ' workouts' : 'Start'}</span></div>`).join('')}</div>
-  <div><h2>${st ? plural(st, 'training day') + ' in a row' : 'No streak yet'}</h2><p class="mut">Rest days don't break it. Miss one? Make it up before the next training day, or ask for a streak freeze on the Calendar tab.</p>
-  <div class="cal">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => `<b>${x}</b>`).join('')}${Array.from({ length: 28 }, (_, i) => { const d = addDays(start, i); return `<span class="${all[d]?.fin ? 'f' : ''} ${d === today() ? 't' : ''}" ${all[d]?.fin ? 'title="Workout finished"' : ''}>${day0(d).getDate()}</span>`; }).join('')}</div>
-  <h3 style="margin:26px 0 4px">Streak badges</h3>${BADGES.map(n => `<div class="lv ${Object.keys(kidData(k).badges || {}).includes('b' + n) ? 'got' : ''}"><i></i><b>${n} in a row</b></div>`).join('')}</div></div>`;
+  const l = level(k), st = streak(k), R = records(k), cups = trophies(k), won = Object.keys(kidData(k).badges || {});
+  return `<div class="two"><div><h2>${l.next ? `${plural(l.next[1] - l.n, 'workout')} to ${l.next[0]}` : 'You made GOAT'}</h2><div class="meter"><i style="width:${l.part * 100}%"></i></div><p>${plural(l.n, 'workout')} finished</p>
+  <div class="lvls">${LEVELS.map(([n, w], i) => `<span class="${i === l.i ? 'now' : i < l.i ? 'got' : ''}"><b>${n}</b>${w || 'Start'}</span>`).join('')}</div>
+  <h2 style="margin-top:34px">${st ? plural(st, 'training day') + ' in a row' : 'No streak yet'}</h2><p class="mut">Rest days don't break it. Miss one? Make it up before the next training day, or ask for a streak freeze on the Calendar tab.</p>
+  <div class="badges">${BADGES.map(n => `<span class="${won.includes('b' + n) ? 'got' : ''}"><b>${n}</b>in a row<br>${worth({ xp: STREAKS[n][0], bucks: STREAKS[n][1] }).replace(', ', '<br>')}</span>`).join('')}</div>
+  <h2 style="margin-top:34px">Trophies</h2><p class="mut">Win each one once. ${plural(cups.filter(c => c.won).length, 'trophy').replace('trophys', 'trophies')} so far.</p><div class="cups">${cups.map(c => `<article class="${c.won ? 'got' : ''}">${CUP}<div><h3>${c.name}</h3><p>${c.how}</p><p class="sm"><b>${worth(c)}</b>${c.won ? `. Won${c.on ? ' ' + nice(c.on) : ''}` : ''}</p>${c.won ? '' : `<div class="cb"><i style="width:${100 * c.n / c.goal}%"></i></div><span class="sm">${c.n} of ${c.goal}</span>`}</div></article>`).join('')}</div></div>
+  <div><h2>Personal records</h2>${R.list.length ? `<p class="mut">Tap one to see the chart. A workout with a new record earns 100 Builder Bucks.</p>${R.list.sort((a, b) => a.on < b.on ? 1 : -1).map((r, i) => `<button class="rec" id="rec-${i}" data-a="rec" data-n="${esc(r.name)}"><span><b>${esc(r.name)}</b><br><span class="sm mut">${r.pts.length > 1 ? 'Best on ' + nice(r.on) : 'First one saved'}</span></span>${chart(r)}<strong>${r.best} ${r.unit}</strong></button>`).join('')}` : '<p class="mut">Finish a lift with all clean reps, or write down a time. Your best shows up here.</p>'}</div></div>`;
 }
 
 /* ---------- PARENT DASHBOARD ---------- */
@@ -1017,12 +1155,12 @@ function parents() {
     <label>PIN<input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8"></label>${pin ? '' : '<label>PIN again<input id="pin2" type="password" inputmode="numeric" autocomplete="off" maxlength="8"></label>'}
     <p class="err" role="alert">${esc(V.msg)}</p><button class="btn">${pin ? 'Open' : 'Save PIN'}</button>
     ${pin && mode === 'cloud' ? '<button type="button" class="line" id="forgot" data-a="forgot">Forgot PIN</button>' : ''}</form>`}</div>`;
-  const left = asks().filter(x => !x.c.st).length + waiting().length + notes().length, tabs = [['rev', left ? `Review (${left})` : 'Review'], ['home', 'Overview'], ['loads', 'Weights'], ['set', 'Settings']];
+  const left = asks().filter(x => !x.c.st).length + waiting().length + notes().length + KIDS.flatMap(aches).filter(a => !a.seen).length, tabs = [['rev', left ? `Review (${left})` : 'Review'], ['home', 'Overview'], ['loads', 'Weights'], ['set', 'Settings']];
   return `<div><header class="top"><div class="wrap"><h1>Parents</h1><div class="row"><span class="sm net">${status()}</span><button id="back" data-a="lock">Lock</button></div></div><div class="wrap tabs" style="display:flex">${tabs.map(([t, n]) => `<button role="tab" id="pt-${t}" data-a="ptab" data-t="${t}" aria-selected="${V.ptab === t}" style="box-shadow:none">${n}</button>`).join('')}</div></header>
   <main class="wrap">${net === 'blocked' ? '<p class="note"><b>Firebase refused to sync.</b> Publish the security rules that came with the app, then <button class="line" id="retry" data-a="retry">Try again</button></p>' : ''}${mode === 'local' ? '<p class="note">This copy saves on this device only. Sign in on the hosted app to sync all devices.</p>' : ''}${V.ptab === 'rev' ? review() : V.ptab === 'home' ? overview() : V.ptab === 'loads' ? loads() : settingsTab()}</main></div>`;
 }
 /* ---------- REVIEW: what the boys asked for, and what their ratings changed ---------- */
-const asks = () => KIDS.flatMap(k => comments(k).filter(([id, c]) => c.kind && (!c.st || V.did[id] || (c.st === 'y' && c.build && !c.sent))).map(([id, c]) => ({ k, id, c }))).sort((a, b) => a.c.ts - b.c.ts);
+const asks = () => KIDS.flatMap(k => comments(k).filter(([id, c]) => c.kind && c.kind !== 'hurt' && (!c.st || V.did[id] || (c.st === 'y' && c.build && !c.sent))).map(([id, c]) => ({ k, id, c }))).sort((a, b) => a.c.ts - b.c.ts);
 const notes = () => KIDS.flatMap(k => comments(k).filter(([, c]) => !c.kind && !c.seen).map(([id, c]) => ({ k, id, ...c }))).sort((a, b) => a.ts - b.ts);
 const everyDay = k => [...PLANS[k].order, ...(k === 'lenny' ? ['D', 'R1', 'R2'] : []), 'V'];
 const ratings = () => KIDS.flatMap(k => everyDay(k).flatMap(D => drills(k, D, '9999').flatMap(d => d.hist.map(x => ({ ...x, name: d.name, last: x === d.hist.at(-1) })))));
@@ -1042,7 +1180,8 @@ function review() {
   const list = all.filter(x => x.c.st === 'y' && x.c.build && !x.c.sent), open = a => a.filter(x => !x.c.st).length, n1 = open(need) + wait.length, n2 = open(idea), old = notes(), cash = KIDS.flatMap(k => Object.values(kidData(k).requests || {})).filter(r => r.status === 'pending').length;
   const decide = ({ k, id, c }, build) => c.st ? `<div class="dec"><b>${c.st === 'n' ? 'Declined' : c.build ? 'On the build list' : 'Approved'}</b>${V.did[id] || c.build ? `<button class="line" id="un-${id}" data-a="unask" data-k="${k}" data-c="${id}">Undo</button>` : ''}</div>` : `<div class="yn"><button class="yes" id="y-${id}" data-a="ansask" data-k="${k}" data-c="${id}" data-v="y">${build ? 'Add to the build list' : 'Approve'}</button><button class="line" id="n-${id}" data-a="ansask" data-k="${k}" data-c="${id}" data-v="n">No</button></div>`;
   const card = x => { const p = x.c.st ? null : askPlan(x); return `<article>${nick(x.k)}<h3>${x.c.kind === 'app' ? 'App idea' : esc(kindName(x.c)).replace(', ', ': ')}</h3><p class="mut">${x.c.text ? 'He wrote: ' + esc(x.c.text) : ''} <span class="sm">${nice(x.c.date)}${x.c.day && !['app', 'freeze'].includes(x.c.kind) ? ', ' + dayName(x.c.day) : ''}</span></p>${p ? `<div class="chg"><span>${p.now} now. Change to</span><div><button class="line" id="d-${x.id}" data-a="adj" data-c="${x.id}" data-v="${Math.max(p.val.lb && p.v === p.val.lb ? 1 : -20, p.v - p.step)}" aria-label="Lower">&minus;</button><b>${p.to}</b><button class="line" id="u-${x.id}" data-a="adj" data-c="${x.id}" data-v="${p.v + p.step}" aria-label="Higher">+</button></div></div>${p.over ? `<p class="err">${p.over}</p>` : ''}` : ''}${x.c.kind === 'freeze' ? '<p>If he misses this day, his streak holds.</p>' : ''}${decide(x, !p && x.c.kind !== 'freeze')}</article>`; };
-  return `<div class="rv"><section><h2>Needs your OK <span>${n1 ? n1 + ' left' : 'all done'}</span></h2><p class="mut">Changes to weights and exercises, and streak freezes. An approved change starts with his next workout.</p>${cash ? `<p class="note" style="margin-top:12px">${plural(cash, 'cash-out or reward request')} waiting. <button class="line" id="tocash" data-a="ptab" data-t="home">Open</button></p>` : ''}
+  const hurt = KIDS.flatMap(aches).filter(a => !a.seen);
+  return `<div class="rv">${hurt.length ? `<section><h2>Something hurts <span>${hurt.length}</span></h2><p class="mut">He stopped the exercise and kept his XP. Until you tap OK, the app tells him to check with you before doing it again.</p>${hurt.map(a => `<article>${nick(a.k)}<h3>${esc(a.spot)}: ${BAD[a.bad]?.toLowerCase() || ''}</h3><p>${esc(drillName(a.drill))}, ${dayName(a.day)}, ${nice(a.date)}</p><button class="yes" id="ha-${a.id}" data-a="seen" data-k="${a.k}" data-c="${a.id}">OK to train again</button></article>`).join('')}</section>` : ''}<section><h2>Needs your OK <span>${n1 ? n1 + ' left' : 'all done'}</span></h2><p class="mut">Changes to weights and exercises, and streak freezes. An approved change starts with his next workout.</p>${cash ? `<p class="note" style="margin-top:12px">${plural(cash, 'cash-out or reward request')} waiting. <button class="line" id="tocash" data-a="ptab" data-t="home">Open</button></p>` : ''}
   ${wait.map(x => `<article>${nick(x.k)}<h3>${esc(x.name)}</h3><p>${x.from} to <b>${x.to}</b></p><p class="mut">${esc(x.why)} on ${nice(x.date)}, ${dayName(x.D)}.${x.over ? ' This is over his weight limit.' : ''}</p><div class="yn"><button class="yes" id="wy-${x.eid}" data-a="okstep" data-k="${x.k}" data-e="${x.eid}">Approve</button><button class="line" id="wn-${x.eid}" data-a="nostep" data-k="${x.k}" data-e="${x.eid}">No</button></div></article>`).join('')}${need.map(card).join('')}</section>
   ${old.length ? `<section><h2>Comments</h2>${old.map(c => `<div class="it ${c.k}"><span><b>${PLANS[c.k].nick}, about ${(ABOUT[c.about] || 'something').toLowerCase()}</b><br>${esc(c.text)}<br><span class="sm mut">${nice(c.date)}${c.day ? ', ' + dayName(c.day) : ''}</span></span><button class="line" id="seen-${c.id}" data-a="seen" data-k="${c.k}" data-c="${c.id}">Mark as read</button></div>`).join('')}</section>` : ''}
   <section><h2>App ideas <span>${n2 ? n2 + ' left' : 'all done'}</span></h2><p class="mut">These need building, so nothing changes until Claude makes them.</p>${idea.map(card).join('')}
@@ -1099,7 +1238,7 @@ function render(remote) {
   if (id) document.getElementById(id)?.focus({ preventScroll: true });
   if (!T && !flash) bar();
 }
-const view = () => [mode, V.who, V.kid, V.open, V.ptab, V.tab].join();
+const view = () => [mode, V.who, V.kid, V.open, V.ptab, V.tab, V.focus].join();
 document.addEventListener('focusout', () => setTimeout(() => dirty && render(true), 50));
 
 /* ---------- SOUND, TIMER, CONFETTI ---------- */
@@ -1175,10 +1314,10 @@ function pop(html) { const p = $('#pop'); p.className = V.kid || ''; p.innerHTML
 
 /* ---------- ACTIONS ---------- */
 const sPath = k => `kids/${k}/sessions/${today()}`;
-function ensure(k) {
+function ensure(k, quiet) {
   const s = sessions(k)[today()]; if (s) return s;
   const D = V.day; const n = { day: D, kind: isExtra(k, D) ? 'extra' : 'main', base: isExtra(k, D) ? PLANS[k].days[D].base : PLANS[k].base, n: drills(k, D).length, start: Date.now() };
-  put(sPath(k), n); return n;
+  put(sPath(k), n, quiet); return n;
 }
 function setSets(k, d, n) {
   const s = structuredClone(ensure(k)); const was = !!s.done?.[d.id];
@@ -1223,11 +1362,11 @@ $('#sh').addEventListener('click', e => {
 const mine = fn => e => can(V.kid) && fn(e);
 const armed = (key, fn) => { if (V.arm === key) { V.arm = null; fn(); } else { V.arm = key; render(); setTimeout(() => { if (V.arm === key) { V.arm = null; render(true); } }, 4000); } };
 function ask(k, r) { put(`kids/${k}/requests/${uid()}`, { ...r, status: 'pending', ts: Date.now(), date: today() }); V.cash = null; tell(`${PLANS[k].nick} asked for: ${r.label}`); toast('Request sent to your parents'); render(); }
-const go = (kid, o = {}) => { V = { ...V, day: null, cash: null, arm: null, msg: '', open: false, tab: 'work', ptab: 'rev', adj: {}, did: {}, ...o, kid }; try { history.replaceState(null, '', kid ? '#' + kid : '#home'); } catch {} render(); scrollTo(0, 0); };
+const go = (kid, o = {}) => { V = { ...V, day: null, cash: null, arm: null, msg: '', open: false, tab: 'work', ptab: 'rev', adj: {}, did: {}, focus: null, ...o, kid }; try { history.replaceState(null, '', kid ? '#' + kid : '#home'); } catch {} render(); scrollTo(0, 0); };
 const A = {
   home: () => { stopTimer(); go(null); }, parents: () => { if (mode === 'local' || role === 'parent') go('parents'); }, lock: () => go(null), kid: e => { wake(); go(e.k); }, tab: e => { V.tab = e.t; V.cash = null; render(); }, ptab: e => { V.ptab = e.t; render(); scrollTo(0, 0); },
   day: e => {
-    const k = V.kid, s = sessions(k)[today()]; if (!s || !can(k)) { V.day = e.d; return render(); }
+    const k = V.kid, s = sessions(k)[today()]; if (thirdInRow(k, e.d)) return toast('That would be three in a row. Pick another one.'); if (!s || !can(k)) { V.day = e.d; return render(); }
     if (s.fin || s.day === e.d) return;
     const swap = () => { stopTimer(); V.day = e.d; put(sPath(k), null); };       // nothing is locked in until a workout is finished
     Object.values(s.sets || {}).some(n => n > 0) || Object.keys(s.note || {}).length ? armed('day-' + e.d, swap) : swap();
@@ -1260,6 +1399,15 @@ const A = {
     startTimer(d.name, ph, () => { if (live(k, d)) setSets(k, d, d.sets); });
   },
   quick: e => startTimer('Timer', [ready('Quick timer', 3), { k: 'go', t: 'Quick timer', s: +e.s }]),
+  range: e => { V.range = e.v; render(); }, mmore: () => { V.more = !V.more; render(); },
+  focus: e => {
+    const k = V.kid, D = V.day, s = sessions(k)[today()], all = steps(k, D, drills(k, D)); wake();
+    V.focus = e.i === 'go' ? Math.max(0, all.findIndex(x => !stepDone(x, s))) : +e.i; render(); scrollTo(0, 0);
+  },
+  unfocus: () => { V.focus = null; render(); scrollTo(0, 0); },
+  rec: e => { const r = records(V.kid).list.find(x => x.name === e.n); if (r) pop(`<h2>${esc(r.name)}</h2><p style="font-size:20px">Best: ${r.best} ${r.unit}${r.per ? ' ' + r.per : ''}, ${nice(r.on)}</p>${chart(r, 1)}<p>${r.pts.length > 1 ? `${nice(r.pts[0].date)} to ${nice(r.pts.at(-1).date)}, ${r.pts.length} workouts` : 'Do it again to start a line.'}</p>`); },
+  hurt: e => { stopTimer(); hurtForm(e.d); },
+  unhurt: e => { const k = V.kid, d = todays(k, e.d), s = structuredClone(sessions(k)[today()]); delete s.hurt[d.id]; if ((s.sets?.[d.id] || 0) < d.sets) delete s.done[d.id]; put(sPath(k), s); },
   weight: e => sheet(V.kid, todays(V.kid, e.d), +e.j),
   feel: e => { const p = `${sPath(V.kid)}/feel/${e.d}`; put(p, getIn(p) === e.v ? null : e.v); },
   pickday: e => { V.pickDay = e.d; render(); },
@@ -1288,13 +1436,13 @@ const A = {
   seen: e => put(`kids/${e.k}/comments/${e.c}/seen`, 1),
   clean: e => { const s = structuredClone(sessions(V.kid)[today()]); s.clean = { ...s.clean, [e.d]: +e.v }; put(sPath(V.kid), s); },
   finish: () => {
-    const k = V.kid, before = level(k).i, had = GYM.earned(k), s = sessions(k)[today()]; if (!s || s.fin) return; stopTimer();
+    const k = V.kid, before = level(k).i, had = GYM.earned(k), had2 = new Set(prizes(k).map(p => p.id)), s = sessions(k)[today()]; if (!s || s.fin) return; stopTimer();
     put(sPath(k) + '/fin', Date.now());
     const l = level(k), st = streak(k), b = bank(k);
     for (const n of BADGES) if (st >= n && !kidData(k).badges?.['b' + n]) put(`kids/${k}/badges/b${n}`, today());
     const w = waiting().filter(x => x.k === k && x.date === today()); if (w.length) tell(`${PLANS[k].nick} finished ${dayName(s.day)}. ${plural(w.length, 'weight change')} for you to review: ${w.map(x => `${x.name}, ${x.from} to ${x.to}`).join('; ')}`);
     confetti(); SND.done();
-    pop(`<h2>${l.i > before ? `New level: ${l.name}` : 'Workout done'}</h2><p style="font-size:20px">${num(b.pay[today()])} XP today${b.week.fin === 3 && s.kind !== 'extra' ? `, plus the ${PLANS[k].bonus} XP bonus for three workouts this week` : ''}. ${st > 1 ? plural(st, 'training day') + ' in a row.' : ''}</p><p style="font-size:20px">You also earned ${num(GYM.earned(k) - had)} Builder Bucks for your gym.</p>`);
+    pop(`<h2>${l.i > before ? `New level: ${l.name}` : 'Workout done'}</h2><p style="font-size:20px">${num(b.pay[today()])} XP today${b.week.fin === 3 && s.kind !== 'extra' ? `, plus the ${PLANS[k].bonus} XP bonus for three workouts this week` : ''}. ${st > 1 ? plural(st, 'training day') + ' in a row.' : ''}</p><p style="font-size:20px">You also earned ${num(GYM.earned(k) - had)} Builder Bucks for your gym.</p>${(records(k).wins[today()] || []).map(w => `<p class="pr1"><b>New record!</b> ${esc(w.name)}: ${w.v} ${w.unit}, was ${w.old}</p>`).join('')}${prizes(k).filter(p => !had2.has(p.id)).map(p => `<p class="pr1"><b>${/^b\d/.test(p.id) ? 'Streak reward' : 'New trophy'}!</b> ${p.name}: ${worth(p)}</p>`).join('')}`);
   },
   clear: () => armed('clear', () => { stopTimer(); put(sPath(V.kid), null); }),
   look: e => { const d = { id: e.d, name: e.n, cat: DRILLS[e.d][1] }; pop(`<h2>${esc(e.n)}</h2><div class="pic">${pic(d)}</div><p style="font-size:18px">${esc(DRILLS[e.d][2])}</p>`); },
@@ -1316,11 +1464,11 @@ const A = {
   tskip: () => nextPhase(), tstop: () => stopTimer(), tfull: () => { full = !full; bar(); }, tmute: () => { store.set('trainapp:mute', !store.get('trainapp:mute')); bar(); }
 };
 Object.assign(A, GYM.acts);
-for (const n of ['set', 'big', 'tick', 'play', 'flowdone', 'weight', 'plan', 'askfreeze', 'timer', 'feel', 'clean', 'finish', 'clear', 'request', 'reward']) A[n] = mine(A[n]);
+for (const n of ['focus', 'hurt', 'unhurt', 'set', 'big', 'tick', 'play', 'flowdone', 'weight', 'plan', 'askfreeze', 'timer', 'feel', 'clean', 'finish', 'clear', 'request', 'reward']) A[n] = mine(A[n]);
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) A[b.dataset.a]?.(b.dataset); });
 document.addEventListener('change', e => {
   const t = e.target;
-  if (t.dataset.log && can(V.kid)) { const v = t.value.trim(); ensure(V.kid); put(`${sPath(V.kid)}/note/${t.dataset.log}`, v || null); }
+  if (t.dataset.log && can(V.kid)) { const v = t.value.trim(); ensure(V.kid, 1); put(`${sPath(V.kid)}/note/${t.dataset.log}`, v || null, 1); }
   if (t.dataset.pick) V.pick = t.value;
   if (t.id === 'start' && /^\d{4}-\d\d-\d\d$/.test(t.value)) put('settings/start', monday(t.value));
 });
@@ -1350,6 +1498,13 @@ document.addEventListener('submit', async e => {
   } else if (f.id === 'rewardform') { const n = $('#rname').value.trim(), x = int('rxp'); if (!n || !x) return toast('Enter a name and an XP price'); $('#rname').value = $('#rxp').value = ''; put('settings/rewards/' + uid(), { name: n, xp: x });
   } else if (f.dataset.gift) { const k = f.dataset.gift, x = int('gx-' + k), n = $('#gn-' + k).value.trim(); if (!x) return toast('Enter an XP amount'); $('#gx-' + k).value = $('#gn-' + k).value = ''; put(`kids/${k}/gifts/${uid()}`, { xp: x, note: n, ts: Date.now(), date: today() }); toast(`${num(x)} XP added for ${PLANS[k].nick}`);
   } else if (f.id === 'shF') { const v = parseFloat($('#shV').value); if (!(v >= 0 && v <= 500)) return $('#shM').textContent = 'Enter a weight from 0 to 500.'; ensure(E.k); $('#sh').close(); put(`${sPath(E.k)}/w/${E.d.id}/x${E.j}`, v);
+  } else if (f.id === 'hurtform') {
+    const k = V.kid, v = new FormData(f), spot = v.get('spot'), bad = +v.get('bad'); if (!can(k) || !spot || !bad) return;
+    const d = todays(k, f.dataset.d), s = structuredClone(sessions(k)[today()]);
+    s.hurt = { ...s.hurt, [d.id]: spot }; s.done = { ...s.done, [d.id]: 1 }; put(sPath(k), s);      // counts as done, so hiding pain never pays
+    put(`kids/${k}/comments/${uid()}`, { kind: 'hurt', drill: d.id, spot, bad, text: BAD[bad], day: s.day, ts: Date.now(), date: today() });
+    tell(`${PLANS[k].nick} says something hurts. ${spot}: ${BAD[bad].toLowerCase()}. Exercise: ${d.name}. He was told to stop it.`);
+    pop(bad === 3 || spot === SPOTS[0] ? '<h2>Stop the workout</h2><p style="font-size:20px">Go tell a parent right now. The rest of the workout can wait.</p>' : '<h2>Good call</h2><p style="font-size:20px">Stop this exercise and tell a parent before you go on. You still get the XP for it.</p>');
   } else if (f.id === 'commentform') {
     const k = f.dataset.k, t = $('#ctext').value.trim(), kind = V.kind || 'up', drill = $('#qx')?.value; if (!can(k)) return; if (!t && (kind === 'app' || kind === 'swap')) return toast('Write what you want first');
     $('#ctext').value = ''; document.activeElement?.blur(); put(`kids/${k}/comments/${uid()}`, { kind, ...(kind === 'app' ? {} : { drill }), text: t, day: sessions(k)[today()]?.day || V.day, ts: Date.now(), date: today() }); tell(`${PLANS[k].nick} asked for a change. ${KIND[kind]}${drill ? ': ' + drillName(drill) : ''}${t ? '. He wrote: ' + t : ''}`); toast('Sent. A parent will see it.');
@@ -1395,6 +1550,12 @@ const h0 = location.hash.slice(1); if (KIDS.includes(h0) || h0 === 'parents') V.
 const who = store.get('trainapp:who');
 if (store.get('trainapp:mode') === 'local') load('local'); else if (who?.uid) load('cloud', who);
 render(); connect();
+/* Keeps a copy of the app on the device, so it opens with no internet. sw.js sits next to this file. */
+if ('serviceWorker' in navigator && (location.hostname.endsWith('.github.io') || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js?v=' + FIREBASE_VERSION).then(() => navigator.serviceWorker.ready).then(() => setTimeout(() => {
+  if (store.get('trainapp:pics') === BUILD || navigator.connection?.saveData) return;
+  const boys = PLANS[role] ? [role] : KIDS, ids = [...new Set(boys.flatMap(k => Object.values(PLANS[k].days).flatMap(D => D.d.map(d => d[3]?.img || d[0]))))];
+  (async () => { for (const id of ids) try { await fetch(`images/${id}.webp`); } catch { return; } store.set('trainapp:pics', BUILD); })();
+}, 8000)).catch(() => {});
 }
 </script>
 <style>
