@@ -154,7 +154,7 @@ body.bar main{padding-bottom:230px}
 .bucks{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bucks svg{width:34px}.bucks b{font:700 34px/1 "Barlow Condensed","Arial Narrow",sans-serif}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.chips button{padding:0 12px}.chips [aria-pressed=true]{background:var(--c);color:var(--on);box-shadow:none}
 .shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;margin-top:14px}.shop article{background:var(--soft);border-radius:12px;padding:12px;display:grid;gap:8px;align-content:space-between}.shop svg{width:100%;height:92px;display:block}.shop button{width:100%;padding:0 8px}.shop .have{min-height:44px;display:grid;place-items:center;font-weight:700;color:var(--mut);text-align:center}
-@media(min-width:900px){.gym{grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:28px}.gym .room{margin:0;border-radius:12px;overflow:hidden;position:sticky;top:12px;align-self:start}}
+@media(min-width:900px){.gym{grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:28px}.gym .room{margin:0;border-radius:12px;overflow:hidden;align-self:start}}
 /* one exercise at a time */
 .startb{width:100%;max-width:760px;min-height:64px;font-size:22px;margin-top:16px}
 .focus{max-width:760px;margin:auto}.focus section{margin-bottom:18px}.dots{display:flex;gap:4px;margin-bottom:16px}.dots i{flex:1;height:8px;border-radius:4px;background:var(--line)}.dots .did{background:var(--c)}.dots .now{outline:2px solid var(--ink);outline-offset:2px}
@@ -193,7 +193,7 @@ const firebaseConfig = {
   messagingSenderId: "918568066537",
   appId: "1:918568066537:web:3d9dd889fbb62d05103f78"
 };
-const BUILD = 'e4ef1c78b9';
+const BUILD = '23c878bf70';
 const FIREBASE_VERSION = '13.5.1';
 
 /* ---------- DRILLS: name, type, coach's cue. Picture = images/<id>.png ---------- */
@@ -508,11 +508,32 @@ const EQ=[
 ['tv','Big screen',500,'Room',76,84,72,46,()=>`<rect x="42" y="40" width="68" height="42" rx="4" fill="#0d0d10"/><rect x="46" y="44" width="60" height="34" fill="#1d6fd1"/><path d="M46 66h60v12H46z" fill="#2c9a4b"/><circle cx="74" cy="62" r="4" fill="#fff"/>`],
 ['mirror','Wall mirror',300,'Room',318,96,66,62,()=>`<rect x="288" y="38" width="60" height="56" rx="3" fill="#a9c9d8"/><path d="m294 88 34-44M308 92l34-44" stroke="#fff8" stroke-width="5"/>`],
 ['banner','Champion banner',400,'Room',132,104,28,64,c=>`<path d="M121 42h22v58l-11-9-11 9z" fill="${c.c}"/><path d="m132 54 3.5 7 7.5 1-5.500 5 1.500 8-7-4-7 4 1.500-8-5.500-5 7.500-1z" fill="#ffd21f"/>`],
-['trophy','Trophy case',800,'Room',20,168,34,70,()=>B(20,168,30,8,56,'#7a4d2a')+`<rect x="9" y="116" width="22" height="46" fill="#cfe6f2"/>`+[126,148].map(y=>`<path d="M15 ${y-4}h10l-2 8h-6zM18 ${y+4}h4v5h-4z" fill="#e0a100"/>`).join('')],
 ['speaker','Speakers',250,'Room',376,96,28,54,()=>`<rect x="365" y="44" width="22" height="48" rx="3" fill="#17181b"/>${O(376,57,6,md,1)}${O(376,77,8,md,1)}`],
 ['fridge','Drink fridge',300,'Room',98,170,26,54,()=>B(98,170,22,8,42,'#dfe3e8')+`<rect x="90" y="132" width="16" height="30" fill="#7fd0ff"/>`+[138,148,158].map(y=>L(`M93 ${y}h10`,'#e2571e',4)).join('')],
 ['plant','Plant',80,'Room',262,166,26,44,()=>`<path d="M262 152c-12-6-12-22-9-30 8 6 11 18 9 30zM262 152c0-14 4-24 10-28 3 12 0 22-10 28z" fill="#2c9a4b"/>`+B(262,166,14,5,12,'#b5652f')],
 ['dog','Gym dog',1200,'Room',118,420,34,34,()=>`<path d="M106 418v-14q0-10 12-10t12 10v14z" fill="#c98a4b"/>${O(118,392,11,'#d79a5b',.9)}<path d="M108 386l-5 12 7-3zM128 386l5 12-7-3z" fill="#8f5c2c"/><circle cx="114" cy="391" r="1.700"/><circle cx="122" cy="391" r="1.700"/><ellipse cx="118" cy="396" rx="3" ry="2"/>`+L('M130 412q9-2 7-11','#c98a4b',4)]];
+/* The trophy case comes with the gym. The small one on the floor fills with cups; the big one under the room shows every trophy and streak medal. */
+const CASE=['trophy','Trophy case',0,'',20,168,34,70,c=>B(20,168,30,8,56,'#7a4d2a')+`<rect x="8" y="115" width="24" height="48" fill="#cfe6f2"/>`+[130,146,162].map(y=>L(`M8 ${y}h24`,'#7a4d2a',2)).join('')+Array.from({length:Math.min(9,c.won.length)},(_,i)=>`<path transform="translate(${13+i%3*7} ${117+(i/3|0)*16})" d="M-3 0h6v4a3 3 0 0 1-6 0zM-1 6h2v3h2v2h-6v-2h2z" fill="#d99400"/>`).join('')];
+const TOP={
+first:m=>L('M-9-34H9',m,4)+L('M-10-41v14M10-41v14',m,6),week:m=>`<rect x="-12" y="-46" width="24" height="22" rx="3" fill="${m}"/>`+L('M-6-35l4 5 8-9','#fff',3.5),
+round:m=>[[-11,'A'],[0,'B'],[11,'C']].map(([x,t],i)=>O(x,i===1?-41:-31,7.5,m,1)+`<text x="${x}" y="${i===1?-37:-27}" text-anchor="middle" font-size="11" fill="#1b1b1e">${t}</text>`).join(''),
+road:m=>`<rect x="-13" y="-40" width="26" height="17" rx="3" fill="${m}"/>`+L('M-5-41v-5H5v5',m,3)+L('M-6-39v15M6-39v15','#0004',2.5),
+pr:m=>`<path d="M0-52 13-37H6v14H-6v-14h-7z" fill="${m}"/>`,clean:m=>`<path transform="translate(0 -35) scale(1.35)" d="${STAR}" fill="${m}"/>`,
+mob:m=>O(-9,-44,4.5,m,1)+L('M-7-37 4-27H15M-7-37l-6 12H4M-6-35l16-1',m,4.5),speed:m=>`<path d="M5-53-10-35h7l-4 15L10-39H3z" fill="${m}"/>`,
+bros:m=>[[-11,-36],[11,-36],[0,-42]].map(([x,y])=>O(x,y,5,m,1)+`<path d="M${x-6.5} ${y+17}v-5q0-6 6.500-6t6.500 6v5z" fill="${m}" stroke="#0003"/>`).join(''),
+month:m=>L('M-6-37q0-13 6-13t6 13',m,4.5)+O(0,-31,10.5,m,.95),pr20:m=>`<path d="M0-55 13-42H6v3H-6v-3h-7zM0-40 13-27H6v5H-6v-5h-7z" fill="${m}" stroke="#0003"/>`,
+season:m=>`<path d="M-13-54h26v13a13 13 0 0 1-26 0z" fill="${m}"/><path d="M-13-50h-7c0 8 3 12 9 12M13-50h7c0 8-3 12-9 12" fill="none" stroke="${m}" stroke-width="3.5"/><text y="-38" text-anchor="middle" font-size="15" fill="#1b1b1e">12</text><path d="M-2.500-29h5v7h-5z" fill="${m}"/>`,
+owner:m=>`<path d="M0-52 17-37h-4v15h-26v-15h-4z" fill="${m}"/><path d="M-4-22v-9h8v9z" fill="#0005"/>`};
+const metal=b=>b>=500?'#ffc61a':b>=250?'#d3d9e2':'#d58a4e';
+const SHELF=[[0,5],[5,9],[9,13]];
+function caseArt(c){
+ const F='font-family="Barlow Condensed,sans-serif" font-weight="700"',cups=c.cups,tap=(id,at,got,name,art)=>`<g data-a="cup" data-i="${id}" class="spot" transform="translate(${at})"><title>${name}${got?'':', not won yet'}</title><rect x="-22" y="-56" width="44" height="72" fill="transparent"/><g ${got?'':'opacity=".34"'}>${art}</g></g>`;
+ const wood='#7a4d2a',lit=mix(wood,.18),dark='#2a1a10',shelf=y=>`<path d="M14 ${y}h372v8H14z" fill="${lit}"/><path d="M14 ${y+8}h372v7H14z" fill="#0005"/>`;
+ return `<path d="M0 0h400v372H0z" fill="${wood}"/><path d="M14 44h372v314H14z" fill="${dark}"/><path d="M14 44h372v314H14z" fill="${c.c}" opacity=".16"/><text x="16" y="31" ${F} font-size="23" fill="#fff">Trophy case</text><text x="384" y="31" ${F} font-size="19" text-anchor="end" fill="#ffd98a">${c.won.length} of ${cups.length+BADGES.length}</text>`
+ +shelf(108)+BADGES.map((n,i)=>{const got=c.won.includes('b'+n);return tap('b'+n,[37+i*46.600,92],got,n+'-day streak',`<path d="M-10-42H10L4-20H-4z" fill="${got?c.c:'#8d8a86'}" stroke="#fff6"/>`+O(0,-9,16,got?metal(STREAKS[n][1]):'#8d8a86',1)+`<circle cy="-9" r="12.500" fill="none" stroke="#0003" stroke-width="1.500"/><text y="-2.500" text-anchor="middle" ${F} font-size="18" fill="#1b1b1e">${n}</text>`)}).join('')
+ +SHELF.map(([a,b],r)=>{const y=186+r*80;return shelf(y)+cups.slice(a,b).map((t,i,l)=>{const w=372/l.length,m=t.won?metal(t.bucks):'#8d8a86',x=14+w*(i+.5);return tap(t.id,[x,y],t.won,t.name,`<g ${F}>${TOP[t.id](m)}</g><path d="M-5-22H5l2 6H-7z" fill="${m}"/><rect x="-17" y="-16" width="34" height="16" rx="2" fill="#111"/><rect x="-11" y="-11" width="22" height="6" rx="1" fill="${m}"/>`)}).join('')}).join('')
+ +`<path d="M14 44h372v314H14z" fill="none" stroke="#0006" stroke-width="3"/><path d="M60 44 14 150V96L37 44zM330 44 194 358h-22L308 44z" fill="#fff" opacity=".05" pointer-events="none"/>`;
+}
 const ZONES=['Strength','Cardio','Open floor','Turf','Baseball','Recovery','Room'];
 /* clothing: id, name, price, slot, colour (own = his page colour), print or cut */
 const WE = [
@@ -535,7 +556,7 @@ function earned(k) {
 }
 function data(k) {
   const g = kidData(k).gym || {}, l = level(k);
-  return { ...LOOK[k], k, n: PLANS[k].nick, w: l.n, l, b: Math.max(0, earned(k) - add(g.own) - add(g.wear)), own: Object.keys(g.own || {}), wear: [...Object.values(FREE), ...Object.keys(g.wear || {})], on: { ...FREE, ...g.on } };
+  return { ...LOOK[k], k, n: PLANS[k].nick, w: l.n, l, b: Math.max(0, earned(k) - add({ ...g.own, trophy: 0 }) - add(g.wear)), own: Object.keys(g.own || {}).filter(x => x !== 'trophy'), cups: trophies(k), won: prizes(k).map(p => p.id), wear: [...Object.values(FREE), ...Object.keys(g.wear || {})], on: { ...FREE, ...g.on } };
 }
 const mayBuy = k => mode === 'local' || role === k;
 const able = m => { const q = MOVES.find(x => x[0] === m)[2]; return !q || C.own.includes(q); };
@@ -545,7 +566,7 @@ const probe = id => new Promise(done => { const i = new Image(); i.onerror = () 
   const n = 128, v = document.createElement('canvas'); v.width = v.height = n; const x = v.getContext('2d', { willReadFrequently: true }); let b = [0, 0, n, n];
   try { x.drawImage(i, 0, 0, n, n); const p = x.getImageData(0, 0, n, n).data; let a = n, t = n, r = 0, m = 0; for (let q = 0; q < n * n; q++) if (p[q * 4 + 3] > 24) { const X = q % n, Y = q / n | 0; a = Math.min(a, X); r = Math.max(r, X + 1); t = Math.min(t, Y); m = Math.max(m, Y + 1); } if (r > a) b = [a, t, r, m]; } catch {}
   PX[id] = { src: i.src, w: i.naturalWidth, h: i.naturalHeight, b: b.map(q => q / n) }; done(1); }; i.src = `images/gym/${id}.png`; });
-async function look() { if (looked) return; looked = true; if (!await probe('room-lenny')) return; await Promise.all([...KIDS.filter(k => k !== 'lenny').map(k => 'room-' + k), ...EQ.map(e => e[0])].map(probe)); render(true); }
+async function look() { if (looked) return; looked = true; if (!await probe('room-lenny')) return; await Promise.all([...KIDS.filter(k => k !== 'lenny').map(k => 'room-' + k), ...EQ.map(e => e[0]), 'trophy'].map(probe)); render(true); }
 function item(e, c) {                             // his picture trimmed to what is drawn in it and stood on its spot, or the stand-in drawing
   const p = PX[e[0]]; if (!p) return e[8](c);
   const [, , , , x, y, w, h] = e, [a, t, r, b] = p.b, iw = (r - a) * p.w, ih = (b - t) * p.h, turf = e[0] === 'turf', sx = turf ? w / iw : Math.min(w / iw, h / ih), sy = turf ? h / ih : sx;
@@ -595,9 +616,9 @@ function pose(t){const u=(1-Math.cos(t*2.6))/2,sq=move==='squat'?u*26:move==='sk
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const loop = t => { if (!av?.isConnected) { raf = 0; return; } if (!document.hidden) pose(t / 1000); raf = requestAnimationFrame(loop); };
 function room() {
-  const c = C, M = MOVES.find(m => m[0] === move), flat = e => ['mat', 'turf'].includes(e[0]), wall = e => e[5] < 110, his = EQ.filter(e => c.own.includes(e[0])), bg = PX['room-' + c.k];
+  const c = C, M = MOVES.find(m => m[0] === move), flat = e => ['mat', 'turf'].includes(e[0]), wall = e => e[5] < 110, his = EQ.filter(e => c.own.includes(e[0])).concat([CASE]), bg = PX['room-' + c.k];
   const spot = e => c.own.includes(e[0]) || (e[9] && !c.own.includes(e[9])) ? '' : `<g data-a="gspot" data-i="${e[0]}" class="spot"><rect x="${e[4] - e[6] / 2}" y="${e[5] - e[7]}" width="${e[6]}" height="${e[7]}" rx="6" fill="#0001" stroke="#fff" stroke-opacity=".42" stroke-width="1.5" stroke-dasharray="5 5"/><path d="M${e[4] - 6} ${e[5] - e[7] / 2}h12M${e[4]} ${e[5] - e[7] / 2 - 6}v12" stroke="#fff" stroke-opacity=".75" stroke-width="2.5"/></g>`;
-  const things = his.filter(e => !flat(e) && !wall(e)).map(e => [e[5], item(e, c)]).concat([[M[4] + 1, `<g transform="translate(${M[3]} ${M[4]}) scale(.62) translate(-200 -290)"><g id="av"></g></g>`]]).sort((a, b) => a[0] - b[0]).map(x => x[1]).join('');
+  const things = his.filter(e => !flat(e) && !wall(e)).map(e => [e[5], e === CASE ? `<g data-a="gcase" class="spot">${item(e, c)}</g>` : item(e, c)]).concat([[M[4] + 1, `<g transform="translate(${M[3]} ${M[4]}) scale(.62) translate(-200 -290)"><g id="av"></g></g>`]]).sort((a, b) => a[0] - b[0]).map(x => x[1]).join('');
   const back = bg ? `<image href="${bg.src}" width="400" height="600" preserveAspectRatio="xMidYMid slice"/>` : `<path d="M0 0h400v122H0z" fill="#4a505c"/><path d="M0 0h400v14H0z" fill="#30343c"/>${Array.from({ length: 6 }, (_, r) => Array.from({ length: 12 }, (_, x) => `<rect x="${x * 38 - (r % 2) * 19 + 1}" y="${15 + r * 18}" width="36" height="16" rx="1.5" fill="#535a67"/>`).join('')).join('')}<path d="M0 108h400v14H0z" fill="${c.c}"/><path d="M0 122h400v478H0z" fill="#6b6f78"/>${Array.from({ length: 12 }, (_, i) => `<path d="M0 ${162 + i * 40}h400" stroke="#62666f" stroke-width="1.5"/>`).join('')}${Array.from({ length: 9 }, (_, i) => `<path d="M${40 + i * 40} 122v478" stroke="#62666f" stroke-width="1.5"/>`).join('')}<path d="M0 122h400v8H0z" fill="#0003"/><path d="M94 300v292M94 432h210M318 196v216M262 412h138" stroke="${c.c}" stroke-width="3" opacity=".7" fill="none"/>`;
   return back + his.filter(flat).map(e => item(e, c)).join('') + his.filter(wall).map(e => item(e, c)).join('') + EQ.map(spot).join('') + things;
 }
@@ -611,7 +632,7 @@ function html(k) {
   const wear1 = e => { const [id, n, p, s] = e, o = c.wear.includes(id), on = wears(c, id);
     return `<article id="ga-${id}"><svg viewBox="0 0 90 60" aria-hidden="true">${garb(e, c)}</svg><h3>${n}</h3>${!ok ? say(on ? 'Wearing it' : o ? 'Owns it' : num(p) + ' bucks') : !o ? buy(id, p) : on && FREE[s] ? say('Wearing it') : `<button class="line" id="gw-${id}" data-a="gwear" data-i="${id}">${on ? 'Take it off' : 'Wear it'}</button>`}</article>`; };
   const chips = tab === 'gym' ? ZONES.map(z => { const l = EQ.filter(e => e[3] === z); return [z, `${z} ${l.filter(e => c.own.includes(e[0])).length}/${l.length}`]; }) : Object.entries(SLOT);
-  return `<div class="gym"><div class="room"><svg id="rm" viewBox="0 0 400 600" role="img" aria-label="${c.n}'s home gym with ${plural(c.own.length, 'item')}">${room()}</svg></div>
+  return `<div class="gym"><div class="room"><svg id="rm" viewBox="0 0 400 600" role="img" aria-label="${c.n}'s home gym with ${plural(c.own.length, 'item')}">${room()}</svg><svg id="tcase" viewBox="0 0 400 372" role="group" aria-label="${c.n}'s trophy case, ${c.won.length} won">${caseArt(c)}</svg></div>
   <div><div class="bucks">${COIN}<b>${num(c.b)}</b><span>Builder Bucks${ok ? '' : `. Only ${c.n} can shop here.`}</span></div>
   <div class="chips">${MOVES.map(([m, t, q]) => `<button class="line" id="gm-${m}" data-a="gmove" data-m="${m}" aria-pressed="${m === move}" ${able(m) ? '' : `disabled title="Needs the ${EQ.find(e => e[0] === q)[1].toLowerCase()}"`}>${t}</button>`).join('')}</div>
   <h2>${ok ? 'Build the gym' : c.n + "'s stuff"}</h2>${ok ? '<p class="mut">Each finished workout earns 250 bucks. The third in a week adds 250, a new level adds 500, and a workout with a new record adds 100.</p>' : ''}
@@ -624,6 +645,9 @@ function html(k) {
 function still(k) { const old = [C, R, av, move], g = document.createElementNS(NS, 'g'); C = data(k); move = 'curl'; rig(g); pose(.5); const out = g.outerHTML; [C, R, av, move] = old; return `<svg class="me" viewBox="120 58 160 246" aria-hidden="true">${out}</svg>`; }
 const mount = () => { if (!$('#rm')) return; rig(); look(); if (!raf && !calm.matches) raf = requestAnimationFrame(loop); };
 const acts = {
+  gcase: () => $('#tcase').scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }),
+  cup: e => { const k = V.kid, n = +e.i.slice(1), b = /^b\d/.test(e.i), t = b ? { name: n + '-day streak', how: `Train ${n} training days in a row`, won: kidData(k).badges?.[e.i], on: kidData(k).badges?.[e.i], xp: STREAKS[n][0], bucks: STREAKS[n][1], n: Math.min(streak(k), n), goal: n } : trophies(k).find(x => x.id === e.i);
+    pop(`<h2>${t.name}</h2><p style="font-size:20px">${t.how}</p><p style="font-size:20px">${t.won ? `Won${t.on ? ' on ' + nice(t.on) : ''}. It paid ${worth(t)}.` : `${t.n} of ${t.goal} so far. It pays ${worth(t)}.`}</p>`); },
   gmove: e => { move = e.m; render(); }, gtab: e => { tab = e.t; render(); }, gzone: e => { if (tab === 'gym') zone = e.z; else slot = e.z; render(); },
   gspot: e => { tab = 'gym'; zone = EQ.find(x => x[0] === e.i)[3]; render(); $('#ga-' + e.i)?.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); },
   gvisit: e => { go(e.k, { tab: 'gym' }); },
@@ -1442,7 +1466,7 @@ const A = {
     for (const n of BADGES) if (st >= n && !kidData(k).badges?.['b' + n]) put(`kids/${k}/badges/b${n}`, today());
     const w = waiting().filter(x => x.k === k && x.date === today()); if (w.length) tell(`${PLANS[k].nick} finished ${dayName(s.day)}. ${plural(w.length, 'weight change')} for you to review: ${w.map(x => `${x.name}, ${x.from} to ${x.to}`).join('; ')}`);
     confetti(); SND.done();
-    pop(`<h2>${l.i > before ? `New level: ${l.name}` : 'Workout done'}</h2><p style="font-size:20px">${num(b.pay[today()])} XP today${b.week.fin === 3 && s.kind !== 'extra' ? `, plus the ${PLANS[k].bonus} XP bonus for three workouts this week` : ''}. ${st > 1 ? plural(st, 'training day') + ' in a row.' : ''}</p><p style="font-size:20px">You also earned ${num(GYM.earned(k) - had)} Builder Bucks for your gym.</p>${(records(k).wins[today()] || []).map(w => `<p class="pr1"><b>New record!</b> ${esc(w.name)}: ${w.v} ${w.unit}, was ${w.old}</p>`).join('')}${prizes(k).filter(p => !had2.has(p.id)).map(p => `<p class="pr1"><b>${/^b\d/.test(p.id) ? 'Streak reward' : 'New trophy'}!</b> ${p.name}: ${worth(p)}</p>`).join('')}`);
+    pop(`<h2>${l.i > before ? `New level: ${l.name}` : 'Workout done'}</h2><p style="font-size:20px">${num(b.pay[today()])} XP today${b.week.fin === 3 && s.kind !== 'extra' ? `, plus the ${PLANS[k].bonus} XP bonus for three workouts this week` : ''}. ${st > 1 ? plural(st, 'training day') + ' in a row.' : ''}</p><p style="font-size:20px">You also earned ${num(GYM.earned(k) - had)} Builder Bucks for your gym.</p>${(records(k).wins[today()] || []).map(w => `<p class="pr1"><b>New record!</b> ${esc(w.name)}: ${w.v} ${w.unit}, was ${w.old}</p>`).join('')}${prizes(k).filter(p => !had2.has(p.id)).map(p => `<p class="pr1"><b>${/^b\d/.test(p.id) ? 'Streak reward' : 'New trophy'}!</b> ${p.name}: ${worth(p)}. It's in your trophy case.</p>`).join('')}`);
   },
   clear: () => armed('clear', () => { stopTimer(); put(sPath(V.kid), null); }),
   look: e => { const d = { id: e.d, name: e.n, cat: DRILLS[e.d][1] }; pop(`<h2>${esc(e.n)}</h2><div class="pic">${pic(d)}</div><p style="font-size:18px">${esc(DRILLS[e.d][2])}</p>`); },
