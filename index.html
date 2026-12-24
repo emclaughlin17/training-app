@@ -16,11 +16,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Barlow,sy
 .lenny{--c:#c4122d;--on:#fff}.oz{--c:#0c4da2;--on:#fff}.pj{--c:#f6b90a;--on:#1b1608}
 h1,h2,h3,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
 h2{font-size:28px}h3{font-size:22px}p{margin:0}
-button,input,select{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;min-height:44px;padding:0 16px;border-radius:8px;font-weight:700;touch-action:manipulation}
 button:disabled{cursor:not-allowed;opacity:.5}
-input,select{min-height:44px;width:100%;padding:0 12px;border:1.5px solid var(--mut);border-radius:8px;background:var(--bg);font-size:16px}
+input,select,textarea{min-height:44px;width:100%;padding:0 12px;border:1.5px solid var(--mut);border-radius:8px;background:var(--bg);font-size:16px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+textarea{padding:10px 12px;resize:vertical}
 .field :focus-visible{outline-color:var(--on)}
 .btn{background:var(--c);color:var(--on)}.line{box-shadow:inset 0 0 0 1.5px var(--mut)}
 @media(hover:hover){button:not(:disabled):hover{filter:brightness(1.12)}.line:not(:disabled,[aria-pressed=true]):hover{background:var(--soft)}.boy:hover .plate{transform:rotate(14deg)}}
@@ -165,6 +166,7 @@ const DRILLS = {
   'run-lunges':        ['Run and lunges', 'spd', 'Run steady, then take long steps and stay tall.'],
   'run-climbers':      ['Run and mountain climbers', 'spd', 'Run steady, then keep your hips low and your knees quick.'],
   'easy-run':          ['Easy run finish', 'spd', 'Slow down enough to talk while you run.'],
+  'conditioning-circuit': ['Athletic conditioning', 'spd', 'Quick feet and soft, quiet landings. Stay in control instead of going all-out.'],
   // strength
   'front-squat':       ['Barbell front squat', 'str', 'Keep your elbows high and your chest tall all the way up.'],
   'split-squat-raised': ['Rear-foot raised split squat', 'str', 'Drop straight down and push through your front heel.'],
@@ -185,11 +187,15 @@ const DRILLS = {
   'chin-up':           ['Assisted chin-up', 'str', 'Start from a full hang and pull your chest to the bar.'],
   'push-up':           ['Push-up', 'str', 'Keep your body in one straight line and your elbows tucked.'],
   'face-pull':         ['Face pull', 'arm', 'Pull to your forehead and finish with your thumbs back.'],
+  'bent-over-row':     ['Dumbbell bent-over row', 'str', 'Push your hips back, keep your back flat, and pull your elbows to your pockets.'],
+  'reverse-lunge':     ['Alternating reverse lunge', 'str', 'Step back softly, drop straight down, and push through your front heel.'],
   // core
   'pallof-press':      ['Pallof press', 'core', 'Press straight out and do not let the band turn you.'],
   'landmine-rotation': ['Landmine rotation', 'core', 'Turn your hips and shoulders together with long arms.'],
   'dead-bug':          ['Dead bug', 'core', 'Press your low back into the floor and move slowly.'],
   'kettlebell-chop':   ['Kneeling kettlebell chop', 'core', 'Stay tall and control the weight across your body.'],
+  'plank':             ['Plank', 'core', 'Squeeze your glutes and keep a straight line from head to heels.'],
+  'core-finisher':     ['Core finisher', 'core', 'Move slowly and breathe. Clean reps beat fast ones.'],
   'side-plank':        ['Side plank', 'core', 'Lift your hips and make a straight line to your feet.'],
   'shoulder-tap':      ['Plank shoulder tap', 'core', 'Tap softly and keep your hips still.'],
   // arm care
@@ -209,7 +215,8 @@ const DRILLS = {
    options: lb + per + step (weight you can change in the parent dashboard), load (fixed text), max (weight limit)
             timer [work, rest, rounds] in seconds, rest (seconds between sets), log (what to write down)
             opt (OK to skip when short on time), pp (parent present), lift (drops a set in week 4), heavy (4 x 4 in week 3),
-            list (warm-up steps), name (rename the drill for this day) */
+            list (warm-up steps), steps ([name, seconds] list that one timer walks through),
+            hold (seconds for a timed set), next (what the rest timer says), name (rename the drill for this day) */
 const PLANS = {
   lenny: {
     nick: 'Lenny', age: 14, base: 250, bonus: 150, max: 1000, order: ['A', 'B', 'C'], minutes: '45-50 min',
@@ -276,6 +283,17 @@ const PLANS = {
         ['hop-and-stick', 2, '3 per leg', { rest: 45 }], ['flying-sprint', 3, '20-yd build-up, 20 yards fast', { rest: 150, log: 'Best time (sec)' }],
         ['curve-sprint', 4, '20 yards, 2 each way', { rest: 90 }], ['run-intervals', 6, '20 sec run, 40 sec walk', { timer: [20, 40, 6] }],
         ['shuttle-10', 4, '10 sec hard, 50 sec easy', { timer: [10, 50, 4], opt: 1 }]
+      ] },
+      V: { t: 'Vacation workout', trip: 1, minutes: '30 min', note: 'You need dumbbells, a bench and some open space. For the six strength drills, do one set of each in order, rest, then start again. Do three rounds. No matching dumbbell? Go lighter.', d: [
+        ['warmup-strength', 1, '5 minutes', { list: ["Light jog or jumping jacks, 60 sec", "Bodyweight squats, 15", "Alternating reverse lunges, 10 total", "Arm circles, 10 forward and 10 back", "High knees, 30 sec", "Lateral shuffles, 30 sec", "Inchworms, 5"] }],
+        ['goblet-squat', 3, '12 reps', { lb: 35, per: 'one dumbbell', step: 'db' }],
+        ['push-up', 3, '15 reps', { load: 'Hands on the floor', log: 'Reps each set' }],
+        ['bent-over-row', 3, '12 reps', { lb: 20, per: 'per hand', step: 'db' }],
+        ['dumbbell-rdl', 3, '12 reps', { lb: 30, per: 'per hand', step: 'db' }],
+        ['reverse-lunge', 3, '10 total', { lb: 15, per: 'per hand', step: 'db' }],
+        ['plank', 3, '30 sec', { load: 'Bodyweight', hold: 30, rest: 60, next: 'Next: back to goblet squats' }],
+        ['conditioning-circuit', 3, 'about 2 minutes', { load: 'Carry 35 lb per hand', steps: [['Shuttle runs', 30], ['Squat jumps', 15], ['Mountain climbers', 30], ['Farmer carry', 30], ['Rest', 35]] }],
+        ['core-finisher', 1, '6 moves, 30 sec each', { steps: [['Dead bugs', 30], ['Side plank, left', 30], ['Side plank, right', 30], ['Glute bridges', 30], ['Bird dogs', 30], ['Stretch and recover', 30]] }]
       ] }
     }
   },
@@ -308,6 +326,17 @@ const PLANS = {
         ['run-lunges', 2, '200 m run, then 20 lunges (30 the second time)', { rest: 30 }],
         ['run-climbers', 1, '200 m run, then 20 mountain climbers'],
         ['easy-run', 1, '400 m easy', { log: 'Total time' }]
+      ] },
+      V: { t: 'Vacation workout', trip: 1, minutes: '30 min', note: 'You need dumbbells, a bench and some open space. For the six strength drills, do one set of each in order, rest, then start again. Do three rounds. No matching dumbbell? Go lighter.', d: [
+        ['warmup-strength', 1, '5 minutes', { list: ["Light jog or jumping jacks, 60 sec", "Bodyweight squats, 15", "Alternating reverse lunges, 10 total", "Arm circles, 10 forward and 10 back", "High knees, 30 sec", "Lateral shuffles, 30 sec", "Inchworms, 5"] }],
+        ['goblet-squat', 3, '12 reps', { lb: 10, per: 'one dumbbell', step: 'db', max: 15 }],
+        ['push-up', 3, '10 reps', { load: 'Hands on bench if needed', log: 'Reps each set' }],
+        ['bent-over-row', 3, '12 reps', { lb: 10, per: 'per hand', step: 'db', max: 15 }],
+        ['dumbbell-rdl', 3, '12 reps', { lb: 10, per: 'per hand', step: 'db', max: 15 }],
+        ['reverse-lunge', 3, '10 total', { load: 'Bodyweight' }],
+        ['plank', 3, '30 sec', { load: 'Bodyweight', hold: 30, rest: 60, next: 'Next: back to goblet squats' }],
+        ['conditioning-circuit', 3, 'about 2 minutes', { load: 'Carry 15 lb per hand', steps: [['Shuttle runs', 30], ['Squat jumps', 15], ['Mountain climbers', 30], ['Farmer carry', 30], ['Rest', 35]] }],
+        ['core-finisher', 1, '6 moves, 30 sec each', { steps: [['Dead bugs', 30], ['Side plank, left', 30], ['Side plank, right', 30], ['Glute bridges', 30], ['Bird dogs', 30], ['Stretch and recover', 30]] }]
       ] }
     }
   },
@@ -340,6 +369,17 @@ const PLANS = {
         ['run-lunges', 2, '100 m run, then 10 lunges', { rest: 30 }],
         ['run-push-ups', 1, '100 m run, then 10 push-ups'],
         ['easy-run', 1, '200 m easy', { log: 'Total time' }]
+      ] },
+      V: { t: 'Vacation workout', trip: 1, minutes: '25 min', note: 'You need dumbbells, a bench and some open space. For the six strength drills, do one set of each in order, rest, then start again. Do two rounds. No matching dumbbell? Go lighter.', d: [
+        ['warmup-strength', 1, '5 minutes', { list: ["Light jog or jumping jacks, 60 sec", "Bodyweight squats, 10", "Alternating reverse lunges, 8 total", "Arm circles, 10 forward and 10 back", "High knees, 30 sec", "Lateral shuffles, 30 sec", "Inchworms, 3"] }],
+        ['goblet-squat', 2, '10 reps', { load: 'One 5 to 8 lb dumbbell, or no weight' }],
+        ['push-up', 2, '8 reps', { load: 'Hands on bench' }],
+        ['bent-over-row', 2, '10 reps', { load: '5 lb per hand' }],
+        ['dumbbell-rdl', 2, '10 reps', { load: '5 lb per hand' }],
+        ['reverse-lunge', 2, '8 total', { load: 'Bodyweight' }],
+        ['plank', 2, '20 sec', { load: 'Bodyweight', hold: 20, rest: 60, next: 'Next: back to goblet squats' }],
+        ['conditioning-circuit', 2, 'about 2 minutes', { load: 'Carry 5 to 8 lb per hand', steps: [['Shuttle runs', 20], ['Squat jumps', 10], ['Mountain climbers', 20], ['Farmer carry', 20], ['Rest', 40]] }],
+        ['core-finisher', 1, '6 moves, 20 sec each', { steps: [['Dead bugs', 20], ['Side plank, left', 20], ['Side plank, right', 20], ['Glute bridges', 20], ['Bird dogs', 20], ['Stretch and recover', 20]] }]
       ] }
     }
   }
@@ -367,8 +407,11 @@ const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } cat
 let S = {}, queue = [], seq = 0;            // S = household data, queue = changes not yet in the cloud
 let mode = 'boot';                          // boot | signin | cloud | local
 let net = 'off';                            // on | off | blocked
+let role = 'parent', homeId = null;         // role = 'parent' or a boy's id; homeId = whose household this login belongs to
 let user = null, fb = null, synced = false, flushing = false, stopWatch = null;
 const cacheKey = () => 'trainapp:' + (mode === 'cloud' && user ? user.uid : 'local');
+const KID_MAIL = '@' + firebaseConfig.authDomain;   // the boys sign in with a name, so the app fills in an address like lenny-1@...
+const can = k => mode === 'local' || role === 'parent' || role === k;
 const setIn = (o, path, v) => {
   const p = path.split('/'); let x = o;
   for (const k of p.slice(0, -1)) x = x[k] = (x[k] && typeof x[k] === 'object') ? x[k] : {};
@@ -392,7 +435,11 @@ async function flush() {
   const batch = queue.slice(); batch.forEach(q => q.sent = 1);
   try {
     // one at a time, in order, so a change inside another change is never rejected
-    for (const q of batch) { await fb.set(fb.ref(fb.db, 'households/' + user.uid + '/' + q.p), q.v); queue = queue.filter(x => x !== q); }
+    for (const q of batch) { 
+      try { await fb.set(fb.ref(fb.db, 'households/' + homeId + '/' + q.p), q.v); }
+      catch (e) { if (!(role !== 'parent' && q.p.includes('/requests/') || role !== 'parent' && q.p.includes('/comments/'))) throw e; }   // one that is already saved cannot be sent again
+      queue = queue.filter(x => x !== q);
+    }
     net = net === 'blocked' ? 'on' : net;
   } catch (e) { batch.forEach(q => delete q.sent); net = 'blocked'; console.warn('Sync failed', e?.code || e); }
   flushing = false; saveCache(); chip();
@@ -400,7 +447,7 @@ async function flush() {
 }
 function watch() {
   stopWatch?.();
-  stopWatch = fb.onValue(fb.ref(fb.db, 'households/' + user.uid), snap => {
+  stopWatch = fb.onValue(fb.ref(fb.db, 'households/' + homeId), snap => {
     const next = snap.val() || {}; S = next;
     for (const q of queue) setIn(S, q.p, q.v === null ? null : JSON.parse(JSON.stringify(q.v)));
     synced = true; if (net === 'blocked') net = 'on';
@@ -413,12 +460,22 @@ async function connect() {
     const at = n => import(`https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/firebase-${n}.js`);
     const [a, u, d] = await within(Promise.all([at('app'), at('auth'), at('database')]), 9000);
     const app = a.initializeApp(firebaseConfig);
-    fb = { ...d, auth: u.getAuth(app), db: d.getDatabase(app), signIn: u.signInWithEmailAndPassword, signOut: u.signOut };
+    fb = { ...d, auth: u.getAuth(app), db: d.getDatabase(app), signIn: u.signInWithEmailAndPassword, signOut: u.signOut,
+      // makes a boy's login on a second connection, so the parent stays signed in here
+      async newLogin(email, pw) { const x = u.getAuth(a.getApps().find(z => z.name === 'boys') || a.initializeApp(firebaseConfig, 'boys')); const c = await u.createUserWithEmailAndPassword(x, email, pw); await u.signOut(x); return c.user.uid; } };
     fb.onValue(fb.ref(fb.db, '.info/connected'), s => { if (net !== 'blocked') net = s.val() ? 'on' : 'off'; if (s.val()) flush(); chip(); });
-    u.onAuthStateChanged(fb.auth, x => {
-      if (x) { if (user?.uid !== x.uid || mode !== 'cloud') load('cloud', x); user = x; store.set('trainapp:who', { uid: x.uid, email: x.email }); watch(); }
-      else if (mode !== 'local') { user = null; synced = false; mode = 'signin'; S = {}; queue = []; }
-      render(true);
+    u.onAuthStateChanged(fb.auth, async x => {
+      if (!x) { if (mode !== 'local') { user = null; synced = false; mode = 'signin'; S = {}; queue = []; render(true); } return; }
+      const old = store.get('trainapp:who'), who = { uid: x.uid, email: x.email, home: x.uid, role: 'parent' };
+      if (x.email.endsWith(KID_MAIL)) {
+        let m = old?.uid === x.uid ? { home: old.home, kid: old.role } : null;
+        // right after sign-in the database can still be a moment behind, so a refusal is tried again
+        const ask = (async () => { for (let i = 0; ; i++) try { return (await fb.get(fb.ref(fb.db, 'members/' + x.uid))).val(); } catch (e) { if (i > 4) throw e; await new Promise(r => setTimeout(r, 600)); } })();
+        if (m) ask.then(v => { if (!v && user?.uid === x.uid) dropLogin(); }).catch(() => {}); else try { m = await ask; } catch { V.msg = 'Could not reach your household. Check the internet and try again.'; await fb.signOut(fb.auth); return; }
+        if (!m || !PLANS[m.kid]) return dropLogin();
+        who.home = m.home; who.role = m.kid;
+      }
+      store.set('trainapp:who', who); if (user?.uid !== x.uid || mode !== 'cloud') load('cloud', who); watch(); render(true);
     });
   } catch (e) {
     console.info('Cloud sync is not available here:', e?.message || e);
@@ -426,8 +483,9 @@ async function connect() {
     render(true);
   }
 }
+async function dropLogin() { V.msg = 'This login was replaced or removed. Ask a parent.'; stopWatch?.(); store.del(cacheKey()); store.del('trainapp:who'); await fb.signOut(fb.auth); }
 function load(m, who) {
-  mode = m; user = who || null; synced = false;
+  mode = m; user = who || null; role = who?.role || 'parent'; homeId = who?.home || who?.uid || null; synced = false;
   const c = store.get(cacheKey()) || {}; S = c.S || {}; queue = (c.queue || []).map(q => ({ p: q.p, v: q.v, n: ++seq }));
 }
 
@@ -490,13 +548,13 @@ function drills(k, D) {
     return { ...o, id, sets, reps, lb, name: o.name || DRILLS[id][0], cat: DRILLS[id][1], cue: DRILLS[id][2], text: lb ? `${lb} lb ${o.per}` : o.load || '' };
   });
 }
-const dayList = k => k === 'lenny' ? (kidData(k).team ? ['R1', 'R2', 'D'] : ['A', 'B', 'C', 'D']) : PLANS[k].order;
+const dayList = k => [...(k === 'lenny' ? (kidData(k).team ? ['R1', 'R2', 'D'] : ['A', 'B', 'C', 'D']) : PLANS[k].order), 'V'];   // V = vacation, picked by hand and never suggested
 const isExtra = (k, D) => !!PLANS[k].days[D].extra && !kidData(k).team;
-const dayName = D => ({ R1: 'Run 1', R2: 'Run 2' })[D] || 'Day ' + D;
+const dayName = D => ({ R1: 'Run 1', R2: 'Run 2', V: 'Vacation' })[D] || 'Day ' + D;
 function suggest(k) {
   const list = dayList(k), past = Object.entries(sessions(k)).filter(x => x[0] < today()).sort().map(x => x[1]);
   if (k === 'lenny' && !kidData(k).team && new Date().getDay() === 5 && !Object.entries(sessions(k)).some(([d, s]) => s.day === 'D' && monday(d) === monday(today()))) return 'D';
-  const main = list.filter(D => !isExtra(k, D)), last = past.findLast(s => main.includes(s.day));
+  const main = list.filter(D => D !== 'V' && !isExtra(k, D)), last = past.findLast(s => main.includes(s.day));
   return last ? main[(main.indexOf(last.day) + 1) % main.length] : main[0];
 }
 const lastEntry = (k, id, field) => Object.entries(sessions(k)).filter(([d, s]) => d < today() && s[field]?.[id] != null).sort().at(-1);
@@ -509,8 +567,8 @@ const ICON = {
   mob: '<circle cx="24" cy="7" r="4"/><path d="M24 12v14M8 14c8 6 24 6 32 0M24 26 10 34l8 9M24 26l14 8-8 9"/>', arm: '<path d="M8 40V22L20 8l6 6-8 10v6c10-8 22-4 22 5 0 6-6 7-12 7H8z"/>', ball: '<circle cx="24" cy="24" r="19"/><path d="M11 10c8 8 8 20 0 28M37 10c-8 8-8 20 0 28"/>'
 };
 const icon = c => `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ICON[c]}</svg>`;
-const pic = d => missing.has(d.id) ? icon(d.cat) : `<img src="images/${d.id}.${['goblet-squat','dumbbell-rdl','push-up','dead-bug','lateral-bound'].includes(d.id) && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'webp' : 'png'}" alt="${esc(d.name)}" data-pic="${d.id}" data-cat="${d.cat}" loading="lazy">`;
-addEventListener('error', e => { const i = e.target; if (i?.dataset?.pic) { if (i.src.endsWith('.webp')) { i.src = i.src.slice(0, -4) + 'png'; return; } missing.add(i.dataset.pic); i.outerHTML = icon(i.dataset.cat); } }, true);
+const pic = d => missing.has(d.id) ? icon(d.cat) : `<img src="images/${d.id}.png" alt="${esc(d.name)}" data-pic="${d.id}" data-cat="${d.cat}" loading="lazy">`;
+addEventListener('error', e => { const i = e.target; if (i?.dataset?.pic) { missing.add(i.dataset.pic); i.outerHTML = icon(i.dataset.cat); } }, true);
 function plateArt(part) {
   const c = 2 * Math.PI * 88;
   return `<svg class="plate" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="106" fill="#0003"/><circle cx="110" cy="110" r="100" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="4"/><circle cx="110" cy="110" r="88" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="9"/><circle cx="110" cy="110" r="88" fill="none" stroke="currentColor" stroke-width="9" stroke-dasharray="${c * part} ${c}" transform="rotate(-90 110 110)"/><circle cx="110" cy="110" r="58" fill="#0002"/>${[0, 120, 240].map(a => `<rect x="84" y="36" width="52" height="15" rx="7.5" fill="#0005" transform="rotate(${a} 110 110)"/>`).join('')}<circle cx="110" cy="110" r="30" fill="#d9d9d6"/><circle cx="110" cy="110" r="23" fill="#a3a3a0"/><circle cx="110" cy="110" r="15" fill="#2a2a2a"/></svg>`;
@@ -533,9 +591,9 @@ const status = () => mode === 'local' ? 'On this device only' : net === 'blocked
 const chip = () => document.querySelectorAll('.net').forEach(e => e.textContent = status());
 
 function home() {
-  return `<div class="home"><header class="top"><div class="wrap"><h1>Training</h1><div class="row"><span class="sm net">${status()}</span><button id="go-parents" data-a="parents">Parents</button></div></div></header>
+  return `<div class="home"><header class="top"><div class="wrap"><h1>Training</h1><div class="row"><span class="sm net">${status()}</span>${role === 'parent' || mode === 'local' ? '<button id="go-parents" data-a="parents">Parents</button>' : `<button id="signout" data-a="signout">${V.arm === 'out' ? (queue.length ? 'Not synced yet. Sign out?' : 'Tap again') : 'Sign out'}</button>`}</div></div></header>
   <div class="boys">${KIDS.map(k => { const l = level(k), b = bank(k), s = streak(k), t = sessions(k)[today()];
-    return `<button class="boy ${k}" id="go-${k}" data-a="kid" data-k="${k}">${plateArt(l.part)}<span><span class="nm">${PLANS[k].nick}</span><span class="fig">${l.name}</span></span>
+    return `<button class="boy ${k}" id="go-${k}" data-a="kid" data-k="${k}">${plateArt(l.part)}<span><span class="nm">${PLANS[k].nick}</span><span class="fig">${l.name}${mode === 'cloud' && role === k ? ', signed in' : ''}</span></span>
     <span class="fig"><span>${b.week.fin > 3 ? b.week.fin : b.week.fin + ' of 3'} workouts this week</span><span>${s ? s + '-day streak' : 'Start a streak'}</span><span>${usd(b.balance / settings().rate)} in the bank</span><span>${t?.fin ? 'Done for today' : t ? 'Workout started' : ''}</span></span></button>`; }).join('')}</div></div>`;
 }
 function kidScreen(k) {
@@ -549,23 +607,37 @@ function kidScreen(k) {
 function workout(k, D, list, s) {
   const P = PLANS[k], day = P.days[D], base = isExtra(k, D) ? day.base : P.base, each = Math.round(.8 * base / list.length), b = bank(k);
   const must = list.filter(d => !d.opt && !s?.done?.[d.id]).length, wk = blockWeek();
+  if (!can(k)) return `<p class="note">${s ? `This is ${P.nick}'s workout today.` : `${P.nick} hasn't started today.`} You can look, but only ${P.nick} can change it.</p>${shown(k, D, list, s, each)}`;
   const paid = isExtra(k, D) ? 1 : b.week.main.filter(x => x[0] !== today()).length < 3;
   return `<div class="days">${dayList(k).map(x => `<button class="line" id="day-${x}" data-a="day" data-d="${x}" aria-pressed="${x === D}" ${s && x !== D ? 'disabled' : ''}>${dayName(x)}</button>`).join('')}</div>
-  <h2 style="margin-top:14px">${esc(day.t)}</h2><p class="mut">${day.minutes || P.minutes}${k === 'lenny' && !day.team && !day.extra ? `. Week ${wk} of 4${wk === 4 ? ', the lighter week' : ''}` : ''}</p>
+  <h2 style="margin-top:14px">${esc(day.t)}</h2><p class="mut">${day.minutes || P.minutes}${k === 'lenny' && !day.team && !day.extra && !day.trip ? `. Week ${wk} of 4${wk === 4 ? ', the lighter week' : ''}` : ''}</p>
   ${paid ? '' : '<p class="note" style="margin-top:12px">You already have three workouts this week. This one counts for your level, but it earns no more XP.</p>'}
+  ${day.note ? `<p class="note" style="margin-top:12px">${esc(day.note)}</p>` : ''}
   <div class="list">${list.map(d => drillCard(k, d, s, each)).join('')}</div>
   <div class="fin">${s?.fin ? `<h2>Workout done</h2><p>${num(b.pay[today()])} XP earned today. Rest up and come back next training day.</p>` : `<div class="row"><button class="btn" id="finish" data-a="finish" ${s && !must ? '' : 'disabled'}>Finish workout</button><span>${must ? plural(must, 'drill') + ' to go' : `Adds ${Math.round(.2 * base)} XP`}</span></div>
-  ${s ? `<p style="margin-top:14px"><button class="line sm" id="clear" data-a="clear">${V.arm === 'clear' ? 'Tap again to clear today' : "Clear today's workout"}</button></p>` : ''}`}</div>`;
+  ${s ? `<p style="margin-top:14px"><button class="line sm" id="clear" data-a="clear">${V.arm === 'clear' ? 'Tap again to clear today' : "Clear today's workout"}</button></p>` : ''}`}</div>${commentBox(k)}`;
 }
+const FEEL = { easy: 'Too easy', ok: 'Just right', hard: 'Too hard' };
+const ABOUT = { workout: 'The workout', app: 'The app' };
+const comments = k => Object.entries(kidData(k).comments || {}).sort((a, b) => b[1].ts - a[1].ts);
+function commentBox(k) {
+  const P = PLANS[k], w = V.about || 'workout';
+  return `<section style="margin:36px 0 0;max-width:640px"><h2>Leave a comment</h2><p class="mut">Say what to change. Want more or fewer reps? Different weights? Something in the app that bugs you?</p>
+  <form id="commentform" data-k="${k}" style="display:grid;gap:12px;margin-top:12px"><div class="choice"><span>About</span>${Object.entries(ABOUT).map(([v, t]) => `<button type="button" class="line" id="ab-${v}" data-a="about" data-v="${v}" aria-pressed="${v === w}">${t}</button>`).join('')}</div>
+  <label>Comment<textarea id="ctext" rows="3" maxlength="500"></textarea></label><button class="btn" style="justify-self:start">Send comment</button></form>
+  ${comments(k).slice(0, 5).map(([, c]) => `<div class="it"><span>${esc(c.text)}<br><span class="sm mut">${nice(c.date)}, ${(ABOUT[c.about] || 'comment').toLowerCase()}</span></span><b class="sm">${c.seen ? 'Read' : 'Sent'}</b></div>`).join('')}</section>`;
+}
+const shown = (k, D, list, s, each) => `<div class="days">${dayList(k).map(x => `<button class="line" id="day-${x}" data-a="day" data-d="${x}" aria-pressed="${x === D}" ${s && x !== D ? 'disabled' : ''}>${dayName(x)}</button>`).join('')}</div><h2 style="margin-top:14px">${esc(PLANS[k].days[D].t)}</h2><div class="list">${list.map(d => drillCard(k, d, s, each)).join('')}</div>`;
 function drillCard(k, d, s, each) {
-  const n = s?.sets?.[d.id] || 0, done = !!s?.done?.[d.id], off = s?.fin ? 'disabled' : '', cl = s?.clean?.[d.id], last = lastEntry(k, d.id, 'note');
+  const n = s?.sets?.[d.id] || 0, done = !!s?.done?.[d.id], off = s?.fin || !can(k) ? 'disabled' : '', cl = s?.clean?.[d.id], last = lastEntry(k, d.id, 'note');
   return `<article class="dr"><button class="pic" id="pic-${d.id}" data-a="look" data-d="${d.id}" data-n="${esc(d.name)}" aria-label="See ${esc(d.name)} bigger">${pic(d)}</button>
-  <div><h3>${esc(d.name)}<small>${done ? 'Done' : '+' + each + ' XP'}</small></h3><p>${esc(d.cue)}</p><p class="rx">${d.sets > 1 ? plural(d.sets, d.timer ? 'round' : 'set') + ' of ' : ''}${esc(d.reps)}${d.text ? '. ' + esc(d.text) : ''}</p>
+  <div><h3>${esc(d.name)}<small>${done ? 'Done' : '+' + each + ' XP'}</small></h3><p>${esc(d.cue)}</p><p class="rx">${d.sets > 1 ? plural(d.sets, d.timer || d.steps ? 'round' : 'set') + ' of ' : ''}${esc(d.reps)}${d.text ? '. ' + esc(d.text) : ''}</p>
   ${d.pp ? '<span class="tag pp">Parent present</span>' : ''}${d.opt ? '<span class="tag">OK to skip if short on time</span>' : ''}</div>
-  ${d.list ? `<ul>${d.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-  <div class="act">${Array.from({ length: d.sets }, (_, i) => `<button class="set ${i < n ? 'on' : ''}" id="s-${d.id}-${i}" data-a="set" data-d="${d.id}" data-i="${i}" aria-pressed="${i < n}" aria-label="${esc(d.name)}, ${d.timer ? 'round' : 'set'} ${i + 1}" ${off}>${i + 1}</button>`).join('')}
-  ${d.timer && !s?.fin ? `<button class="btn" id="t-${d.id}" data-a="timer" data-d="${d.id}">Start timer</button>` : ''}
-  ${d.log ? `<span class="log"><input id="n-${d.id}" data-log="${d.id}" maxlength="60" placeholder="${esc(d.log)}" aria-label="${esc(d.name + ': ' + d.log)}" value="${esc(s?.note?.[d.id])}" ${off}>${last ? `<span class="sm mut">Last time: ${esc(last[1].note[d.id])}</span>` : ''}</span>` : ''}</div>
+  ${d.list || d.steps ? `<ul>${(d.list || d.steps.map(([t, n]) => `${t}, ${n} sec`)).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+  <div class="act">${Array.from({ length: d.sets }, (_, i) => `<button class="set ${i < n ? 'on' : ''}" id="s-${d.id}-${i}" data-a="set" data-d="${d.id}" data-i="${i}" aria-pressed="${i < n}" aria-label="${esc(d.name)}, ${d.timer || d.steps ? 'round' : 'set'} ${i + 1}" ${off}>${i + 1}</button>`).join('')}
+  ${(d.timer || d.steps || d.hold) && !off ? `<button class="btn" id="t-${d.id}" data-a="timer" data-d="${d.id}">Start timer</button>` : ''}
+  ${d.log && (can(k) || s?.note?.[d.id]) ? `<span class="log"><input id="n-${d.id}" data-log="${d.id}" maxlength="60" placeholder="${esc(d.log)}" aria-label="${esc(d.name + ': ' + d.log)}" value="${esc(s?.note?.[d.id])}" ${off}>${last ? `<span class="sm mut">Last time: ${esc(last[1].note[d.id])}</span>` : ''}</span>` : ''}</div>
+  ${done && d.cat !== 'mob' && (can(k) || s?.feel?.[d.id]) ? `<div class="act choice"><span class="sm">It felt</span>${Object.entries(FEEL).map(([v, t]) => `<button class="line" id="f-${d.id}-${v}" data-a="feel" data-d="${d.id}" data-v="${v}" aria-pressed="${s?.feel?.[d.id] === v}" ${can(k) ? '' : 'disabled'}>${t}</button>`).join('')}</div>` : ''}
   ${d.lb && done ? `<div class="act choice"><span class="sm">How were the reps?</span>${[[1, 'All clean'], [0, 'Got sloppy']].map(([v, t]) => `<button class="line" id="c-${d.id}-${v}" data-a="clean" data-d="${d.id}" data-v="${v}" aria-pressed="${cl === v}" ${off}>${t}</button>`).join('')}</div>` : ''}</article>`;
 }
 function bankTab(k) {
@@ -575,9 +647,9 @@ function bankTab(k) {
   const gifts = Object.values(kidData(k).gifts || {}).sort((a, c) => c.ts - a.ts);
   return `<div class="two"><div><p class="money">${usd(b.balance / set.rate)}</p><p style="font-size:20px">${num(b.balance)} XP saved. ${num(set.rate)} XP is $1.</p>
   <h3 style="margin-top:26px">This week</h3><div class="meter"><i style="width:${Math.min(100, 100 * b.week.total / P.max)}%"></i></div><p>${num(b.week.total)} of ${num(P.max)} XP. ${b.week.fin >= 3 ? `The ${P.bonus} XP bonus is yours.` : `Finish ${plural(3 - b.week.fin, 'more workout')} for a ${P.bonus} XP bonus.`}</p></div>
-  <div><h2>Cash out</h2>${max >= min ? `<div class="step"><button class="line" id="cash-dn" data-a="cash" data-v="-1" aria-label="One dollar less" ${V.cash <= min ? 'disabled' : ''}>&minus;</button><output>$${V.cash}</output><button class="line" id="cash-up" data-a="cash" data-v="1" aria-label="One dollar more" ${V.cash >= max ? 'disabled' : ''}>+</button></div>
+  ${can(k) ? `<div><h2>Cash out</h2>${max >= min ? `<div class="step"><button class="line" id="cash-dn" data-a="cash" data-v="-1" aria-label="One dollar less" ${V.cash <= min ? 'disabled' : ''}>&minus;</button><output>$${V.cash}</output><button class="line" id="cash-up" data-a="cash" data-v="1" aria-label="One dollar more" ${V.cash >= max ? 'disabled' : ''}>+</button></div>
   <button class="btn" id="cash-go" data-a="request">Request cash-out</button><p class="sm mut" style="margin-top:8px">A parent approves it before any XP leaves your bank.</p>` : `<p>You can cash out at ${num(min * set.rate)} XP. ${num(Math.max(0, min * set.rate - b.free))} XP to go.</p>`}
-  ${rewards.length ? `<h2 style="margin:28px 0 8px">Rewards</h2>${rewards.map(([id, r]) => `<div class="it"><span><b>${esc(r.name)}</b><br><span class="mut">${num(r.xp)} XP</span></span><button class="btn" id="rw-${id}" data-a="reward" data-r="${id}" ${b.free < r.xp ? 'disabled' : ''}>Request</button></div>`).join('')}` : ''}</div>
+  ${rewards.length ? `<h2 style="margin:28px 0 8px">Rewards</h2>${rewards.map(([id, r]) => `<div class="it"><span><b>${esc(r.name)}</b><br><span class="mut">${num(r.xp)} XP</span></span><button class="btn" id="rw-${id}" data-a="reward" data-r="${id}" ${b.free < r.xp ? 'disabled' : ''}>Request</button></div>`).join('')}` : ''}</div>` : ''}
   <div><h2 style="margin-bottom:8px">Requests</h2>${reqs.slice(0, 12).map(([, r]) => `<div class="it"><span><b>${esc(r.label)}</b><br><span class="sm mut">${nice(r.date)}, ${num(r.xp)} XP</span></span><b>${{ pending: 'Waiting', approved: 'Approved', declined: 'Not this time' }[r.status]}</b></div>`).join('') || '<p class="mut">Nothing requested yet.</p>'}</div>
   ${gifts.length ? `<div><h2 style="margin-bottom:8px">Bonus XP</h2>${gifts.slice(0, 12).map(g => `<div class="it"><span>${esc(g.note || 'From a parent')}<br><span class="sm mut">${nice(g.date)}</span></span><b>+${num(g.xp)}</b></div>`).join('')}</div>` : ''}</div>`;
 }
@@ -595,6 +667,7 @@ const hash = (pin, salt) => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let r = 0
 let tries = 0, waitUntil = 0;
 function parents() {
   const pin = settings().pin;
+  if (mode === 'cloud' && role !== 'parent') { V.kid = null; return home(); }
   if (!V.open) return `<div><header class="top"><div class="wrap"><h1>Parents</h1><button id="back" data-a="home">Back</button></div></header>
     ${!pin && mode === 'cloud' && !synced ? '<div class="gate"><p>Connect to the internet once to set up the parent PIN.</p></div>' : `<form class="gate" id="pinform"><h2>${pin ? 'Enter your PIN' : 'Choose a parent PIN'}</h2>${pin ? '' : '<p>Use 4 to 8 digits. It keeps the boys out of approvals and settings.</p>'}
     <label>PIN<input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8"></label>${pin ? '' : '<label>PIN again<input id="pin2" type="password" inputmode="numeric" autocomplete="off" maxlength="8"></label>'}
@@ -606,18 +679,20 @@ function parents() {
 }
 function overview() {
   const pend = KIDS.flatMap(k => Object.entries(kidData(k).requests || {}).filter(x => x[1].status === 'pending').map(([id, r]) => ({ k, id, ...r }))).sort((a, b) => a.ts - b.ts);
-  return `<section><h2>Requests</h2>${pend.map(r => `<div class="it ${r.k}"><span><b>${PLANS[r.k].nick}: ${esc(r.label)}</b><br><span class="sm mut">${nice(r.date)}, ${num(r.xp)} XP</span></span><span class="row"><button class="btn" id="ok-${r.id}" data-a="decide" data-k="${r.k}" data-r="${r.id}" data-v="approved">Approve</button><button class="line" id="no-${r.id}" data-a="decide" data-k="${r.k}" data-r="${r.id}" data-v="declined">Decline</button></span></div>`).join('') || '<p class="mut">No requests waiting.</p>'}${pend.length ? '<p class="sm mut">Approving takes the XP out of the bank. You hand over the cash or reward yourself.</p>' : ''}</section>
+  const open = KIDS.flatMap(k => comments(k).filter(x => !x[1].seen).map(([id, c]) => ({ k, id, ...c }))).sort((a, b) => a.ts - b.ts);
+  return `<section><h2>Comments</h2>${open.map(c => `<div class="it ${c.k}"><span><b>${PLANS[c.k].nick}, about ${(ABOUT[c.about] || 'something').toLowerCase()}</b><br>${esc(c.text)}<br><span class="sm mut">${nice(c.date)}${c.day ? ', ' + dayName(c.day) : ''}</span></span><button class="line" id="seen-${c.id}" data-a="seen" data-k="${c.k}" data-c="${c.id}">Mark as read</button></div>`).join('') || '<p class="mut">No new comments.</p>'}</section>
+  <section><h2>Requests</h2>${pend.map(r => `<div class="it ${r.k}"><span><b>${PLANS[r.k].nick}: ${esc(r.label)}</b><br><span class="sm mut">${nice(r.date)}, ${num(r.xp)} XP</span></span><span class="row"><button class="btn" id="ok-${r.id}" data-a="decide" data-k="${r.k}" data-r="${r.id}" data-v="approved">Approve</button><button class="line" id="no-${r.id}" data-a="decide" data-k="${r.k}" data-r="${r.id}" data-v="declined">Decline</button></span></div>`).join('') || '<p class="mut">No requests waiting.</p>'}${pend.length ? '<p class="sm mut">Approving takes the XP out of the bank. You hand over the cash or reward yourself.</p>' : ''}</section>
   <div class="two">${KIDS.map(k => { const b = bank(k), l = level(k), s = Object.entries(sessions(k)).sort().reverse().slice(0, 6);
     return `<section class="${k}"><div class="boyhead"><h2>${PLANS[k].nick}</h2><b>${l.name}</b></div>
     <div class="it"><span>This week</span><b>${b.week.fin > 3 ? b.week.fin : b.week.fin + ' of 3'} workouts, ${num(b.week.total)} XP</b></div><div class="it"><span>Streak</span><b>${plural(streak(k), 'training day')}</b></div>
     <div class="it"><span>Balance</span><b>${num(b.balance)} XP, ${usd(b.balance / settings().rate)}</b></div><div class="it"><span>Paid out so far</span><b>${usd(b.paidOut)}</b></div>
-    <h3 style="margin-top:18px">Recent workouts</h3>${s.map(([d, x]) => `<div class="it"><span><b>${nice(d)}, ${dayName(x.day)}</b><br><span class="sm mut">${x.fin ? 'Finished' + (x.start ? ` in ${Math.max(1, Math.round((x.fin - x.start) / 6e4))} min` : '') : 'Not finished'}, ${doneCount(x)} of ${x.n} drills, ${num(b.pay[d])} XP${Object.entries(x.note || {}).map(([i, t]) => `<br>${esc(DRILLS[i]?.[0] || i)}: ${esc(t)}`).join('')}</span></span><button class="line sm" id="rm-${k}-${d}" data-a="remove" data-k="${k}" data-d="${d}">${V.arm === 'rm-' + k + d ? 'Tap again to remove' : 'Remove'}</button></div>`).join('') || '<p class="mut">No workouts yet.</p>'}
+    <h3 style="margin-top:18px">Recent workouts</h3>${s.map(([d, x]) => `<div class="it"><span><b>${nice(d)}, ${dayName(x.day)}</b><br><span class="sm mut">${x.fin ? 'Finished' + (x.start ? ` in ${Math.max(1, Math.round((x.fin - x.start) / 6e4))} min` : '') : 'Not finished'}, ${doneCount(x)} of ${x.n} drills, ${num(b.pay[d])} XP${Object.entries(x.note || {}).map(([i, t]) => `<br>${esc(DRILLS[i]?.[0] || i)}: ${esc(t)}`).join('')}${['easy', 'hard'].map(v => { const l = Object.entries(x.feel || {}).filter(f => f[1] === v).map(f => DRILLS[f[0]]?.[0] || f[0]); return l.length ? `<br><b>${FEEL[v]}:</b> ${esc(l.join(', '))}` : ''; }).join('')}</span></span><button class="line sm" id="rm-${k}-${d}" data-a="remove" data-k="${k}" data-d="${d}">${V.arm === 'rm-' + k + d ? 'Tap again to remove' : 'Remove'}</button></div>`).join('') || '<p class="mut">No workouts yet.</p>'}
     <form class="grid2" data-gift="${k}"><label>Bonus XP<input id="gx-${k}" inputmode="numeric" maxlength="5"></label><label>For<input id="gn-${k}" maxlength="60"></label><button class="btn">Give</button></form></section>`; }).join('')}</div>`;
 }
 function loads() {
-  return `<p style="margin-bottom:18px;max-width:64ch">Raise a weight only when every set last time was clean. Weights move in the steps your dumbbells and plates allow.</p><div class="two">${['lenny', 'oz'].map(k => `<section class="${k}"><div class="boyhead"><h2>${PLANS[k].nick}</h2></div>${PLANS[k].order.map(D => { const list = drills(k, D).filter(d => d.lb); return list.length ? `<h3 style="margin:16px 0 4px">${dayName(D)}</h3>${list.map(d => {
+  return `<p style="margin-bottom:18px;max-width:64ch">Raise a weight only when every set last time was clean. Weights move in the steps your dumbbells and plates allow.</p><div class="two">${['lenny', 'oz'].map(k => `<section class="${k}"><div class="boyhead"><h2>${PLANS[k].nick}</h2></div>${[...PLANS[k].order, 'V'].map(D => { const list = drills(k, D).filter(d => d.lb); return list.length ? `<h3 style="margin:16px 0 4px">${dayName(D)}</h3>${list.map(d => {
     const key = D + '-' + d.id, last = Object.entries(sessions(k)).filter(([, s]) => s.fin && s.day === D && s.lb?.[d.id]).sort().at(-1)?.[1], up = nextLoad(d, d.lb, 1), ready = last?.clean?.[d.id] === 1 && last.lb[d.id] === d.lb && up > d.lb;
-    return `<div class="it"><span><b>${esc(d.name)}</b><br><span class="sm mut">${last ? `Last: ${last.lb[d.id]} lb, ${last.clean?.[d.id] === 1 ? 'all clean' : last.clean?.[d.id] === 0 ? 'got sloppy' : 'not rated'}` : 'Not done yet'}${ready ? `. <b style="color:var(--ink)">Ready for ${up} lb</b>` : ''}</span></span><span class="row" style="flex-wrap:nowrap"><button class="line" id="ld-${key}" data-a="load" data-k="${k}" data-key="${key}" data-v="${nextLoad(d, d.lb, 0)}" aria-label="Lower ${esc(d.name)}">&minus;</button><b style="min-width:62px;text-align:center">${d.lb} lb</b><button class="${ready ? 'btn' : 'line'}" id="lu-${key}" data-a="load" data-k="${k}" data-key="${key}" data-v="${up}" aria-label="Raise ${esc(d.name)}">+</button></span></div>`; }).join('')}` : ''; }).join('')}</section>`).join('')}</div>`;
+    return `<div class="it"><span><b>${esc(d.name)}</b><br><span class="sm mut">${last ? `Last: ${last.lb[d.id]} lb, ${last.clean?.[d.id] === 1 ? 'all clean' : last.clean?.[d.id] === 0 ? 'got sloppy' : 'not rated'}${last.feel?.[d.id] ? ', ' + FEEL[last.feel[d.id]].toLowerCase() : ''}` : 'Not done yet'}${ready ? `. <b style="color:var(--ink)">Ready for ${up} lb</b>` : ''}</span></span><span class="row" style="flex-wrap:nowrap"><button class="line" id="ld-${key}" data-a="load" data-k="${k}" data-key="${key}" data-v="${nextLoad(d, d.lb, 0)}" aria-label="Lower ${esc(d.name)}">&minus;</button><b style="min-width:62px;text-align:center">${d.lb} lb</b><button class="${ready ? 'btn' : 'line'}" id="lu-${key}" data-a="load" data-k="${k}" data-key="${key}" data-v="${up}" aria-label="Raise ${esc(d.name)}">+</button></span></div>`; }).join('')}` : ''; }).join('')}</section>`).join('')}</div>`;
 }
 function settingsTab() {
   const s = settings(), t = kidData('lenny').team;
@@ -627,25 +702,29 @@ function settingsTab() {
   <section><h2>Training days</h2><p class="mut">Streaks follow these days.</p>${KIDS.map(k => `<div class="it ${k}"><b>${PLANS[k].nick}</b><span class="wk">${[1, 2, 3, 4, 5, 6, 0].map(d => `<button class="line" id="wd-${k}-${d}" data-a="wday" data-k="${k}" data-d="${d}" aria-pressed="${schedule(k).includes(d)}" aria-label="${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d]}">${'SMTWTFS'[d]}</button>`).join('')}</span></div>`).join('')}</section>
   <section class="lenny"><h2>Lenny's block</h2><div class="it"><span><b>Team lifting weeks</b><br><span class="sm mut">Swaps his lifting days for two run days plus mobility.</span></span><button class="${t ? 'btn' : 'line'}" id="team" data-a="team" aria-pressed="${!!t}">${t ? 'On' : 'Off'}</button></div>
   <label style="margin-top:10px">First Monday of the 4-week block<input id="start" type="date" value="${esc(s.start)}"></label><p class="sm mut" style="margin-top:6px">Now in week ${blockWeek()}. Week 3 is heavier and week 4 is lighter.</p></section>
+  <section><h2>Boys' logins</h2>${mode === 'cloud' ? `<p class="mut">Each boy signs in on his own device. He can see his brothers' pages, but he can only change his own. Use 6 or more characters.</p>${KIDS.map(k => `<form class="grid2 ${k}" data-login="${k}" style="grid-template-columns:minmax(0,1fr) auto"><label>${PLANS[k].nick}: ${s.logins?.[k] ? 'new password' : 'password'}<input id="lp-${k}" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40"></label><button class="btn">${s.logins?.[k] ? 'Replace' : 'Create'}</button></form>`).join('')}<p class="sm mut" style="margin-top:8px">Replacing a password signs that boy out everywhere. His XP and workouts stay.</p>` : '<p class="mut">Sign in to sync first.</p>'}</section>
   <section><h2>Parent PIN</h2><form id="newpin" style="display:grid;gap:12px;margin-top:10px"><label>New PIN, 4 to 8 digits<input id="np" type="password" inputmode="numeric" autocomplete="off" maxlength="8"></label><button class="btn">Change PIN</button></form></section>
   <section><h2>This device</h2><p style="margin:8px 0">${mode === 'cloud' ? `Signed in as ${esc(user?.email)}.${queue.length ? ` ${plural(queue.length, 'change')} still to sync.` : ''}` : 'Not signed in.'}</p>${mode === 'cloud' ? `<button class="line" id="signout" data-a="signout">${V.arm === 'out' ? (queue.length ? 'Unsynced changes will be lost. Tap again' : 'Tap again to sign out') : 'Sign out'}</button>` : fb ? '<button class="btn" id="tosignin" data-a="tosignin">Sign in to sync</button>' : ''}</section></div>`;
 }
 function signin() {
-  return `<div><header class="top"><div class="wrap"><h1>Training</h1></div></header><form class="gate" id="signform"><h2>Sign in to your household</h2><p>Use the email and password you added in Firebase. You only do this once per device.</p>
-  <label>Email<input id="email" type="email" autocomplete="username"></label><label>Password<input id="pw" type="password" autocomplete="current-password"></label><p class="err" role="alert">${esc(V.msg)}</p><button class="btn">Sign in</button><button type="button" class="line" id="uselocal" data-a="local">Try it without signing in</button><p class="sm mut">Without signing in, progress stays on this device and never joins your household's.</p></form></div>`;
+  const w = V.who || 'parent', boy = PLANS[w];
+  return `<div class="${boy ? w : ''}"><header class="top"><div class="wrap"><h1>Training</h1></div></header><form class="gate" id="signform"><h2>Who is signing in?</h2>
+  <div class="choice">${[...KIDS, 'parent'].map(k => `<button type="button" class="line" id="who-${k}" data-a="who" data-k="${k}" aria-pressed="${k === w}">${PLANS[k]?.nick || 'Parent'}</button>`).join('')}</div>
+  <p>${boy ? `Use the password a parent set up for ${boy.nick}.` : 'Use the email and password you added in Firebase.'} You only do this once per device.</p>
+  ${boy ? '' : '<label>Email<input id="email" type="email" autocomplete="username"></label>'}<label>Password<input id="pw" type="password" autocomplete="current-password"></label><p class="err" role="alert">${esc(V.msg)}</p><button class="btn">Sign in</button><button type="button" class="line" id="uselocal" data-a="local">Try it without signing in</button><p class="sm mut">Without signing in, progress stays on this device and never joins your household's.</p></form></div>`;
 }
 let dirty = false;
 function render(remote) {
   const a = document.activeElement;
-  if (remote && a?.matches?.('#app input') && mode !== 'signin' && $('#app').dataset.view === view()) { dirty = true; chip(); return; }
+  if (remote && a?.matches?.('#app input, #app textarea') && mode !== 'signin' && $('#app').dataset.view === view()) { dirty = true; chip(); return; }
   dirty = false; const id = a?.id, vals = {};
-  if ($('#app').dataset.view === view()) document.querySelectorAll('#app form input').forEach(e => vals[e.id] = e.value);
+  if ($('#app').dataset.view === view()) document.querySelectorAll('#app form input, #app form textarea').forEach(e => vals[e.id] = e.value);
   $('#app').dataset.view = view();
   $('#app').innerHTML = mode === 'boot' ? '<div class="gate"><h1>Training</h1><p>Loading</p></div>' : mode === 'signin' ? signin() : V.kid === 'parents' ? parents() : V.kid ? kidScreen(V.kid) : home();
   for (const i in vals) { const e = document.getElementById(i); if (e && vals[i]) e.value = vals[i]; }
   if (id) document.getElementById(id)?.focus({ preventScroll: true });
 }
-const view = () => [mode, V.kid, V.open, V.ptab, V.tab].join();
+const view = () => [mode, V.who, V.kid, V.open, V.ptab, V.tab].join();
 document.addEventListener('focusout', () => setTimeout(() => dirty && render(true), 50));
 
 /* ---------- SOUND, TIMER, CONFETTI ---------- */
@@ -662,7 +741,7 @@ function startTimer(name, phases, done) {
 function stopTimer() { clearInterval(T?.iv); T = null; $('#timer').hidden = true; screenLock?.release?.(); screenLock = null; }
 function drawTimer() {
   const p = T.phases[T.i]; $('#timer').classList.toggle('go', p.k !== 'work');
-  $('#timer').innerHTML = `<div class="wrap"><div class="n" id="tn" role="timer"></div><div><h2>${p.t}</h2><p>${esc(T.name)}</p></div><div class="row"><button id="tp" data-a="tpause">${T.left ? 'Resume' : 'Pause'}</button><button id="ts" data-a="tskip">Skip</button><button id="tm" data-a="tmute">${store.get('trainapp:mute') ? 'Sound off' : 'Sound on'}</button><button id="tx" data-a="tstop">Close</button></div></div>`;
+  $('#timer').innerHTML = `<div class="wrap"><div class="n" id="tn" role="timer"></div><div><h2>${p.t}</h2><p>${p.r != null || T.phases[T.i + 1]?.r != null ? `${p.r || ''}${T.phases[T.i + 1] ? 'Next: ' + T.phases[T.i + 1].t : 'Last one'}` : esc(T.name)}</p></div><div class="row"><button id="tp" data-a="tpause">${T.left ? 'Resume' : 'Pause'}</button><button id="ts" data-a="tskip">Skip</button><button id="tm" data-a="tmute">${store.get('trainapp:mute') ? 'Sound off' : 'Sound on'}</button><button id="tx" data-a="tstop">Close</button></div></div>`;
   showTime();
 }
 const showTime = () => { const s = Math.max(0, Math.ceil((T.left ?? T.end - Date.now()) / 1000)); $('#tn').textContent = s > 99 ? Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') : s; return s; };
@@ -701,23 +780,33 @@ function setSets(k, d, n) {
   put(sPath(k), s);
   if (!was && s.done[d.id]) { wake(); beep(880); beep(1175, .16, .1); }
 }
+const mine = fn => e => can(V.kid) && fn(e);
 const armed = (key, fn) => { if (V.arm === key) { V.arm = null; fn(); } else { V.arm = key; render(); setTimeout(() => { if (V.arm === key) { V.arm = null; render(true); } }, 4000); } };
 function ask(k, r) { put(`kids/${k}/requests/${uid()}`, { ...r, status: 'pending', ts: Date.now(), date: today() }); V.cash = null; toast('Request sent to your parents'); render(); }
 const go = (kid, o = {}) => { V = { ...V, day: null, cash: null, arm: null, msg: '', open: false, tab: 'work', ptab: 'home', ...o, kid }; try { history.replaceState(null, '', kid ? '#' + kid : '#home'); } catch {} render(); scrollTo(0, 0); };
 const A = {
-  home: () => { stopTimer(); go(null); }, parents: () => go('parents'), lock: () => go(null), kid: e => { wake(); go(e.k); }, tab: e => { V.tab = e.t; V.cash = null; render(); }, ptab: e => { V.ptab = e.t; render(); scrollTo(0, 0); },
+  home: () => { stopTimer(); go(null); }, parents: () => { if (mode === 'local' || role === 'parent') go('parents'); }, lock: () => go(null), kid: e => { wake(); go(e.k); }, tab: e => { V.tab = e.t; V.cash = null; render(); }, ptab: e => { V.ptab = e.t; render(); scrollTo(0, 0); },
   day: e => { V.day = e.d; render(); },
   set: e => {
     const k = V.kid, D = ensure(k).day, d = drills(k, D).find(x => x.id === e.d), i = +e.i, n = sessions(k)[today()].sets?.[d.id] || 0, m = i + 1 === n ? i : i + 1;
     wake(); setSets(k, d, m);
-    if (m > n && m < d.sets && d.rest) startTimer('Next: ' + d.name + ', set ' + (m + 1), [{ t: 'Rest', s: d.rest, k: 'rest' }]);
-    else if (T && !d.timer) stopTimer();
+    if (m > n && m < d.sets && d.rest) startTimer(d.next || 'Next: ' + d.name + ', set ' + (m + 1), [{ t: 'Rest', s: d.rest, k: 'rest' }]);
+    else if (T && !d.timer && !d.steps) stopTimer();
   },
   timer: e => {
-    const k = V.kid, D = ensure(k).day, d = drills(k, D).find(x => x.id === e.d), [w, r, n] = d.timer, ph = [{ t: 'Get ready', s: 5, k: 'rest' }];
+    const k = V.kid, D = ensure(k).day, d = drills(k, D).find(x => x.id === e.d), ph = [{ t: 'Get ready', s: 5, k: 'rest' }];
+    if (d.hold) {   // times one set, marks it, then rests
+      ph.push({ t: 'Go', s: d.hold, k: 'work' });
+      return startTimer(d.name, ph, () => { const x = sessions(k)[today()]; if (!x || x.fin) return; const m = Math.min(d.sets, (x.sets?.[d.id] || 0) + 1); setSets(k, d, m); if (m < d.sets) startTimer(d.next, [{ t: 'Rest', s: d.rest, k: 'rest' }]); });
+    }
+    if (d.steps) for (let i = 1; i <= d.sets; i++) d.steps.forEach(([t, n], j) => { const rest = t === 'Rest'; if (!(rest && i === d.sets && j === d.steps.length - 1)) ph.push({ t, s: n, k: rest ? 'rest' : 'work', r: d.sets > 1 ? `Round ${i} of ${d.sets}. ` : '' }); });
+    const [w, r, n] = d.timer || [0, 0, 0];
     for (let i = 1; i <= n; i++) { ph.push({ t: `Go, round ${i} of ${n}`, s: w, k: 'work' }); if (i < n) ph.push({ t: 'Easy', s: r, k: 'rest' }); }
     startTimer(d.name, ph, () => { if (!sessions(k)[today()]?.fin) setSets(k, d, d.sets); });
   },
+  feel: e => { const p = `${sPath(V.kid)}/feel/${e.d}`; put(p, getIn(p) === e.v ? null : e.v); },
+  about: e => { V.about = e.v; render(); },
+  seen: e => put(`kids/${e.k}/comments/${e.c}/seen`, 1),
   clean: e => { const s = structuredClone(sessions(V.kid)[today()]); s.clean = { ...s.clean, [e.d]: +e.v }; put(sPath(V.kid), s); },
   finish: () => {
     const k = V.kid, before = level(k).i, s = sessions(k)[today()]; if (!s || s.fin) return; stopTimer();
@@ -740,16 +829,17 @@ const A = {
   wday: e => { const s = new Set(schedule(e.k)), d = +e.d; s.has(d) ? s.delete(d) : s.add(d); if (!s.size) return toast('Keep at least one training day'); put('settings/days/' + e.k, [...s].join(',')); },
   team: () => put('kids/lenny/team', kidData('lenny').team ? null : true),
   signout: () => armed('out', async () => { const key = cacheKey(); stopWatch?.(); await fb.signOut(fb.auth); store.del(key); store.del('trainapp:who'); go(null); }),
-  tosignin: () => { store.del('trainapp:mode'); mode = 'signin'; S = {}; queue = []; go(null); }, local: () => { store.set('trainapp:mode', 'local'); load('local'); go(null); },
+  tosignin: () => { store.del('trainapp:mode'); mode = 'signin'; S = {}; queue = []; go(null); }, who: e => { V.who = e.k; V.msg = ''; render(); }, local: () => { store.set('trainapp:mode', 'local'); load('local'); go(null); },
   retry: () => { net = 'off'; watch(); render(); },
   forgot: () => pop(`<h2>Reset the PIN</h2><p>Enter your household password.</p><form id="resetpin" style="display:grid;gap:12px;width:100%"><label>Household password<input id="rpw" type="password" autocomplete="current-password" style="color:var(--ink)"></label><button class="btn">Reset PIN</button></form>`),
   tpause: () => { if (T.left) { T.end = Date.now() + T.left; T.left = null; } else T.left = Math.max(1, T.end - Date.now()); drawTimer(); },
   tskip: () => nextPhase(), tstop: stopTimer, tmute: () => { store.set('trainapp:mute', !store.get('trainapp:mute')); drawTimer(); }
 };
+for (const n of ['set', 'timer', 'feel', 'clean', 'finish', 'clear', 'request', 'reward']) A[n] = mine(A[n]);
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) A[b.dataset.a]?.(b.dataset); });
 document.addEventListener('change', e => {
   const t = e.target;
-  if (t.dataset.log) { const v = t.value.trim(); ensure(V.kid); put(`${sPath(V.kid)}/note/${t.dataset.log}`, v || null); }
+  if (t.dataset.log && can(V.kid)) { const v = t.value.trim(); ensure(V.kid); put(`${sPath(V.kid)}/note/${t.dataset.log}`, v || null); }
   if (t.id === 'start' && /^\d{4}-\d\d-\d\d$/.test(t.value)) put('settings/start', monday(t.value));
 });
 const int = id => { const v = $('#' + id).value.replace(/[,\s]/g, ''); return /^\d+$/.test(v) ? +v : 0; };
@@ -773,10 +863,26 @@ document.addEventListener('submit', async e => {
   } else if (f.id === 'moneyform') { const r = int('rate'), m = int('minxp'); if (!r) return toast('Enter how much XP equals $1'); put('settings/rate', r); put('settings/minXp', m); toast('Saved');
   } else if (f.id === 'rewardform') { const n = $('#rname').value.trim(), x = int('rxp'); if (!n || !x) return toast('Enter a name and an XP price'); $('#rname').value = $('#rxp').value = ''; put('settings/rewards/' + uid(), { name: n, xp: x });
   } else if (f.dataset.gift) { const k = f.dataset.gift, x = int('gx-' + k), n = $('#gn-' + k).value.trim(); if (!x) return toast('Enter an XP amount'); $('#gx-' + k).value = $('#gn-' + k).value = ''; put(`kids/${k}/gifts/${uid()}`, { xp: x, note: n, ts: Date.now(), date: today() }); toast(`${num(x)} XP added for ${PLANS[k].nick}`);
+  } else if (f.id === 'commentform') { const k = f.dataset.k, t = $('#ctext').value.trim(); if (!can(k)) return; if (!t) return toast('Write a comment first'); $('#ctext').value = ''; document.activeElement?.blur(); put(`kids/${k}/comments/${uid()}`, { about: V.about || 'workout', text: t, day: sessions(k)[today()]?.day || V.day, ts: Date.now(), date: today() }); toast('Comment sent to your parents');
+  } else if (f.dataset.login) {
+    const k = f.dataset.login, pw = $('#lp-' + k).value.trim(), b = f.querySelector('.btn');
+    if (pw.length < 6) return toast('Use 6 or more characters');
+    if (net !== 'on') return toast('Connect to the internet first');
+    b.disabled = true; toast('Creating the login');
+    try {
+      const old = settings().logins?.[k]; let n = (await fb.get(fb.ref(fb.db, 'logins/' + k + '/n'))).val() || 0, id = null;
+      for (let i = 0; i < 6 && !id; i++) { n++; try { id = await fb.newLogin(k + '-' + n + KID_MAIL, pw); } catch (x) { if (!/already-in-use/.test(x?.code)) throw x; } }
+      if (!id) throw new Error('no free name');
+      const up = { ['members/' + id]: { home: homeId, kid: k }, ['logins/' + k]: { n, by: homeId } }; if (old) up['members/' + old] = null;
+      await fb.update(fb.ref(fb.db), up); $('#lp-' + k).value = ''; document.activeElement?.blur(); put('settings/logins/' + k, id); toast(PLANS[k].nick + "'s login is ready");
+    } catch (x) { b.disabled = false; console.warn('Login setup failed', x?.code || x); toast(/network/.test(x?.code) ? 'No internet connection' : /weak/.test(x?.code) ? 'Pick a longer password' : 'That did not work. Check that the newest Firebase rules are published.'); }
   } else if (f.id === 'signform' || f.id === 'resetpin') {
-    const reset = f.id === 'resetpin', email = reset ? user.email : $('#email').value.trim(), pw = $(reset ? '#rpw' : '#pw').value, b = f.querySelector('.btn'); b.disabled = true;
-    try { await fb.signIn(fb.auth, email, pw); V.msg = ''; if (reset) { put('settings/pin', null); $('#pop').close(); toast('Choose a new PIN'); } }
-    catch (x) { const m = /network/.test(x?.code) ? 'No internet connection.' : /too-many/.test(x?.code) ? 'Too many tries. Wait a few minutes.' : /operation-not/.test(x?.code) ? 'Turn on Email/Password sign-in in Firebase first.' : 'That email or password is not right.'; if (reset) toast(m); else { V.msg = m; const keep = email; document.activeElement?.blur(); render(); $('#email').value = keep; } b.disabled = false; }
+    const reset = f.id === 'resetpin', boy = !reset && PLANS[V.who] && V.who, pw = $(reset ? '#rpw' : '#pw').value, b = f.querySelector('.btn'); b.disabled = true;
+    let email = reset ? user.email : boy ? '' : $('#email').value.trim();
+    try {
+      if (boy) { const n = (await fb.get(fb.ref(fb.db, 'logins/' + boy + '/n'))).val(); if (!n) throw { code: 'not-set-up' }; email = boy + '-' + n + KID_MAIL; }
+      await fb.signIn(fb.auth, email, pw); V.msg = ''; if (reset) { put('settings/pin', null); $('#pop').close(); toast('Choose a new PIN'); } }
+    catch (x) { const m = x?.code === 'not-set-up' ? 'A parent needs to create this login first, under Parents, Settings.' : /network/.test(x?.code) || /offline/.test(x?.message) ? 'No internet connection.' : /too-many/.test(x?.code) ? 'Too many tries. Wait a few minutes.' : /operation-not/.test(x?.code) ? 'Turn on Email/Password sign-in in Firebase first.' : boy ? 'That password is not right.' : 'That email or password is not right.'; if (reset) toast(m); else { V.msg = m; const keep = email; document.activeElement?.blur(); render(); if ($('#email')) $('#email').value = keep; } b.disabled = false; }
   }
 });
 
