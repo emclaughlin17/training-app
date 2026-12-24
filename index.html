@@ -119,6 +119,7 @@ section{margin-bottom:36px}
 .calwrap{max-width:760px}.cal5{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:14px 0 26px}.cal5 i{font-style:normal;text-align:center;font-weight:700;color:var(--mut)}
 .cal5 button{padding:5px 0;min-height:62px;display:grid;align-content:space-between;justify-items:center;box-shadow:inset 0 0 0 1px var(--line);font-size:13px;font-weight:500}.cal5 b{font:700 22px/1.1 "Barlow Condensed",sans-serif;min-height:24px}
 .cal5 .tr{box-shadow:inset 0 0 0 2.5px var(--mut)}.cal5 .f{background:var(--c);color:var(--on);box-shadow:none}.cal5 .ice{background:light-dark(#d7ecff,#17354f)}.cal5 [aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
+#icsform{display:grid;gap:12px;max-width:320px;margin-top:12px}#ictime{appearance:none;-webkit-appearance:none;display:block;min-width:0;max-width:100%;min-height:48px;text-align:left}
 .dayplan{display:grid;gap:12px;justify-items:start}
 /* parent review */
 .rv section{margin-bottom:44px}.rv h2{font-size:34px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}.rv h2 span{font:700 16px Barlow,sans-serif;color:var(--mut)}
@@ -169,7 +170,7 @@ const firebaseConfig = {
   messagingSenderId: "918568066537",
   appId: "1:918568066537:web:3d9dd889fbb62d05103f78"
 };
-const BUILD = 'fe738b99cc';
+const BUILD = '233540a9d9';
 const FIREBASE_VERSION = '13.5.1';
 
 /* ---------- DRILLS: name, type, coach's cue. Picture = images/<id>.png ---------- */
@@ -812,7 +813,7 @@ function calTab(k) {
   return `<div class="calwrap"><h2>${up.length ? plural(up.length, 'workout') + ' planned' : 'Plan your workouts'}</h2><p class="mut">Tap a day, then pick a workout. Days with a thick edge are training days.</p>
   <div class="cal5">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => `<i>${x}</i>`).join('')}${Array.from({ length: 35 }, (_, i) => cell(addDays(from, i))).join('')}</div>
   <section class="dayplan"><h2>${on === t ? 'Today' : nice(on)}</h2>${s?.fin ? `<p>${dayName(s.day)} is done.</p>` : on < t ? `<p>${s ? 'Started but not finished.' : 'No workout.'}</p>` : ok ? `<div class="days">${dayList(k).map(x => `<button class="line" id="pl-${x}" data-a="plan" data-d="${on}" data-v="${x}" aria-pressed="${D === x}">${dayName(x)}</button>`).join('')}</div>${D && PLANS[k].days[D] ? `<p>${esc(PLANS[k].days[D].t)}</p>` : ''}` : `<p>${D ? dayName(D) + ' is planned.' : 'Nothing planned.'}</p>`}${freeze}</section>
-  ${ok ? `<section><h2>Phone reminders</h2><p class="mut">Adds your planned workouts to your phone's calendar, with an alert 30 minutes before. Do it again if your plan changes.</p><form id="icsform" class="row" style="margin-top:12px;align-items:end"><label>Workout time<input id="ictime" type="time" value="${store.get('trainapp:time') || '16:00'}" required></label><button class="btn" ${up.length ? '' : 'disabled'}>Add to my calendar</button></form>${up.length ? '' : '<p class="sm mut" style="margin-top:8px">Plan a workout first.</p>'}</section>` : ''}</div>`;
+  ${ok ? `<section><h2>Phone reminders</h2><p class="mut">Adds your planned workouts to your phone's calendar, with an alert 30 minutes before. Do it again if your plan changes.</p><form id="icsform"><label>Workout time<input id="ictime" type="time" value="${store.get('trainapp:time') || '16:00'}" required></label><button class="btn" ${up.length ? '' : 'disabled'}>Add to my calendar</button></form>${up.length ? '' : '<p class="sm mut" style="margin-top:8px">Plan a workout first.</p>'}</section>` : ''}</div>`;
 }
 function icsFile(k, time) {
   const at = (d, m) => { const x = day0(d); x.setHours(+time.slice(0, 2), +time.slice(3) + m); return ymd(x).replace(/-/g, '') + 'T' + String(x.getHours()).padStart(2, '0') + String(x.getMinutes()).padStart(2, '0') + '00'; }, now = new Date().toISOString().replace(/[-:]|\.\d+/g, '');
