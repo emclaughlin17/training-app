@@ -120,7 +120,7 @@ const firebaseConfig = {
   messagingSenderId: "918568066537",
   appId: "1:918568066537:web:3d9dd889fbb62d05103f78"
 };
-const BUILD = 'f304431ed0';
+const BUILD = '63be64d2d5';
 const FIREBASE_VERSION = '13.5.1';
 
 /* ---------- DRILLS: name, type, coach's cue. Picture = images/<id>.png ---------- */
@@ -610,7 +610,7 @@ function workout(k, D, list, s) {
   const must = list.filter(d => !d.opt && !s?.done?.[d.id]).length, wk = blockWeek();
   if (!can(k)) return `<p class="note">${s ? `This is ${P.nick}'s workout today.` : `${P.nick} hasn't started today.`} You can look, but only ${P.nick} can change it.</p>${shown(k, D, list, s, each)}`;
   const paid = isExtra(k, D) ? 1 : b.week.main.filter(x => x[0] !== today()).length < 3;
-  return `<div class="days">${dayList(k).map(x => `<button class="line" id="day-${x}" data-a="day" data-d="${x}" aria-pressed="${x === D}" ${s && x !== D ? 'disabled' : ''}>${dayName(x)}</button>`).join('')}</div>
+  return `<div class="days">${dayList(k).map(x => `<button class="line" id="day-${x}" data-a="day" data-d="${x}" aria-pressed="${x === D}" ${s?.fin && x !== D ? 'disabled' : ''}>${V.arm === 'day-' + x ? 'Tap again to switch' : dayName(x)}</button>`).join('')}</div>${V.arm?.startsWith('day-') ? '<p class="sm" style="margin-top:8px">Switching clears the drills you checked off today.</p>' : ''}
   <h2 style="margin-top:14px">${esc(day.t)}</h2><p class="mut">${day.minutes || P.minutes}${k === 'lenny' && !day.team && !day.extra && !day.trip ? `. Week ${wk} of 4${wk === 4 ? ', the lighter week' : ''}` : ''}</p>
   ${paid ? '' : '<p class="note" style="margin-top:12px">You already have three workouts this week. This one counts for your level, but it earns no more XP.</p>'}
   ${day.note ? `<p class="note" style="margin-top:12px">${esc(day.note)}</p>` : ''}
@@ -787,7 +787,12 @@ function ask(k, r) { put(`kids/${k}/requests/${uid()}`, { ...r, status: 'pending
 const go = (kid, o = {}) => { V = { ...V, day: null, cash: null, arm: null, msg: '', open: false, tab: 'work', ptab: 'home', ...o, kid }; try { history.replaceState(null, '', kid ? '#' + kid : '#home'); } catch {} render(); scrollTo(0, 0); };
 const A = {
   home: () => { stopTimer(); go(null); }, parents: () => { if (mode === 'local' || role === 'parent') go('parents'); }, lock: () => go(null), kid: e => { wake(); go(e.k); }, tab: e => { V.tab = e.t; V.cash = null; render(); }, ptab: e => { V.ptab = e.t; render(); scrollTo(0, 0); },
-  day: e => { V.day = e.d; render(); },
+  day: e => {
+    const k = V.kid, s = sessions(k)[today()]; if (!s || !can(k)) { V.day = e.d; return render(); }
+    if (s.fin || s.day === e.d) return;
+    const swap = () => { stopTimer(); V.day = e.d; put(sPath(k), null); };       // nothing is locked in until a workout is finished
+    Object.values(s.sets || {}).some(n => n > 0) || Object.keys(s.note || {}).length ? armed('day-' + e.d, swap) : swap();
+  },
   set: e => {
     const k = V.kid, D = ensure(k).day, d = drills(k, D).find(x => x.id === e.d), i = +e.i, n = sessions(k)[today()].sets?.[d.id] || 0, m = i + 1 === n ? i : i + 1;
     wake(); setSets(k, d, m);
