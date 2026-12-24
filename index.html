@@ -53,7 +53,7 @@ textarea{padding:10px 12px;resize:vertical}
 .tabs button{border-radius:8px 8px 0 0;color:inherit;flex:none}
 .tabs [aria-selected=true]{background:var(--bg);color:var(--ink)}
 main{padding-block:20px 140px}
-.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.days{display:flex;gap:8px;flex-wrap:wrap}
 .days button{flex:none}.days [aria-pressed=true]{background:var(--c);color:var(--on);box-shadow:none}
 .list{display:grid;gap:0 36px;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));margin-top:12px}
 .dr{display:grid;grid-template-columns:104px minmax(0,1fr);gap:6px 14px;padding:18px 0;border-top:1.5px solid var(--line);align-content:start}
@@ -120,6 +120,7 @@ const firebaseConfig = {
   messagingSenderId: "918568066537",
   appId: "1:918568066537:web:3d9dd889fbb62d05103f78"
 };
+const BUILD = 'f304431ed0';
 const FIREBASE_VERSION = '13.5.1';
 
 /* ---------- DRILLS: name, type, coach's cue. Picture = images/<id>.png ---------- */
@@ -885,6 +886,20 @@ document.addEventListener('submit', async e => {
     catch (x) { const m = x?.code === 'not-set-up' ? 'A parent needs to create this login first, under Parents, Settings.' : /network/.test(x?.code) || /offline/.test(x?.message) ? 'No internet connection.' : /too-many/.test(x?.code) ? 'Too many tries. Wait a few minutes.' : /operation-not/.test(x?.code) ? 'Turn on Email/Password sign-in in Firebase first.' : boy ? 'That password is not right.' : 'That email or password is not right.'; if (reset) toast(m); else { V.msg = m; const keep = email; document.activeElement?.blur(); render(); if ($('#email')) $('#email').value = keep; } b.disabled = false; }
   }
 });
+
+/* ---------- UPDATES: load a newer version of the app as soon as one is online ---------- */
+async function checkUpdate() {
+  if (!/^https?:$/.test(location.protocol) || T || $('#pop').open || document.activeElement?.matches?.('input, textarea')) return;
+  try {
+    const r = await fetch(location.pathname, { cache: 'no-store' }), b = r.ok && (await r.text()).match(/const BUILD = '(\w+)'/)?.[1];
+    if (!b || b === BUILD || sessionStorage.getItem('trainapp:tried') === b) return;
+    sessionStorage.setItem('trainapp:tried', b);          // reload once per version, never in a loop
+    await fetch(location.pathname, { cache: 'reload' });
+    if (!T && !$('#pop').open && !document.activeElement?.matches?.('input, textarea')) location.reload();
+  } catch {}
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate(); });
+checkUpdate();
 
 /* ---------- START ---------- */
 let dayMark = today(); setInterval(() => { if (dayMark !== today()) { dayMark = today(); V.day = null; render(true); } }, 20000);
