@@ -195,7 +195,7 @@ const firebaseConfig = {
   messagingSenderId: "918568066537",
   appId: "1:918568066537:web:3d9dd889fbb62d05103f78"
 };
-const BUILD = '68183b75e4';
+const BUILD = '7996f316ff';
 const FIREBASE_VERSION = '13.5.1';
 
 /* ---------- DRILLS: name, type, coach's cue. Picture = images/<id>.png ---------- */
@@ -482,19 +482,19 @@ const disc=(x,y,r,c)=>O(x,y,r,c,1)+`<circle cx="${x}" cy="${y}" r="${r*.62}" fil
 const sh=(x,y,w)=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w*.2}" fill="#0003"/>`;
 /* id, name, price, zone, x, y, width of its spot, height of its spot, art */
 const EQ=[
-['bells','Dumbbell rack',200,'Strength',200,172,92,42,()=>B(200,172,88,10,20,dk)+[0,1,2,3,4].map(i=>[158,146].map(y=>L(`M${166+i*17} ${y}h9`,steel,3)+L(`M${165+i*17} ${y-3}v6M${176+i*17} ${y-3}v6`,'#111',4)).join('')).join('')],
+['bells','Dumbbell rack',200,'Strength',200,174,92,72,()=>B(200,172,88,10,20,dk)+[0,1,2,3,4].map(i=>[158,146].map(y=>L(`M${166+i*17} ${y}h9`,steel,3)+L(`M${165+i*17} ${y-3}v6M${176+i*17} ${y-3}v6`,'#111',4)).join('')).join('')],
 ['bench','Bench',300,'Strength',134,246,34,50,c=>L('M124 246v-8M144 246v-8',dk,4)+B(134,240,20,44,6,c.c,4)],
 ['rack','Squat rack',900,'Strength',66,250,104,112,c=>sh(66,248,48)+L('M30 206V138M102 206V138',c.d,6)+L('M30 248V160M102 248V160M30 138v22M102 138v22',c.c,7)+L('M30 162h72',c.c,7)+L('M12 188h108',steel,4)+disc(18,188,15,dk)+disc(114,188,15,dk)+L('M22 250h18M94 250h18',dk,6)],
-['plates','Plate tree',350,'Strength',22,292,34,44,c=>L('M10 292h26',dk,5)+L('M23 290v-38',md,5)+disc(14,268,9,c.c)+disc(32,268,9,dk)+disc(14,282,7,dk)+disc(32,282,7,c.d)],
-['kettle','Kettlebells',250,'Strength',146,284,52,22,c=>[[128,6,c.c],[146,7,dk],[166,8,c.d]].map(([x,r,f])=>L(`M${x-r*.6} ${278-r*.5}q0-${r*1.2} ${r*.6}-${r*1.2}t${r*.6} ${r*1.2}`,f,3)+O(x,279,r,f,.95)).join('')],
+['plates','Plate tree',350,'Strength',25,294,44,58,c=>L('M10 292h26',dk,5)+L('M23 290v-38',md,5)+disc(14,268,9,c.c)+disc(32,268,9,dk)+disc(14,282,7,dk)+disc(32,282,7,c.d)],
+['kettle','Kettlebells',250,'Strength',146,284,54,30,c=>[[128,6,c.c],[146,7,dk],[166,8,c.d]].map(([x,r,f])=>L(`M${x-r*.6} ${278-r*.5}q0-${r*1.2} ${r*.6}-${r*1.2}t${r*.6} ${r*1.2}`,f,3)+O(x,279,r,f,.95)).join('')],
 ['cable','Cable machine',1200,'Strength',304,190,62,92,c=>B(304,190,58,8,10,dk)+B(304,182,20,6,70,md)+[0,1,2,3,4,5].map(i=>`<rect x="296" y="${128+i*8}" width="16" height="5" fill="${i<2?c.c:'#1d1f24'}"/>`).join('')+L('M278 184V106h52v78',c.c,5)+L('M282 112v40M326 112v40',steel,1.5)+L('M278 154h8M322 154h8','#111',4)],
 ['bag','Punching bag',450,'Strength',262,268,34,78,c=>sh(262,266,16)+L('M262 192v10',steel,2)+`<rect x="249" y="200" width="26" height="60" rx="10" fill="${c.c}"/><rect x="253" y="204" width="4" height="52" rx="2" fill="#fff4"/>`+L('M249 218h26M249 244h26',c.d,4)],
 ['skierg','SkiErg',800,'Cardio',362,186,34,84,()=>B(362,186,30,14,5,dk)+B(362,176,10,4,66,md)+B(362,114,24,6,14,'#1a1b1f')+L('M353 116v26M371 116v26',steel,1.5)+L('M350 144h6M368 144h6','#ffd21f',4)],
 ['treadmill','Treadmill',1000,'Cardio',360,266,46,72,c=>B(360,266,42,54,6,dk)+`<rect x="345" y="210" width="30" height="48" fill="#111"/>`+L('M341 222v-26h38v26',md,4)+B(360,200,34,4,9,c.c)],
 ['bike','Air bike',700,'Cardio',356,332,56,54,c=>disc(338,312,16,dk)+L('M338 296v32M322 312h32',md,2)+L('M338 312 362 322 368 298M338 312l-4-24M326 330h52M362 322v8',c.c,5)+L('M360 296h16','#111',6)+L('M328 288h12','#111',4)],
-['rower','Rower',800,'Cardio',348,376,84,28,c=>L('M316 368h70',steel,5)+B(316,374,20,8,18,dk,6)+B(356,366,14,6,5,c.c)+L('M326 362h16',steel,1.5)+L('M386 372v4M330 376v0',dk,5)],
+['rower','Rower',800,'Cardio',350,384,84,46,c=>L('M316 368h70',steel,5)+B(316,374,20,8,18,dk,6)+B(356,366,14,6,5,c.c)+L('M326 362h16',steel,1.5)+L('M386 372v4M330 376v0',dk,5)],
 ['mat','Workout mat',100,'Open floor',206,398,112,62,c=>`<rect x="152" y="338" width="108" height="58" rx="6" fill="${c.d}"/><rect x="158" y="343" width="96" height="48" rx="4" fill="${c.c}"/>`],
-['boxes','Plyo boxes',300,'Open floor',290,330,34,42,()=>B(290,330,30,12,24,'#b98a55')+`<circle cx="290" cy="318" r="3.5" fill="#5e4222"/>`+B(287,304,20,9,12,'#c99a63')],
+['boxes','Plyo boxes',300,'Open floor',288,330,40,46,()=>B(290,330,30,12,24,'#b98a55')+`<circle cx="290" cy="318" r="3.5" fill="#5e4222"/>`+B(287,304,20,9,12,'#c99a63')],
 ['balls','Medicine balls',250,'Open floor',116,330,34,50,c=>L('M106 330v-44M126 330v-44M106 330h20',md,3)+[[c.c,292],['#222',307],['#e0a100',322]].map(([f,y])=>O(116,y,8,f,1)).join('')],
 ['turf','Turf lane',500,'Turf',48,592,72,276,()=>`<rect x="14" y="318" width="68" height="274" rx="4" fill="#2f8f46"/>${[0,1,2,3,4,5,6].map(i=>`<path d="M14 ${338+i*38}h68" stroke="#fff" stroke-width="2" opacity=".85"/>`).join('')}<path d="M48 318v274" stroke="#fff6" stroke-width="1.5" stroke-dasharray="6 8"/>`],
 ['sled','Push sled',600,'Turf',48,400,56,56,c=>L('M30 398v-30M66 398v-30',dk,6)+B(48,396,42,22,6,c.c)+L('M34 372v-26M62 372v-26',steel,4)+disc(48,378,11,dk),'turf'],
@@ -502,20 +502,20 @@ const EQ=[
 ['ropes','Battle ropes',350,'Turf',48,570,56,66,()=>L('M34 508q-12 14 2 28t-2 30M62 508q12 14-2 28t2 30','#caa56a',5)+B(48,512,16,6,7,dk),'turf'],
 ['tee','Hitting tee',250,'Baseball',108,540,28,46,()=>B(108,540,24,14,3,'#111')+L('M108 530v-26','#111',4)+O(108,498,5,'#fff',1)+L('M100 536l-4-26','#b5803f',5)],
 ['cage','Batting cage',1500,'Baseball',190,560,140,116,()=>`<rect x="126" y="446" width="128" height="112" fill="#2f8f4622"/>`+L('M126 558V446h128v112z',md,4)+Array.from({length:9},(_,i)=>L(`M${138+i*13} 446v112`,'#ffffff55',1)).join('')+Array.from({length:8},(_,i)=>L(`M126 ${460+i*13}h128`,'#ffffff55',1)).join('')],
-['pitch','Pitching machine',900,'Baseball',228,540,38,56,c=>L('M228 512l-13 26M228 512l13 26M228 512v26',dk,4)+B(228,514,20,6,14,c.c)+disc(220,496,8,'#222')+disc(236,496,8,'#222')],
+['pitch','Pitching machine',900,'Baseball',206,561,46,72,c=>L('M228 512l-13 26M228 512l13 26M228 512v26',dk,4)+B(228,514,20,6,14,c.c)+disc(220,496,8,'#222')+disc(236,496,8,'#222')],
 ['plunge','Cold plunge',900,'Recovery',300,470,52,40,()=>B(300,470,48,24,14,'#3b4657',8)+`<rect x="282" y="435" width="36" height="17" rx="6" fill="#8fdcff"/><path d="M287 443q5-4 10 0t10 0" fill="none" stroke="#fff" stroke-width="2"/>`],
 ['sauna','Sauna',2000,'Recovery',346,574,92,96,()=>B(346,574,88,26,66,'#a8703c')+[0,1,2,3,4].map(i=>L(`M302 ${520+i*12}h88`,'#8a5829',1.5)).join('')+`<rect x="330" y="514" width="32" height="58" fill="#6e4521"/><rect x="335" y="519" width="22" height="40" fill="#ffb84d"/>`+L('M326 540v12',steel,3)],
 ['massage','Massage table',500,'Recovery',282,540,40,56,()=>L('M268 540v-8M296 540v-8',dk,4)+B(282,534,32,42,5,'#e8e4dc',4)+`<rect x="271" y="489" width="22" height="10" rx="4" fill="#fff"/>`],
-['sign','Name in lights',350,'Room',200,82,104,38,c=>`<rect x="150" y="46" width="100" height="34" rx="7" fill="#101014"/><rect x="153" y="49" width="94" height="28" rx="5" fill="none" stroke="#ffd21f" stroke-width="2.5"/><text x="200" y="70" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="18">${c.n.toUpperCase()}'S GYM</text>`],
+['sign','Name in lights',350,'Room',200,88,104,60,c=>`<rect x="150" y="46" width="100" height="34" rx="7" fill="#101014"/><rect x="153" y="49" width="94" height="28" rx="5" fill="none" stroke="#ffd21f" stroke-width="2.5"/><text x="200" y="70" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="18">${c.n.toUpperCase()}'S GYM</text>`],
 ['tv','Big screen',500,'Room',76,84,72,46,()=>`<rect x="42" y="40" width="68" height="42" rx="4" fill="#0d0d10"/><rect x="46" y="44" width="60" height="34" fill="#1d6fd1"/><path d="M46 66h60v12H46z" fill="#2c9a4b"/><circle cx="74" cy="62" r="4" fill="#fff"/>`],
 ['mirror','Wall mirror',300,'Room',318,96,66,62,()=>`<rect x="288" y="38" width="60" height="56" rx="3" fill="#a9c9d8"/><path d="m294 88 34-44M308 92l34-44" stroke="#fff8" stroke-width="5"/>`],
-['banner','Champion banner',400,'Room',132,104,28,64,c=>`<path d="M121 42h22v58l-11-9-11 9z" fill="${c.c}"/><path d="m132 54 3.5 7 7.5 1-5.500 5 1.500 8-7-4-7 4 1.500-8-5.500-5 7.500-1z" fill="#ffd21f"/>`],
+['banner','Champion banner',400,'Room',131,104,32,40,c=>`<path d="M121 42h22v58l-11-9-11 9z" fill="${c.c}"/><path d="m132 54 3.5 7 7.5 1-5.500 5 1.500 8-7-4-7 4 1.500-8-5.500-5 7.500-1z" fill="#ffd21f"/>`],
 ['speaker','Speakers',250,'Room',376,96,28,54,()=>`<rect x="365" y="44" width="22" height="48" rx="3" fill="#17181b"/>${O(376,57,6,md,1)}${O(376,77,8,md,1)}`],
 ['fridge','Drink fridge',300,'Room',98,170,26,54,()=>B(98,170,22,8,42,'#dfe3e8')+`<rect x="90" y="132" width="16" height="30" fill="#7fd0ff"/>`+[138,148,158].map(y=>L(`M93 ${y}h10`,'#e2571e',4)).join('')],
 ['plant','Plant',80,'Room',262,166,26,44,()=>`<path d="M262 152c-12-6-12-22-9-30 8 6 11 18 9 30zM262 152c0-14 4-24 10-28 3 12 0 22-10 28z" fill="#2c9a4b"/>`+B(262,166,14,5,12,'#b5652f')],
-['dog','Gym dog',1200,'Room',118,420,34,34,()=>`<path d="M106 418v-14q0-10 12-10t12 10v14z" fill="#c98a4b"/>${O(118,392,11,'#d79a5b',.9)}<path d="M108 386l-5 12 7-3zM128 386l5 12-7-3z" fill="#8f5c2c"/><circle cx="114" cy="391" r="1.700"/><circle cx="122" cy="391" r="1.700"/><ellipse cx="118" cy="396" rx="3" ry="2"/>`+L('M130 412q9-2 7-11','#c98a4b',4)]];
+['dog','Gym dog',1200,'Room',120,422,44,44,()=>`<path d="M106 418v-14q0-10 12-10t12 10v14z" fill="#c98a4b"/>${O(118,392,11,'#d79a5b',.9)}<path d="M108 386l-5 12 7-3zM128 386l5 12-7-3z" fill="#8f5c2c"/><circle cx="114" cy="391" r="1.700"/><circle cx="122" cy="391" r="1.700"/><ellipse cx="118" cy="396" rx="3" ry="2"/>`+L('M130 412q9-2 7-11','#c98a4b',4)]];
 /* The trophy case comes with the gym. The small one on the floor fills with cups; the big one under the room shows every trophy and streak medal. */
-const CASE=['trophy','Trophy case',0,'',20,168,34,70,c=>B(20,168,30,8,56,'#7a4d2a')+`<rect x="8" y="115" width="24" height="48" fill="#cfe6f2"/>`+[130,146,162].map(y=>L(`M8 ${y}h24`,'#7a4d2a',2)).join('')+Array.from({length:Math.min(9,c.won.length)},(_,i)=>`<path transform="translate(${13+i%3*7} ${117+(i/3|0)*16})" d="M-3 0h6v4a3 3 0 0 1-6 0zM-1 6h2v3h2v2h-6v-2h2z" fill="#d99400"/>`).join('')];
+const CASE=['trophy','Trophy case',0,'',20,168,34,70,c=>B(20,168,30,8,56,'#33363d')+`<rect x="8" y="115" width="24" height="48" fill="#4a3522"/>`+[130,146,162].map(y=>L(`M8 ${y}h24`,'#8c929c',1.5)).join('')+Array.from({length:Math.min(9,c.won.length)},(_,i)=>`<path transform="translate(${13+i%3*7} ${117+(i/3|0)*16})" d="M-3 0h6v4a3 3 0 0 1-6 0zM-1 6h2v3h2v2h-6v-2h2z" fill="#ffc61a"/>`).join('')];
 const TOP={
 first:m=>L('M-9-34H9',m,4)+L('M-10-41v14M10-41v14',m,6),week:m=>`<rect x="-12" y="-46" width="24" height="22" rx="3" fill="${m}"/>`+L('M-6-35l4 5 8-9','#fff',3.5),
 round:m=>[[-11,'A'],[0,'B'],[11,'C']].map(([x,t],i)=>O(x,i===1?-41:-31,7.5,m,1)+`<text x="${x}" y="${i===1?-37:-27}" text-anchor="middle" font-size="11" fill="#1b1b1e">${t}</text>`).join(''),
@@ -565,17 +565,19 @@ function data(k) {
 }
 const mayBuy = k => mode === 'local' || role === k;
 const able = m => { const q = MOVES.find(x => x[0] === m)[2]; return !q || C.own.includes(q); };
-/* Pictures: images/gym/<item>.png and room-<boy>.png are used when they exist; the drawings above fill in for the rest. */
+/* Pictures: images/gym/<item>.webp and room-<boy>.webp (small copies of the .png files) are used when they exist; the drawings above fill in for the rest. */
 const PX = {}; let looked = false;
 const probe = id => new Promise(done => { const i = new Image(); i.onerror = () => done(0); i.onload = () => {
   const n = 128, v = document.createElement('canvas'); v.width = v.height = n; const x = v.getContext('2d', { willReadFrequently: true }); let b = [0, 0, n, n];
   try { x.drawImage(i, 0, 0, n, n); const p = x.getImageData(0, 0, n, n).data; let a = n, t = n, r = 0, m = 0; for (let q = 0; q < n * n; q++) if (p[q * 4 + 3] > 24) { const X = q % n, Y = q / n | 0; a = Math.min(a, X); r = Math.max(r, X + 1); t = Math.min(t, Y); m = Math.max(m, Y + 1); } if (r > a) b = [a, t, r, m]; } catch {}
-  PX[id] = { src: i.src, w: i.naturalWidth, h: i.naturalHeight, b: b.map(q => q / n) }; done(1); }; i.src = `images/gym/${id}.png`; });
+  PX[id] = { src: i.src, w: i.naturalWidth, h: i.naturalHeight, b: b.map(q => q / n) }; done(1); }; i.src = `images/gym/${id}.webp`; });
 async function look() { if (looked) return; looked = true; if (!await probe('room-lenny')) return; await Promise.all([...KIDS.filter(k => k !== 'lenny').map(k => 'room-' + k), ...EQ.map(e => e[0])].map(probe)); render(true); }
 function item(e, c) {                             // his picture trimmed to what is drawn in it and stood on its spot, or the stand-in drawing
   const p = PX[e[0]]; if (!p) return e[8](c);
   const [, , , , x, y, w, h] = e, [a, t, r, b] = p.b, iw = (r - a) * p.w, ih = (b - t) * p.h, turf = e[0] === 'turf', sx = turf ? w / iw : Math.min(w / iw, h / ih), sy = turf ? h / ih : sx;
-  return `<image href="${p.src}" x="${x - iw * sx / 2 - a * p.w * sx}" y="${y - b * p.h * sy}" width="${p.w * sx}" height="${p.h * sy}" preserveAspectRatio="none"/>${e[0] === 'sign' ? `<text x="${x}" y="${y - h / 2 + 6}" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="17">${c.n.toUpperCase()}'S GYM</text>` : ''}`;
+  const X = x - iw * sx / 2 - a * p.w * sx, Y = y - b * p.h * sy, W = p.w * sx, H = p.h * sy;
+  const net = Array.from({ length: 11 }, (_, i) => `M${X + W * (.27 + i * .0465)} ${Y + H * .32}V${Y + H * .67}`).join('') + Array.from({ length: 8 }, (_, i) => `M${X + W * .27} ${Y + H * (.32 + i * .05)}H${X + W * .735}`).join('');
+  return `${e[0] === 'cage' ? `<path d="${net}" stroke="#fff" stroke-opacity=".34" stroke-width=".8" fill="none"/>` : ''}<image href="${p.src}" x="${X}" y="${Y}" width="${W}" height="${H}" preserveAspectRatio="none"/>${e[0] === 'sign' ? `<text x="${x}" y="${Y + H * .565 + 5.5}" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="16">${c.n.toUpperCase()}'S GYM</text>` : ''}`;
 }
 /* prints on a shirt whose half width is S, centred at 0; also used for the shop pictures */
 const STAR = 'm0-13 3.8 8.300 9.200 1-6.800 6.200 1.900 9L0 7l-8.100 4.500 1.900-9-6.800-6.200 9.200-1z';
@@ -1605,7 +1607,7 @@ render(); connect();
 /* Keeps a copy of the app on the device, so it opens with no internet. sw.js sits next to this file. */
 if ('serviceWorker' in navigator && (location.hostname.endsWith('.github.io') || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js?v=' + FIREBASE_VERSION).then(() => navigator.serviceWorker.ready).then(() => setTimeout(() => {
   if (store.get('trainapp:pics') === BUILD || navigator.connection?.saveData) return;
-  const boys = PLANS[role] ? [role] : KIDS, ids = [...new Set(boys.flatMap(k => Object.values(PLANS[k].days).flatMap(D => D.d.map(d => d[3]?.img || d[0]))))];
+  const boys = PLANS[role] ? [role] : KIDS, ids = [...new Set(boys.flatMap(k => Object.values(PLANS[k].days).flatMap(D => D.d.map(d => d[3]?.img || d[0])))), ...boys.map(k => 'gym/room-' + k), ...GYM.info.EQ.map(e => 'gym/' + e[0])];
   (async () => { for (const id of ids) try { await fetch(`images/${id}.webp`); } catch { return; } store.set('trainapp:pics', BUILD); })();
 }, 8000)).catch(() => {});
 }
