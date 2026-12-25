@@ -208,7 +208,7 @@ const firebaseConfig = {
   messagingSenderId: "918568066537",
   appId: "1:918568066537:web:3d9dd889fbb62d05103f78"
 };
-const BUILD = '31c44f007d';
+const BUILD = '5d03d1ba55';
 const FIREBASE_VERSION = '13.5.1';
 
 /* ---------- DRILLS: name, type, coach's cue. Picture = images/<id>.png ---------- */
@@ -679,7 +679,7 @@ function rigPix(g, c, m, o, mk) {
   const clip = o.long ? `M${o.cut === 'hood' ? '138 15H374' : '185 40H327'}L402 100Q375 170 374 250L388 440L380 470H132L124 440L138 250Q137 170 110 100z` : 'M185 40H327L402 100Q380 170 379 225L392 470H120L133 225Q132 170 110 100z';
   const [hx, hy, hw, hair] = HAT[o.hatId] || [0, 0, 0, 0], pic = (n, x, y, w, t = '') => o['x' + n] ? `<image href="${o['x' + n]}" x="${x}" y="${y}" width="${w}" height="${w}" ${t}/>` : '';
   body.innerHTML = `<path d="M${-S * .62} 48H${S * .62}L${S * .5} 72L0 79L${-S * .5} 72z" fill="${o.pc}"/><path d="M0 66V79" stroke="#0006" stroke-width="1.2"/><clipPath id="tp-${c.k}"><path d="${clip}"/></clipPath><g transform="translate(${-256 * sx} -20) scale(${sx} ${sy})"><image href="${o.top}" width="512" height="512" clip-path="url(#tp-${c.k})"/></g>${o.cut === 'num' ? `<text x="${S * .5}" y="27" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="15" fill="#fff">1</text>` : ''}${pic('belt', -S * 1.14, 49 - S * .72, S * 2.28, `preserveAspectRatio="none" style="height:${S * 1.44}px"`)}${pic('medal', -19, -9, 38)}`
-    + `${hair ? `<clipPath id="hr-${c.k}"><path d="M0 ${hair}H512V512H0z"/></clipPath>` : ''}<g transform="translate(${-256 * k} ${cy}) scale(${k})"><image href="${o.face}" width="512" height="512" ${hair ? `clip-path="url(#hr-${c.k})"` : ''}/>${hat ? `<image href="${o.hat}" x="${hx}" y="${hy}" width="${hw}" height="${hw}"/>` : ''}${X('eyeblack') && GP.eyeblack ? `<image href="${GP.eyeblack.src}" x="146" y="205" width="220" height="220"/>` : ''}${pic('shades', 126, 125, 260)}${pic('phones', -24, -84, 560)}</g>`
+    + `${hair ? `<clipPath id="hr-${c.k}"><path d="M0 ${hair}H512V512H0z"/></clipPath>` : ''}<g transform="translate(${-256 * k} ${cy}) scale(${k})"><image href="${o.face}" width="512" height="512" ${hair ? `clip-path="url(#hr-${c.k})"` : ''}/>${hat ? `<image href="${o.hat}" x="${hx}" y="${hy}" width="${hw}" height="${hw}"/>` : ''}${X('eyeblack') && GP.eyeblack ? [[168, 34], [288, 258]].map(([x, v]) => `<svg x="${x}" y="306" width="56" height="23" viewBox="${v} 212 220 90"><image href="${GP.eyeblack.src}" width="512" height="512"/></svg>`).join('') : ''}${pic('shades', 116, 128, 280)}${pic('phones', -24, -84, 560)}</g>`
     + `${pic('chain', c.cross ? -14 : -13, -7, c.cross ? 28 : 26)}${X('eyeblack') && !GP.eyeblack ? `<g transform="translate(0 6)">${gear('eyeblack')}</g>` : ''}`;
   const mid = mk('g', {}), af = two(o.al), sl = o.long ? two(o.sl) : null, hold = o.xgloves ? two(o.xgloves) : null, wb = o.xwrist ? two(o.xwrist) : null, pl = o.pants ? two(o.pl) : null, cape = o.xcape ? im(o.xcape) : null;
   if (pl) pl.forEach(e => lt[0].before(e)); if (cape) bar.before(cape); if (GP['hold-dumbbell']) for (const i of [0, 1]) im(piece('hold-dumbbell'), mid).setAttribute('visibility', 'hidden');
