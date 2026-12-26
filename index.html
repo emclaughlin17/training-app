@@ -208,7 +208,7 @@ const firebaseConfig = {
   messagingSenderId: "918568066537",
   appId: "1:918568066537:web:3d9dd889fbb62d05103f78"
 };
-const BUILD = 'b633ed942a';
+const BUILD = '62d71d5006';
 const FIREBASE_VERSION = '13.5.1';
 
 /* ---------- DRILLS: name, type, coach's cue. Picture = images/<id>.png ---------- */
@@ -383,7 +383,7 @@ const PLANS = {
         ['reverse-lunge', 3, '10 total', { lb: 30, per: 'per hand', step: 'db' }],
         ['plank', 3, '30 sec', { load: 'Bodyweight', hold: 30, rest: 60, next: 'Next: back to goblet squats' }],
         ['conditioning-circuit', 3, 'about 2 minutes', { load: 'Carry 35 lb per hand', steps: [['Shuttle runs', 30], ['Squat jumps', 15], ['Mountain climbers', 30], ['Farmer carry', 30], ['Rest', 35]] }],
-        ['core-finisher', 1, '6 moves, 30 sec each', { img: 'dead-bug', steps: [['Dead bugs', 30], ['Side plank, left', 30], ['Side plank, right', 30], ['Russian twists', 30], ['Crunches', 30], ['Stretch and recover', 30]] }]
+        ['core-finisher', 1, '6 moves, 30 sec each', { img: 'side-plank', load: 'Hollow hold: lie on your back, press your low back down, and hold your arms and legs just off the floor. Bend your knees if your back lifts', steps: [['Hollow hold', 30], ['Side plank, left', 30], ['Side plank, right', 30], ['Russian twists', 30], ['Crunches', 30], ['Stretch and recover', 30]] }]
       ] }
     }
   },
@@ -425,7 +425,7 @@ const PLANS = {
         ['bench-hamstring-curl', 3, '12 reps', { load: 'Bodyweight' }],
         ['reverse-lunge', 3, '10 total', { load: 'Bodyweight' }],
         ['plank', 3, '30 sec', { load: 'Bodyweight', hold: 30, rest: 60, next: 'Next: back to goblet squats' }],
-        ['conditioning-circuit', 3, 'about 2 minutes', { load: 'Carry 15 lb per hand', steps: [['Shuttle runs', 30], ['Squat jumps', 15], ['Mountain climbers', 30], ['Farmer carry', 30], ['Rest', 35]] }],
+        ['conditioning-circuit', 3, 'about 2 minutes', { load: 'Carry 20 lb per hand', steps: [['Shuttle runs', 30], ['Squat jumps', 15], ['Mountain climbers', 30], ['Farmer carry', 30], ['Rest', 35]] }],
         ['core-finisher', 1, '6 moves, 30 sec each', { steps: [['Dead bugs', 30], ['Side plank, left', 30], ['Side plank, right', 30], ['Glute bridges', 30], ['Bird dogs', 30], ['Stretch and recover', 30]] }]
       ] }
     }
@@ -468,7 +468,7 @@ const PLANS = {
         ['bench-hamstring-curl', 2, '10 reps', { load: 'Bodyweight' }],
         ['reverse-lunge', 2, '8 total', { load: 'Bodyweight' }],
         ['plank', 2, '20 sec', { load: 'Bodyweight', hold: 20, rest: 60, next: 'Next: back to goblet squats' }],
-        ['conditioning-circuit', 2, 'about 2 minutes', { load: 'Carry 5 to 8 lb per hand', steps: [['Shuttle runs', 20], ['Squat jumps', 10], ['Mountain climbers', 20], ['Farmer carry', 20], ['Rest', 40]] }],
+        ['conditioning-circuit', 2, 'about 2 minutes', { load: 'Carry 12 lb per hand', steps: [['Shuttle runs', 20], ['Squat jumps', 10], ['Mountain climbers', 20], ['Farmer carry', 20], ['Rest', 40]] }],
         ['core-finisher', 1, '6 moves, 20 sec each', { steps: [['Dead bugs', 20], ['Side plank, left', 20], ['Side plank, right', 20], ['Glute bridges', 20], ['Bird dogs', 20], ['Stretch and recover', 20]] }]
       ] }
     }
@@ -527,6 +527,12 @@ const EQ=[
 ['fridge','Drink fridge',300,'Room',98,170,26,54,()=>B(98,170,22,8,42,'#dfe3e8')+`<rect x="90" y="132" width="16" height="30" fill="#7fd0ff"/>`+[138,148,158].map(y=>L(`M93 ${y}h10`,'#e2571e',4)).join('')],
 ['plant','Plant',80,'Room',262,166,26,44,()=>`<path d="M262 152c-12-6-12-22-9-30 8 6 11 18 9 30zM262 152c0-14 4-24 10-28 3 12 0 22-10 28z" fill="#2c9a4b"/>`+B(262,166,14,5,12,'#b5652f')],
 ['dog','Gym dog',1200,'Room',120,422,44,44,()=>`<path d="M106 418v-14q0-10 12-10t12 10v14z" fill="#c98a4b"/>${O(118,392,11,'#d79a5b',.9)}<path d="M108 386l-5 12 7-3zM128 386l5 12-7-3z" fill="#8f5c2c"/><circle cx="114" cy="391" r="1.700"/><circle cx="122" cy="391" r="1.700"/><ellipse cx="118" cy="396" rx="3" ry="2"/>`+L('M130 412q9-2 7-11','#c98a4b',4)]];
+/* Oz trains for football, so the three baseball things are football things in his gym. Same id, price and spot, so anything he already bought just changes. The last value is the picture's name. */
+const FB={
+tee:['Blocking dummy',c=>sh(108,539,15)+B(108,540,26,12,4,'#111')+`<rect x="96" y="496" width="24" height="40" rx="9" fill="${c.c}"/><rect x="99" y="500" width="4" height="32" rx="2" fill="#fff4"/>`+L('M97 509h22M97 524h22',c.d,3),'fb-dummy'],
+cage:['Goal posts',()=>sh(190,557,20)+B(190,558,20,8,30,'#0c4da2',4)+L('M190 528V504M136 504h108M136 504v-58M244 504v-58','#ffd21f',6),'fb-posts'],
+pitch:['Passing machine',c=>L('M228 526l-14 32M228 526l14 32M228 526v32',dk,4)+B(228,526,24,8,12,c.c)+disc(217,502,9,'#222')+disc(239,502,9,'#222')+`<ellipse cx="228" cy="496" rx="5" ry="9" fill="#8a4b22"/>`+L('M228 492v8','#fff',1.5),'fb-passer']};
+const OZ=EQ.map(e=>{const f=FB[e[0]];return f?[e[0],f[0],e[2],'Football',...e.slice(4,8),f[1],e[9],f[2]]:e}),gearOf=k=>k==='oz'?OZ:EQ;
 /* The trophy case comes with the gym. The small one on the floor fills with cups; the big one under the room shows every trophy and streak medal. */
 const CASE=['trophy','Trophy case',0,'',20,168,34,70,c=>GP['case-small']?`<image href="${GP['case-small'].src}" x="-21" y="95.500" width="82" height="82"/>`+c.won.slice(0,9).map((w,i)=>{const n=/^b\d/.test(w)?'medal-'+mname(STREAKS[+w.slice(1)][1]):'trophy-'+w;return GP[n]?`<image href="${GP[n].src}" x="${7.5+i%3*8.2}" y="${114.4+(i/3|0)*14.6}" width="9.500" height="9.500"/>`:''}).join(''):B(20,168,30,8,56,'#33363d')+`<rect x="8" y="115" width="24" height="48" fill="#4a3522"/>`+[130,146,162].map(y=>L(`M8 ${y}h24`,'#8c929c',1.5)).join('')+Array.from({length:Math.min(9,c.won.length)},(_,i)=>`<path transform="translate(${13+i%3*7} ${117+(i/3|0)*16})" d="M-3 0h6v4a3 3 0 0 1-6 0zM-1 6h2v3h2v2h-6v-2h2z" fill="#ffc61a"/>`).join('')];
 const TOP={
@@ -550,7 +556,7 @@ function caseArt(c,fresh=[]){
  +SHELF.map(([a,b],r)=>{const y=GP.case?[185,265,347][r]:186+r*80;return shelf(y)+cups.slice(a,b).map((t,i,l)=>{const w=372/l.length,m=t.won?metal(t.bucks):'#8d8a86',x=14+w*(i+.5);return tap(t.id,[x,y],t.won,t.name,GP['trophy-'+t.id]?`<image href="${GP['trophy-'+t.id].src}" x="-36" y="-66.800" width="72" height="72"/>`:`<g ${F}>${TOP[t.id](m)}</g><path d="M-5-22H5l2 6H-7z" fill="${m}"/><rect x="-17" y="-16" width="34" height="16" rx="2" fill="#111"/><rect x="-11" y="-11" width="22" height="6" rx="1" fill="${m}"/>`)}).join('')}).join('')
  +(box?'':`<path d="M14 44h372v314H14z" fill="none" stroke="#0006" stroke-width="3"/><path d="M60 44 14 150V96L37 44zM330 44 194 358h-22L308 44z" fill="#fff" opacity=".05" pointer-events="none"/>`);
 }
-const ZONES=['Strength','Cardio','Open floor','Turf','Baseball','Recovery','Room'];
+const zonesOf=k=>['Strength','Cardio','Open floor','Turf',k==='oz'?'Football':'Baseball','Recovery','Room'];
 /* clothing: id, name, price, slot, colour (own = his page colour), print or cut */
 const WE = [
 ['tee','Team tee',0,'top','own'],['whitetee','White tee',10,'top','#f4f2ee'],['graytee','Gray tee',10,'top','#8b9099'],['navytee','Navy tee',10,'top','#1d2b4f'],['redtee','Red tee',10,'top','#c4122d'],['bluetee','Blue tee',10,'top','#1d6fd1'],['greentee','Green tee',10,'top','#2c7a4b'],['longtee','White long sleeve',20,'top','#f4f2ee','crew'],['blacklong','Black long sleeve',20,'top','#22242a','crew'],['graysweat','Gray sweatshirt',30,'top','#8b9099','crew'],['navysweat','Navy sweatshirt',30,'top','#1d2b4f','crew'],['blacksweat','Black sweatshirt',30,'top','#22242a','crew'],['teamsweat','Team sweatshirt',40,'top','own','crew'],['blacktee','Black tee',10,'top','#22242a'],['tank','Black tank',40,'top','#22242a','tank'],['teamtank','Team tank',50,'top','own','tank'],['raglan','Baseball tee',60,'top','#f4f2ee','raglan'],['stripe','Pinstripe jersey',80,'top','#f4f2ee','stripe'],['camo','Camo tee',80,'top','#5f6b3c','camo'],['star','Star tee',80,'top','#1d2b4f','star'],['bolt','Lightning tee',100,'top','#22242a','bolt'],['dye','Tie-dye tee',100,'top','#2f9fd8','dye'],['number','Team jersey',100,'top','own','num'],['flame','Flame tee',120,'top','#22242a','flame'],['hoodie','Gray hoodie',60,'top','#5b6270','hood'],['teamhood','Team hoodie',150,'top','own','hood'],['gold','Gold jersey',400,'top','#e0a100','num'],
@@ -570,13 +576,15 @@ const paid = o => Object.fromEntries(Object.entries(o || {}).map(([i, n]) => [i,
 function earned(k) {
   const wk = {}; let n = 0;
   for (const [d, s] of Object.entries(sessions(k))) if (s.fin) { n++; const m = monday(d); wk[m] = (wk[m] || 0) + 1; }
-  return n * PAY + Object.values(wk).filter(x => x >= 3).length * WEEK + level(k).i * UP + Object.keys(records(k).wins).length * BEST + prizes(k).reduce((t, p) => t + p.bucks, 0) + team().weeks * TEAM.bucks;
+  return n * PAY + Object.values(wk).filter(x => x >= 3).length * WEEK + level(k).i * UP + Object.keys(records(k).wins).length * BEST + prizes(k).reduce((t, p) => t + p.bucks, 0) + team().weeks * TEAM.bucks
+    + Object.values(kidData(k).requests || {}).reduce((t, r) => t + (r.kind === 'bucks' && r.status === 'approved' ? +r.bucks || 0 : 0), 0);   // dollars he traded in
 }
 function data(k) {
   const g = kidData(k).gym || {}, l = level(k);
   return { ...LOOK[k], k, n: PLANS[k].nick, w: l.n, l, b: Math.max(0, earned(k) - add({ ...g.own, trophy: 0 }) - add(paid(g.wear)))   // a price drop is paid back to anyone who bought before it
    , own: Object.keys(g.own || {}).filter(x => x !== 'trophy'), cups: trophies(k), won: prizes(k).map(p => p.id), wear: [...Object.values(FREE), ...Object.keys(g.wear || {})], on: { ...FREE, ...g.on } };
 }
+const needed = (c, id) => EQ.some(e => e[9] === id && c.own.includes(e[0]));   // the turf stays while something stands on it
 const mayBuy = k => mode === 'local' || role === k;
 const able = m => { const q = MOVES.find(x => x[0] === m)[2]; return !q || C.own.includes(q); };
 /* Pictures: images/gym/<item>.webp and room-<boy>.webp (small copies of the .png files) are used when they exist; the drawings above fill in for the rest. */
@@ -585,13 +593,13 @@ const probe = id => new Promise(done => { const i = new Image(); i.onerror = () 
   const n = 128, v = document.createElement('canvas'); v.width = v.height = n; const x = v.getContext('2d', { willReadFrequently: true }); let b = [0, 0, n, n];
   try { x.drawImage(i, 0, 0, n, n); const p = x.getImageData(0, 0, n, n).data; let a = n, t = n, r = 0, m = 0; for (let q = 0; q < n * n; q++) if (p[q * 4 + 3] > 24) { const X = q % n, Y = q / n | 0; a = Math.min(a, X); r = Math.max(r, X + 1); t = Math.min(t, Y); m = Math.max(m, Y + 1); } if (r > a) b = [a, t, r, m]; } catch {}
   PX[id] = { src: i.src, w: i.naturalWidth, h: i.naturalHeight, b: b.map(q => q / n) }; done(1); }; i.src = `images/gym/${id}.webp`; });
-async function look() { if (looked) return; looked = true; if (!await probe('room-lenny')) return; await Promise.all([...KIDS.filter(k => k !== 'lenny').map(k => 'room-' + k), ...EQ.map(e => e[0])].map(probe)); render(true); }
+async function look() { if (looked) return; looked = true; if (!await probe('room-lenny')) return; await Promise.all([...KIDS.filter(k => k !== 'lenny').map(k => 'room-' + k), ...EQ.map(e => e[0]), ...Object.values(FB).map(f => f[2])].map(probe)); render(true); }
 function item(e, c) {                             // his picture trimmed to what is drawn in it and stood on its spot, or the stand-in drawing
-  const p = PX[e[0]]; if (!p) return e[8](c);
+  const p = PX[e[10] || e[0]]; if (!p) return e[8](c);
   const [, , , , x, y, w, h] = e, [a, t, r, b] = p.b, iw = (r - a) * p.w, ih = (b - t) * p.h, turf = e[0] === 'turf', sx = turf ? w / iw : Math.min(w / iw, h / ih), sy = turf ? h / ih : sx;
   const X = x - iw * sx / 2 - a * p.w * sx, Y = y - b * p.h * sy, W = p.w * sx, H = p.h * sy;
   const net = Array.from({ length: 11 }, (_, i) => `M${X + W * (.27 + i * .0465)} ${Y + H * .32}V${Y + H * .67}`).join('') + Array.from({ length: 8 }, (_, i) => `M${X + W * .27} ${Y + H * (.32 + i * .05)}H${X + W * .735}`).join('');
-  return `${e[0] === 'cage' ? `<path d="${net}" stroke="#fff" stroke-opacity=".34" stroke-width=".8" fill="none"/>` : ''}<image href="${p.src}" x="${X}" y="${Y}" width="${W}" height="${H}" preserveAspectRatio="none"/>${e[0] === 'sign' ? `<text x="${x}" y="${Y + H * .565 + 5.5}" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="16">${c.n.toUpperCase()}'S GYM</text>` : ''}`;
+  return `${e[0] === 'cage' && !e[10] ? `<path d="${net}" stroke="#fff" stroke-opacity=".34" stroke-width=".8" fill="none"/>` : ''}<image href="${p.src}" x="${X}" y="${Y}" width="${W}" height="${H}" preserveAspectRatio="none"/>${e[0] === 'sign' ? `<text x="${x}" y="${Y + H * .565 + 5.5}" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="16">${c.n.toUpperCase()}'S GYM</text>` : ''}`;
 }
 /* prints on a shirt whose half width is S, centred at 0; also used for the shop pictures */
 const STAR = 'm0-13 3.8 8.300 9.200 1-6.800 6.200 1.900 9L0 7l-8.100 4.500 1.900-9-6.800-6.200 9.200-1z';
@@ -701,11 +709,11 @@ function pose(t){const u=(1-Math.cos(t*2.6))/2,jump=move==='cheer'?Math.abs(Math
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const loop = t => { if (!av?.isConnected || av.closest('dialog:not([open])')) { raf = 0; return; } if (!document.hidden) pose(t / 1000); raf = requestAnimationFrame(loop); };
 function room() {
-  const c = C, M = MOVES.find(m => m[0] === move), flat = e => ['mat', 'turf'].includes(e[0]), wall = e => e[5] < 110, his = EQ.filter(e => c.own.includes(e[0])).concat([CASE]), bg = PX['room-' + c.k];
+  const c = C, M = MOVES.find(m => m[0] === move), flat = e => ['mat', 'turf'].includes(e[0]), wall = e => e[5] < 110, his = gearOf(c.k).filter(e => c.own.includes(e[0])).concat([CASE]), bg = PX['room-' + c.k];
   const spot = e => c.own.includes(e[0]) || (e[9] && !c.own.includes(e[9])) ? '' : `<g data-a="gspot" data-i="${e[0]}" class="spot"><rect x="${e[4] - e[6] / 2}" y="${e[5] - e[7]}" width="${e[6]}" height="${e[7]}" rx="6" fill="#0001" stroke="#fff" stroke-opacity=".42" stroke-width="1.5" stroke-dasharray="5 5"/><path d="M${e[4] - 6} ${e[5] - e[7] / 2}h12M${e[4]} ${e[5] - e[7] / 2 - 6}v12" stroke="#fff" stroke-opacity=".75" stroke-width="2.5"/></g>`;
   const things = his.filter(e => !flat(e) && !wall(e)).map(e => [e[5], e === CASE ? `<g data-a="gcase" class="spot">${item(e, c)}</g>` : item(e, c)]).concat([[M[4] + 1, `<g transform="translate(${M[3]} ${M[4]}) scale(.62) translate(-200 -290)"><g id="av"></g></g>`]]).sort((a, b) => a[0] - b[0]).map(x => x[1]).join('');
   const back = bg ? `<image href="${bg.src}" width="400" height="600" preserveAspectRatio="xMidYMid slice"/>` : `<path d="M0 0h400v122H0z" fill="#4a505c"/><path d="M0 0h400v14H0z" fill="#30343c"/>${Array.from({ length: 6 }, (_, r) => Array.from({ length: 12 }, (_, x) => `<rect x="${x * 38 - (r % 2) * 19 + 1}" y="${15 + r * 18}" width="36" height="16" rx="1.5" fill="#535a67"/>`).join('')).join('')}<path d="M0 108h400v14H0z" fill="${c.c}"/><path d="M0 122h400v478H0z" fill="#6b6f78"/>${Array.from({ length: 12 }, (_, i) => `<path d="M0 ${162 + i * 40}h400" stroke="#62666f" stroke-width="1.5"/>`).join('')}${Array.from({ length: 9 }, (_, i) => `<path d="M${40 + i * 40} 122v478" stroke="#62666f" stroke-width="1.5"/>`).join('')}<path d="M0 122h400v8H0z" fill="#0003"/><path d="M94 300v292M94 432h210M318 196v216M262 412h138" stroke="${c.c}" stroke-width="3" opacity=".7" fill="none"/>`;
-  return back + his.filter(flat).map(e => item(e, c)).join('') + his.filter(wall).map(e => item(e, c)).join('') + EQ.map(spot).join('') + things;
+  return back + his.filter(flat).map(e => item(e, c)).join('') + his.filter(wall).map(e => item(e, c)).join('') + gearOf(c.k).map(spot).join('') + things;
 }
 const COIN = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#e0a100"/><circle cx="20" cy="20" r="15" fill="#ffd21f"/><path d="M8 17h4v6H8zM28 17h4v6h-4zM12 13h4v14h-4zM24 13h4v14h-4zM16 18h8v4h-8z" fill="#7a4d00"/></svg>';
 const coin = () => GP.coin ? `<img src="${GP.coin.src}" alt="">` : COIN;
@@ -714,17 +722,18 @@ function html(k) {
   const buy = (id, p) => `<button class="btn" id="gb-${id}" data-a="gbuy" data-i="${id}" ${c.b < p ? 'disabled' : ''}>${c.b < p ? `${num(p)}, ${num(p - c.b)} to go` : V.arm === 'gb-' + id ? 'Tap again to buy' : 'Buy for ' + num(p)}</button>`;
   const say = t => `<p class="have">${t}</p>`;
   const gear1 = e => { const [id, n, p, , x, y, w, h, , after] = e, q = Math.max(w, h * 1.5) + 8, o = c.own.includes(id);
-    return `<article id="ga-${id}"><svg viewBox="${x - q / 2} ${y - h / 2 - q / 3} ${q} ${q / 1.5}" aria-hidden="true">${item(e, c)}</svg><h3>${n}</h3>${o ? say('In the gym') : !ok ? say(num(p) + ' bucks') : after && !c.own.includes(after) ? say('Buy the turf first') : buy(id, p)}</article>`; };
+    return `<article id="ga-${id}"><svg viewBox="${x - q / 2} ${y - h / 2 - q / 3} ${q} ${q / 1.5}" aria-hidden="true">${item(e, c)}</svg><h3>${n}</h3>${o ? say('In the gym') + (ok && !needed(c, id) ? `<button class="line sm" id="gr-${id}" data-a="gback" data-i="${id}">${V.arm === 'gr-' + id ? 'Tap again to return' : `Return for ${num(+kidData(k).gym.own[id] || 0)}`}</button>` : '') : !ok ? say(num(p) + ' bucks') : after && !c.own.includes(after) ? say('Buy the turf first') : buy(id, p)}</article>`; };
   const wear1 = e => { const [id, , p, s] = e, n = named(c, e), o = c.wear.includes(id), on = wears(c, id);
     return `<article id="ga-${id}"><svg viewBox="0 0 90 60" aria-hidden="true">${garb(e, c)}</svg><h3>${n}</h3>${!ok ? say(on ? 'Wearing it' : o ? 'Owns it' : num(p) + ' bucks') : !o ? buy(id, p) : on && FREE[s] ? say('Wearing it') : `<button class="line" id="gw-${id}" data-a="gwear" data-i="${id}">${on ? 'Take it off' : 'Wear it'}</button>`}</article>`; };
-  const chips = tab === 'gym' ? ZONES.map(z => { const l = EQ.filter(e => e[3] === z); return [z, `${z} ${l.filter(e => c.own.includes(e[0])).length}/${l.length}`]; }) : Object.entries(SLOT);
+  if (!zonesOf(k).includes(zone)) zone = zonesOf(k)[4];   // Baseball for two of them is Football for Oz
+  const chips = tab === 'gym' ? zonesOf(k).map(z => { const l = gearOf(k).filter(e => e[3] === z); return [z, `${z} ${l.filter(e => c.own.includes(e[0])).length}/${l.length}`]; }) : Object.entries(SLOT);
   return `<div class="gym"><div class="room"><svg id="rm" viewBox="0 0 400 600" role="img" aria-label="${c.n}'s home gym with ${plural(c.own.length, 'item')}">${room()}</svg><svg id="tcase" viewBox="0 0 400 372" role="group" aria-label="${c.n}'s trophy case, ${c.won.length} won">${caseArt(c)}</svg></div>
   <div><div class="bucks">${coin()}<b>${num(c.b)}</b><span>Builder Bucks${ok ? '' : `. Only ${c.n} can shop here.`}</span></div>
   <div class="chips">${MOVES.map(([m, t, q]) => `<button class="line" id="gm-${m}" data-a="gmove" data-m="${m}" aria-pressed="${m === move}" ${able(m) ? '' : `disabled title="Needs the ${EQ.find(e => e[0] === q)[1].toLowerCase()}"`}>${t}</button>`).join('')}</div>
   <h2>${ok ? 'Build the gym' : c.n + "'s stuff"}</h2>${ok ? '<p class="mut">Each finished workout earns 250 bucks. The third in a week adds 250, a new level adds 500, and a workout with a new record adds 100. A team week adds 300 for each of you.</p>' : ''}
   <div class="chips">${[['gym', 'Gym'], ['wear', 'Clothing']].map(([t, n]) => `<button class="line" id="gt-${t}" data-a="gtab" data-t="${t}" aria-pressed="${t === tab}">${n}</button>`).join('')}</div>
   <div class="chips zn">${chips.map(([z, n], i) => `<button class="line" id="gz-${i}" data-a="gzone" data-z="${z}" aria-pressed="${z === (tab === 'gym' ? zone : slot)}">${n}</button>`).join('')}</div>
-  <div class="shop">${tab === 'gym' ? EQ.filter(e => e[3] === zone).map(gear1).join('') : (l => l.map((e, i) => (slot !== 'extra' && (!i || (l[i - 1][2] <= 60 && e[2] > 60)) ? `<h3 class="grp">${i ? 'Cool stuff' : 'Basics'}</h3>` : '') + wear1(e)).join(''))(WE.filter(e => e[3] === slot).sort((a, b) => a[2] - b[2]))}</div>
+  <div class="shop">${tab === 'gym' ? gearOf(k).filter(e => e[3] === zone).map(gear1).join('') : (l => l.map((e, i) => (slot !== 'extra' && (!i || (l[i - 1][2] <= 60 && e[2] > 60)) ? `<h3 class="grp">${i ? 'Cool stuff' : 'Basics'}</h3>` : '') + wear1(e)).join(''))(WE.filter(e => e[3] === slot).sort((a, b) => a[2] - b[2]))}</div>
   <h2>Visit a brother</h2><div class="chips">${KIDS.filter(x => x !== k).map(x => `<button class="line" id="gv-${x}" data-a="gvisit" data-k="${x}">${PLANS[x].nick}'s gym</button>`).join('')}</div></div></div>`;
 }
 /* a still picture of him for the home screen */
@@ -746,14 +755,15 @@ const acts = {
   cup: e => { const k = V.kid, n = +e.i.slice(1), b = /^b\d/.test(e.i), t = b ? { name: n + '-day streak', how: `Train ${n} training days in a row`, won: kidData(k).badges?.[e.i], on: kidData(k).badges?.[e.i], xp: STREAKS[n][0], bucks: STREAKS[n][1], n: Math.min(streak(k), n), goal: n } : trophies(k).find(x => x.id === e.i);
     pop(`<h2>${t.name}</h2><p style="font-size:20px">${t.how}</p><p style="font-size:20px">${t.won ? `Won${t.on ? ' on ' + nice(t.on) : ''}. It paid ${worth(t)}.` : `${t.n} of ${t.goal} so far. It pays ${worth(t)}.`}</p>`); },
   gmove: e => { move = e.m; render(); }, gtab: e => { tab = e.t; render(); }, gzone: e => { if (tab === 'gym') zone = e.z; else slot = e.z; render(); },
-  gspot: e => { tab = 'gym'; zone = EQ.find(x => x[0] === e.i)[3]; render(); $('#ga-' + e.i)?.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); },
+  gspot: e => { tab = 'gym'; zone = gearOf(V.kid).find(x => x[0] === e.i)[3]; render(); $('#ga-' + e.i)?.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); },
   gvisit: e => { go(e.k, { tab: 'gym' }); },
   gbuy: e => { const k = V.kid; if (mayBuy(k)) armed('gb-' + e.i, () => {
-    const c = data(k), q = EQ.find(x => x[0] === e.i), w = WE.find(x => x[0] === e.i), p = (q || w)[2], at = `kids/${k}/gym/`;
-    if (c.b < p || c.own.includes(e.i) || c.wear.includes(e.i) || (q?.[9] && !c.own.includes(q[9]))) return render();
+    const c = data(k), q = gearOf(k).find(x => x[0] === e.i), w = WE.find(x => x[0] === e.i), p = (q || w)[2], at = `kids/${k}/gym/`;
+    if (c.b < p || c.own.includes(e.i) || (!q && c.wear.includes(e.i)) || (q?.[9] && !c.own.includes(q[9]))) return render();
     if (q) { const u = MOVES.find(m => m[2] === e.i); put(at + 'own/' + e.i, p); if (u) { move = u[0]; render(); } toast(u ? `${q[1]} added. ${u[1]} unlocked!` : q[1] + ' added to the gym'); }
     else { put(at + 'wear/' + e.i, p); put(at + 'on/' + (w[3] === 'extra' ? 'x' + e.i : w[3]), w[3] === 'extra' ? 1 : e.i); toast(named(c, w) + ' looks good'); }
   }); },
+  gback: e => { const k = V.kid; if (mayBuy(k)) armed('gr-' + e.i, () => { const c = data(k), q = gearOf(k).find(x => x[0] === e.i); if (!q || !c.own.includes(e.i) || needed(c, e.i)) return render(); const was = kidData(k).gym.own[e.i]; put(`kids/${k}/gym/own/${e.i}`, null); render(); toast(`${q[1]} returned. ${num(+was || 0)} bucks back`); }); },
   gwear: e => { const k = V.kid, c = data(k), w = WE.find(x => x[0] === e.i); if (!mayBuy(k) || !c.wear.includes(e.i)) return; const x = w[3] === 'extra', off = wears(c, e.i); put(`kids/${k}/gym/on/` + (x ? 'x' + e.i : w[3]), off ? null : x ? 1 : e.i); }
 };
 /* the scene behind him on the home screen, in his own color */
@@ -1245,9 +1255,10 @@ function extras(k, d, s, off) {
   ${done && d.cat !== 'mob' && (can(k) || s?.feel?.[d.id]) ? `<div class="act choice"><span class="sm">How did it feel?</span>${Object.entries(FEEL).map(([v, t]) => `<button class="line" id="f-${d.id}-${v}" data-a="feel" data-d="${d.id}" data-v="${v}" aria-pressed="${s?.feel?.[d.id] === v}" ${ro}>${t}</button>`).join('')}</div>` : ''}
   ${d.lb && done && (can(k) || cl != null) ? `<div class="act choice"><span class="sm">How were the reps?</span>${[[1, 'All clean'], [0, 'Got sloppy']].map(([v, t]) => `<button class="line" id="c-${d.id}-${v}" data-a="clean" data-d="${d.id}" data-v="${v}" aria-pressed="${cl === v}" ${ro}>${t}</button>`).join('')}</div>` : ''}${hurtLine(k, d, s, off)}`;
 }
+const SWAP = 100;   // Builder Bucks for $1
 function bankTab(k) {
   const b = bank(k), P = PLANS[k], set = settings(), max = Math.floor(b.free / set.rate), min = Math.max(1, Math.ceil(set.minXp / set.rate));
-  V.cash = Math.min(max, Math.max(min, V.cash ?? max));
+  V.cash = Math.min(max, Math.max(min, V.cash ?? max)); V.conv = Math.min(max, Math.max(1, V.conv ?? 1));
   const reqs = Object.entries(kidData(k).requests || {}).sort((a, c) => c[1].ts - a[1].ts), rewards = Object.entries(set.rewards || {});
   const L = moneyChart(k);
   return `<div class="two"><div><p class="money">${usd(b.balance / set.rate)}</p><p style="font-size:20px">${num(b.balance)} XP saved. ${num(set.rate)} XP is $1.</p>
@@ -1255,6 +1266,8 @@ function bankTab(k) {
   ${L ? `<div>${L}</div>` : ''}
   ${can(k) ? `<div><h2>Cash out</h2>${max >= min ? `<div class="step"><button class="line" id="cash-dn" data-a="cash" data-v="-1" aria-label="One dollar less" ${V.cash <= min ? 'disabled' : ''}>&minus;</button><output>$${V.cash}</output><button class="line" id="cash-up" data-a="cash" data-v="1" aria-label="One dollar more" ${V.cash >= max ? 'disabled' : ''}>+</button></div>
   <button class="btn" id="cash-go" data-a="request">Request cash-out</button><p class="sm mut" style="margin-top:8px">A parent approves it before any XP leaves your bank.</p>` : `<p>You can cash out at ${num(min * set.rate)} XP. ${num(Math.max(0, min * set.rate - b.free))} XP to go.</p>`}
+  <h2 style="margin-top:28px">Get Builder Bucks</h2><p>$1 is ${SWAP} Builder Bucks for your gym.</p>${max >= 1 ? `<div class="step"><button class="line" id="conv-dn" data-a="conv" data-v="-1" aria-label="One dollar less" ${V.conv <= 1 ? 'disabled' : ''}>&minus;</button><output>$${V.conv}</output><button class="line" id="conv-up" data-a="conv" data-v="1" aria-label="One dollar more" ${V.conv >= max ? 'disabled' : ''}>+</button></div>
+  <button class="btn" id="conv-go" data-a="tobucks">Ask to trade for ${num(V.conv * SWAP)} bucks</button><p class="sm mut" style="margin-top:8px">A parent approves it first. You can't turn Builder Bucks back into dollars.</p>` : '<p class="mut">You need $1 in your bank first.</p>'}
   ${rewards.length ? `<h2 style="margin:28px 0 8px">Rewards</h2>${rewards.map(([id, r]) => `<div class="it"><span><b>${esc(r.name)}</b><br><span class="mut">${num(r.xp)} XP</span></span><button class="btn" id="rw-${id}" data-a="reward" data-r="${id}" ${b.free < r.xp ? 'disabled' : ''}>Request</button></div>`).join('')}` : ''}</div>` : ''}
   <div><h2 style="margin-bottom:8px">Requests</h2>${reqs.slice(0, 12).map(([, r]) => `<div class="it"><span><b>${esc(r.label)}</b><br><span class="sm mut">${nice(r.date)}, ${num(r.xp)} XP</span></span><b>${{ pending: 'Waiting', approved: 'Approved', declined: 'Not this time' }[r.status]}</b></div>`).join('') || '<p class="mut">Nothing requested yet.</p>'}</div></div>`;
 }
@@ -1337,7 +1350,7 @@ function review() {
 }
 function overview() {
   const pend = KIDS.flatMap(k => Object.entries(kidData(k).requests || {}).filter(x => x[1].status === 'pending').map(([id, r]) => ({ k, id, ...r }))).sort((a, b) => a.ts - b.ts);
-  return `<section><h2>Requests</h2>${pend.map(r => `<div class="it ${r.k}"><span><b>${PLANS[r.k].nick}: ${esc(r.label)}</b><br><span class="sm mut">${nice(r.date)}, ${num(r.xp)} XP</span></span><span class="row"><button class="btn" id="ok-${r.id}" data-a="decide" data-k="${r.k}" data-r="${r.id}" data-v="approved">Approve</button><button class="line" id="no-${r.id}" data-a="decide" data-k="${r.k}" data-r="${r.id}" data-v="declined">Decline</button></span></div>`).join('') || '<p class="mut">No requests waiting.</p>'}${pend.length ? '<p class="sm mut">Approving takes the XP out of the bank. You hand over the cash or reward yourself.</p>' : ''}</section>
+  return `<section><h2>Requests</h2>${pend.map(r => `<div class="it ${r.k}"><span><b>${PLANS[r.k].nick}: ${esc(r.label)}</b><br><span class="sm mut">${nice(r.date)}, ${num(r.xp)} XP</span></span><span class="row"><button class="btn" id="ok-${r.id}" data-a="decide" data-k="${r.k}" data-r="${r.id}" data-v="approved">Approve</button><button class="line" id="no-${r.id}" data-a="decide" data-k="${r.k}" data-r="${r.id}" data-v="declined">Decline</button></span></div>`).join('') || '<p class="mut">No requests waiting.</p>'}${pend.length ? '<p class="sm mut">Approving takes the XP out of the bank. You hand over the cash or reward yourself. Builder Bucks go into his gym on their own.</p>' : ''}</section>
   <div class="two">${KIDS.map(k => { const b = bank(k), l = level(k), s = Object.entries(sessions(k)).sort().reverse().slice(0, 6);
     return `<section class="${k}"><div class="boyhead"><h2>${PLANS[k].nick}</h2><b>${l.name}</b></div>
     <div class="it"><span>This week</span><b>${b.week.fin > 3 ? b.week.fin : b.week.fin + ' of 3'} workouts, ${num(b.week.total)} XP</b></div><div class="it"><span>Streak</span><b>${plural(streak(k), 'training day')}</b></div>
@@ -1514,9 +1527,9 @@ $('#sh').addEventListener('click', e => {
 const mine = fn => e => can(V.kid) && fn(e);
 const armed = (key, fn) => { if (V.arm === key) { V.arm = null; fn(); } else { V.arm = key; render(); setTimeout(() => { if (V.arm === key) { V.arm = null; render(true); } }, 4000); } };
 function ask(k, r) { put(`kids/${k}/requests/${uid()}`, { ...r, status: 'pending', ts: Date.now(), date: today() }); V.cash = null; tell(`${PLANS[k].nick} asked for: ${r.label}`); toast('Request sent to your parents'); render(); }
-const go = (kid, o = {}) => { V = { ...V, day: null, cash: null, arm: null, msg: '', open: false, tab: 'work', ptab: 'rev', adj: {}, did: {}, focus: null, ...o, kid }; try { history.replaceState(null, '', kid ? '#' + kid : '#home'); } catch {} render(); scrollTo(0, 0); };
+const go = (kid, o = {}) => { V = { ...V, day: null, cash: null, conv: null, arm: null, msg: '', open: false, tab: 'work', ptab: 'rev', adj: {}, did: {}, focus: null, ...o, kid }; try { history.replaceState(null, '', kid ? '#' + kid : '#home'); } catch {} render(); scrollTo(0, 0); };
 const A = {
-  home: () => { stopTimer(); go(null); }, parents: () => { if (mode === 'local' || role === 'parent') go('parents'); }, lock: () => go(null), kid: e => { wake(); go(e.k); }, tab: e => { V.tab = e.t; V.cash = null; render(); }, ptab: e => { V.ptab = e.t; render(); scrollTo(0, 0); },
+  home: () => { stopTimer(); go(null); }, parents: () => { if (mode === 'local' || role === 'parent') go('parents'); }, lock: () => go(null), kid: e => { wake(); go(e.k); }, tab: e => { V.tab = e.t; V.cash = null; V.conv = null; render(); }, ptab: e => { V.ptab = e.t; render(); scrollTo(0, 0); },
   day: e => {
     const k = V.kid, s = sessions(k)[today()]; if (thirdInRow(k, e.d)) return toast('That would be three in a row. Pick another one.'); if (!s || !can(k)) { V.day = e.d; return render(); }
     if (s.fin || s.day === e.d) return;
@@ -1609,6 +1622,8 @@ const A = {
   look: e => { const d = { id: e.d, name: e.n, cat: DRILLS[e.d][1] }; pop(`<h2>${esc(e.n)}</h2><div class="pic">${pic(d)}</div><p style="font-size:18px">${esc(DRILLS[e.d][2])}</p>`); },
   closepop: () => $('#pop').close(), seegym: () => { $('#pop').close(); go(V.kid, { tab: 'gym' }); },
   cash: e => { V.cash += +e.v; render(); },
+  conv: e => { V.conv += +e.v; render(); },
+  tobucks: () => { const n = V.conv, x = n * settings().rate; if (n > 0 && x <= bank(V.kid).free) { V.conv = null; ask(V.kid, { kind: 'bucks', xp: x, usd: 0, bucks: n * SWAP, label: `$${n} into ${num(n * SWAP)} Builder Bucks` }); } },
   request: () => { const x = V.cash * settings().rate; if (x <= bank(V.kid).free && V.cash > 0) ask(V.kid, { kind: 'cash', xp: x, usd: V.cash, label: '$' + V.cash + ' cash-out' }); },
   reward: e => { const r = settings().rewards?.[e.r]; if (r && r.xp <= bank(V.kid).free) ask(V.kid, { kind: 'reward', xp: r.xp, usd: 0, label: r.name }); },
   decide: e => { put(`kids/${e.k}/requests/${e.r}/status`, e.v); toast(e.v === 'approved' ? 'Approved' : 'Declined, XP stays in the bank'); },
