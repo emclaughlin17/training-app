@@ -52,7 +52,7 @@ textarea{padding:10px 12px;resize:vertical}
 .rack .p{transition:transform .35s cubic-bezier(.2,1.3,.5,1),opacity .2s}
 .tabs{display:flex;gap:4px;overflow-x:auto}
 .tabs button{border-radius:8px 8px 0 0;color:inherit;flex:none}
-@media(max-width:420px){.field .tabs{gap:0}.field .tabs button{padding:0 11px;font-size:15px}}
+@media(max-width:420px){.tabs{gap:0}.tabs button{padding:0 11px;font-size:15px}}
 .tabs [aria-selected=true]{background:var(--bg);color:var(--ink)}
 main{padding-block:20px 140px}
 .dayplan{min-width:0}.days{width:100%;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;max-width:760px}.days button{display:grid;align-content:center;gap:1px;padding:6px 4px;min-height:58px;text-align:center;line-height:1.15}.days span{font-size:14px;font-weight:500}.days b{font:700 21px/1 "Barlow Condensed","Arial Narrow",sans-serif}
@@ -118,7 +118,7 @@ section{margin-bottom:36px}
 @media(max-width:350px){.ex{grid-template-columns:30px minmax(0,1fr) auto}.ex>.pic{display:none}.ex>div[style]{grid-column:2/-1!important}}
 /* calendar */
 .calwrap{max-width:760px}.cal5{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:14px 0 26px}.cal5 i{font-style:normal;text-align:center;font-weight:700;color:var(--mut)}
-.cal5 button{padding:5px 0;min-height:62px;display:grid;align-content:space-between;justify-items:center;box-shadow:inset 0 0 0 1px var(--line);font-size:13px;font-weight:500}.cal5 b{font:700 22px/1.1 "Barlow Condensed",sans-serif;min-height:24px}
+.cal5 button{padding:5px 0;min-height:62px;display:grid;align-content:space-between;justify-items:center;box-shadow:inset 0 0 0 1px var(--line);font-size:14px;font-weight:500}.cal5 b{font:700 22px/1.1 "Barlow Condensed",sans-serif;min-height:24px}
 .cal5 .tr{box-shadow:inset 0 0 0 2.5px var(--mut)}.cal5 .f{background:var(--c);color:var(--on);box-shadow:none}.cal5 .ice{background:light-dark(#d7ecff,#17354f)}.cal5 [aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
 #icsform{display:grid;gap:12px;max-width:320px;margin-top:12px}#ictime{appearance:none;-webkit-appearance:none;display:block;min-width:0;max-width:100%;min-height:48px;text-align:left}
 .dayplan{display:grid;gap:12px;justify-items:start}
@@ -190,6 +190,8 @@ body.bar main{padding-bottom:230px}
 #pop .mut{color:inherit;opacity:.75}#pop .votes button{min-height:52px;font-size:18px}#pop .votes button:hover{background:#fff3;color:inherit}#pop .votes [aria-pressed=true],#pop .votes [aria-pressed=true]:hover{background:#ffd21f;color:#111}.votes{margin-bottom:14px}
 @media(max-width:600px){.team{grid-template-columns:auto minmax(0,1fr);gap:16px}.tl{flex-wrap:nowrap;white-space:nowrap}.tl b{font-size:18px;min-width:0;overflow:hidden;text-overflow:ellipsis}.tl>span{font-size:14px}}
 @media(max-width:359px){.tl{flex-direction:column;gap:0}}
+
+#mch[hidden]{display:none}.allb{display:block;margin-top:12px;width:100%;max-width:760px}.fin:empty{display:none}
 </style>
 </head>
 <body>
@@ -211,7 +213,7 @@ const firebaseConfig = {
   messagingSenderId: "918568066537",
   appId: "1:918568066537:web:3d9dd889fbb62d05103f78"
 };
-const BUILD = 'e228c7db0d';
+const BUILD = '1ccd7a7706';
 const FIREBASE_VERSION = '13.5.1';
 
 /* ---------- DRILLS: name, type, coach's cue. Picture = images/<id>.png ---------- */
@@ -556,7 +558,7 @@ function caseArt(c,fresh=[]){
  const F='font-family="Barlow Condensed,sans-serif" font-weight="700"',cups=c.cups,tap=(id,at,got,name,art)=>`<g data-a="cup" data-i="${id}" class="spot${fresh.includes(id)?' new':''}" transform="translate(${at})"><title>${name}${got?'':', not won yet'}</title><rect x="-22" y="-56" width="44" height="72" fill="transparent"/><g ${got?'':'opacity=".34"'}>${art}</g></g>`;
  const wood='#7a4d2a',lit=mix(wood,.18),dark='#2a1a10',shelf=y=>GP.case?'':`<path d="M14 ${y}h372v8H14z" fill="${lit}"/><path d="M14 ${y+8}h372v7H14z" fill="#0005"/>`;
  const box=GP.case;return (box?`<image href="${box.src}" width="400" height="372" preserveAspectRatio="none"/>`:`<path d="M0 0h400v372H0z" fill="${wood}"/><path d="M14 44h372v314H14z" fill="${dark}"/><path d="M14 44h372v314H14z" fill="${c.c}" opacity=".16"/>`)+`<text x="16" y="31" ${F} font-size="23" fill="#fff">Trophy case</text><text x="384" y="31" ${F} font-size="19" text-anchor="end" fill="#ffd98a">${c.won.length} of ${cups.length+BADGES.length}</text>`
- +shelf(108)+BADGES.map((n,i)=>{const got=c.won.includes('b'+n);return tap('b'+n,[37+i*46.600,92],got,n+'-day streak',(q=>q?`<image href="${q}" x="-27.500" y="-43" width="55" height="55"/>`:`<path d="M-10-42H10L4-20H-4z" fill="${got?c.c:'#8d8a86'}" stroke="#fff6"/>`+O(0,-9,16,got?metal(STREAKS[n][1]):'#8d8a86',1)+`<circle cy="-9" r="12.500" fill="none" stroke="#0003" stroke-width="1.500"/>`)(GP['medal-'+mname(STREAKS[n][1])]?.src)+`<text y="-2.500" text-anchor="middle" ${F} font-size="18" fill="#1b1b1e">${n}</text>`)}).join('')
+ +shelf(108)+BADGES.map((n,i)=>{const got=c.won.includes('b'+n);return tap('b'+n,[37+i*46.600,92],got,n+' training days in a row',(q=>q?`<image href="${q}" x="-27.500" y="-43" width="55" height="55"/>`:`<path d="M-10-42H10L4-20H-4z" fill="${got?c.c:'#8d8a86'}" stroke="#fff6"/>`+O(0,-9,16,got?metal(STREAKS[n][1]):'#8d8a86',1)+`<circle cy="-9" r="12.500" fill="none" stroke="#0003" stroke-width="1.500"/>`)(GP['medal-'+mname(STREAKS[n][1])]?.src)+`<text y="-2.500" text-anchor="middle" ${F} font-size="18" fill="#1b1b1e">${n}</text>`)}).join('')
  +SHELF.map(([a,b],r)=>{const y=GP.case?[185,265,347][r]:186+r*80;return shelf(y)+cups.slice(a,b).map((t,i,l)=>{const w=372/l.length,m=t.won?metal(t.bucks):'#8d8a86',x=14+w*(i+.5);return tap(t.id,[x,y],t.won,t.name,GP['trophy-'+t.id]?`<image href="${GP['trophy-'+t.id].src}" x="-36" y="-66.800" width="72" height="72"/>`:`<g ${F}>${TOP[t.id](m)}</g><path d="M-5-22H5l2 6H-7z" fill="${m}"/><rect x="-17" y="-16" width="34" height="16" rx="2" fill="#111"/><rect x="-11" y="-11" width="22" height="6" rx="1" fill="${m}"/>`)}).join('')}).join('')
  +(box?'':`<path d="M14 44h372v314H14z" fill="none" stroke="#0006" stroke-width="3"/><path d="M60 44 14 150V96L37 44zM330 44 194 358h-22L308 44z" fill="#fff" opacity=".05" pointer-events="none"/>`);
 }
@@ -756,7 +758,7 @@ const shelf = (k, fresh) => { const c = data(k); return `<svg class="won" viewBo
 const mount = () => { loadGear(); if (!$('#rm')) return; rig(); look(); if (!raf && !calm.matches) raf = requestAnimationFrame(loop); };
 const acts = {
   gcase: () => $('#tcase').scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }),
-  cup: e => { const k = V.kid, n = +e.i.slice(1), b = /^b\d/.test(e.i), t = b ? { name: n + '-day streak', how: `Train ${n} training days in a row`, won: kidData(k).badges?.[e.i], on: kidData(k).badges?.[e.i], xp: STREAKS[n][0], bucks: STREAKS[n][1], n: Math.min(streak(k), n), goal: n } : trophies(k).find(x => x.id === e.i);
+  cup: e => { const k = V.kid, n = +e.i.slice(1), b = /^b\d/.test(e.i), t = b ? { name: n + ' training days in a row', how: 'Finish a workout on every training day. Rest days don\'t break it.', won: kidData(k).badges?.[e.i], on: kidData(k).badges?.[e.i], xp: STREAKS[n][0], bucks: STREAKS[n][1], n: Math.min(streak(k), n), goal: n } : trophies(k).find(x => x.id === e.i);
     pop(`<h2>${t.name}</h2><p style="font-size:20px">${t.how}</p><p style="font-size:20px">${t.won ? `Won${t.on ? ' on ' + nice(t.on) : ''}. It paid ${worth(t)}.` : `${t.n} of ${t.goal} so far. It pays ${worth(t)}.`}</p>`); },
   gmove: e => { move = e.m; render(); }, gtab: e => { tab = e.t; render(); }, gzone: e => { if (tab === 'gym') zone = e.z; else slot = e.z; render(); },
   gspot: e => { tab = 'gym'; zone = gearOf(V.kid).find(x => x[0] === e.i)[3]; render(); $('#ga-' + e.i)?.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); },
@@ -1067,7 +1069,7 @@ function trophies(k) {
     ['owner', 'Gym Owner', 'Buy 10 things for your gym', 10, Object.keys(kidData(k).gym?.own || {}).map(() => ''), 0, 500]
   ].map(([id, name, how, goal, at, xp, bucks]) => ({ id, name, how, goal, n: Math.min(goal, at.length), won: at.length >= goal, on: at[goal - 1], xp, bucks }));
 }
-const prizes = k => [...trophies(k).filter(t => t.won), ...BADGES.filter(n => kidData(k).badges?.['b' + n]).map(n => ({ id: 'b' + n, name: `${n}-day streak`, on: kidData(k).badges['b' + n], xp: STREAKS[n][0], bucks: STREAKS[n][1] }))];
+const prizes = k => [...trophies(k).filter(t => t.won), ...BADGES.filter(n => kidData(k).badges?.['b' + n]).map(n => ({ id: 'b' + n, name: `${n} training days in a row`, on: kidData(k).badges['b' + n], xp: STREAKS[n][0], bucks: STREAKS[n][1] }))];
 const worth = p => [p.xp && num(p.xp) + ' XP', num(p.bucks) + ' bucks'].filter(Boolean).join(', ');
 
 /* ---------- TEAM GOALS: worked out from everyone's saved workouts. Each boy counts for up to 3 a week, so nobody can carry it alone.
@@ -1169,7 +1171,7 @@ function home() {
   return `<div class="home"><header class="top"><div class="wrap"><h1>Training</h1><div class="row"><span class="sm net">${status()}</span>${role === 'parent' || mode === 'local' ? '<button id="go-parents" data-a="parents">Parents</button>' : `<button id="signout" data-a="signout">${V.arm === 'out' ? (queue.length ? 'Not synced yet. Sign out?' : 'Tap again') : 'Sign out'}</button>`}</div></div></header>
   ${teamStrip()}<div class="boys">${KIDS.map(k => { const l = level(k), b = bank(k), s = streak(k), t = sessions(k)[today()], D = t?.day || suggest(k), on = kidData(k).plan?.[today()] || schedule(k).includes(new Date().getDay());
     return `<button class="boy ${k}" id="go-${k}" data-a="kid" data-k="${k}">${GYM.scene(k) || plateArt(l.part)}${GYM.still(k)}<span><span class="nm">${PLANS[k].nick}</span><span class="fig">${l.name}${mode === 'cloud' && role === k ? ', signed in' : ''}</span>${GYM.scene(k) ? `<span class="lbar"><i style="width:${Math.round(l.part * 100)}%"></i></span>` : ''}</span>
-    <span class="tod"><b>${t?.fin ? 'Done for today' : t ? 'Workout started' : on ? 'Today: ' + dayName(D) : 'Rest day'}</b>${t?.fin || (!t && !on) ? '' : `<span>${esc(PLANS[k].days[D].t)}</span>`}<span>${b.week.fin > 3 ? b.week.fin : b.week.fin + ' of 3'} workouts this week</span><span>${s ? s + '-day streak' : 'Start a streak'}, ${usd(b.balance / settings().rate)}</span></span></button>`; }).join('')}</div></div>`;
+    <span class="tod"><b>${t?.fin ? 'Done for today' : t ? 'Workout started' : on ? 'Today: ' + dayName(D) : 'Rest day'}</b>${t?.fin || (!t && !on) ? '' : `<span>${esc(PLANS[k].days[D].t)}</span>`}<span>${b.week.fin > 3 ? plural(b.week.fin, 'workout') : b.week.fin + ' of 3'} this week, ${usd(b.balance / settings().rate)}</span><span>${s ? plural(s, 'training day') + ' in a row' : 'Start a streak'}</span></span></button>`; }).join('')}</div></div>`;
 }
 function kidScreen(k) {
   const P = PLANS[k], s = sessions(k)[today()], D = V.day = s ? s.day : dayList(k).includes(V.day) && !thirdInRow(k, V.day) ? V.day : suggest(k), list = drills(k, D);
@@ -1182,19 +1184,21 @@ function kidScreen(k) {
     <main class="wrap">${V.tab === 'work' ? workout(k, D, list, s) : V.tab === 'bank' ? bankTab(k) : V.tab === 'cal' ? calTab(k) : V.tab === 'gym' ? GYM.html(k) : levelTab(k)}</main></div>`;
 }
 const soundBtn = () => `<button class="line sm snd" id="tm" data-a="tmute">Sound ${store.get('trainapp:mute') ? 'off' : 'on'}</button>`;
+const showAll = () => V.all ?? !!store.get('trainapp:all');   // the full list stays folded until he opens it; each device remembers
 function workout(k, D, list, s) {
   const P = PLANS[k], day = P.days[D], base = isExtra(k, D) ? day.base : P.base, each = Math.round(.8 * base / list.length), b = bank(k);
   const must = list.filter(d => !d.opt && !s?.done?.[d.id]).length, wk = blockWeek();
   if (!can(k)) return `<p class="note">${s ? `This is ${P.nick}'s workout today.` : `${P.nick} hasn't started today.`} You can look, but only ${P.nick} can change it.</p>${shown(k, D, list, s, each)}`;
+  const open = showAll();
   const paid = isExtra(k, D) ? 1 : b.week.main.filter(x => x[0] !== today()).length < 3;
   return `<div class="days">${dayList(k).map(x => `<button class="line" id="day-${x}" data-a="day" data-d="${x}" aria-pressed="${x === D}" ${(s?.fin && x !== D) || (x !== D && thirdInRow(k, x)) ? 'disabled' : ''}>${V.arm === 'day-' + x ? 'Tap again to switch' : dayChip(k, x)}</button>`).join('')}</div>${V.arm?.startsWith('day-') ? '<p class="sm" style="margin-top:8px">Switching clears the drills you checked off today.</p>' : ''}${!s?.fin && dayList(k).some(x => x !== D && thirdInRow(k, x)) ? `<p class="sm mut" style="margin-top:8px">You did ${dayName(dayList(k).find(x => thirdInRow(k, x)))} two times in a row, so pick a different one today.</p>` : ''}
   <div class="row sp" style="margin-top:14px;flex-wrap:nowrap"><h2>${esc(day.t)}</h2>${s?.fin ? '' : soundBtn()}</div><p class="mut">${day.minutes || P.minutes}${k === 'lenny' && !day.team && !day.extra && !day.trip ? `. Week ${wk} of 4${wk === 4 ? ', the lighter week' : ''}` : ''}</p>
   ${paid ? '' : '<p class="note" style="margin-top:12px">You already have three workouts this week. This one counts for your level, but it earns no more XP.</p>'}
   ${day.note ? `<p class="note" style="margin-top:12px">${esc(day.note)}</p>` : ''}
   ${s?.fin ? '' : `<button class="btn startb" id="startb" data-a="focus" data-i="go">${s ? 'Keep going' : 'Start workout'}</button>`}
-  ${body(k, D, list, s, each)}
-  <div class="fin">${s?.fin ? `<h2>Workout done</h2><p>${num(b.pay[today()])} XP earned today. Rest up and come back next training day.</p>` : `<div class="row"><button class="btn" id="finish" data-a="finish" ${s && !must ? '' : 'disabled'}>Finish workout</button><span>${must ? plural(must, 'drill') + ' to go' : `Adds ${Math.round(.2 * base)} XP`}</span></div>
-  ${s ? `<p style="margin-top:14px"><button class="line sm" id="clear" data-a="clear">${V.arm === 'clear' ? 'Tap again to clear today' : "Clear today's workout"}</button></p>` : ''}`}</div>${askBox(k, D, list)}`;
+  <button class="line allb" id="allb" data-a="alllist" aria-expanded="${open}">${open ? 'Hide the exercises' : `See all ${plural(list.length, 'exercise')}`}</button>
+  ${open ? body(k, D, list, s, each) : ''}
+  <div class="fin">${s?.fin ? `<h2>Workout done</h2><p>${num(b.pay[today()])} XP earned today. Rest up and come back next training day.</p>` : `${must && !open ? '' : `<div class="row"><button class="btn" id="finish" data-a="finish" ${s && !must ? '' : 'disabled'}>Finish workout</button><span>${must ? plural(must, 'drill') + ' to go' : `Adds ${Math.round(.2 * base)} XP`}</span></div>`}${s ? `<p style="margin-top:14px"><button class="line sm" id="clear" data-a="clear">${V.arm === 'clear' ? 'Tap again to clear today' : "Clear today's workout"}</button></p>` : ''}`}</div>${askBox(k, D, list)}`;
 }
 const ABOUT = { workout: 'The workout', app: 'The app' };
 const comments = k => Object.entries(kidData(k).comments || {}).sort((a, b) => b[1].ts - a[1].ts);
@@ -1278,12 +1282,12 @@ function bankTab(k) {
   const L = moneyChart(k);
   return `<div class="two"><div><p class="money">${usd(b.balance / set.rate)}</p><p style="font-size:20px">${num(b.balance)} XP saved. ${num(set.rate)} XP is $1.</p>
   <h3 style="margin-top:26px">This week</h3><div class="meter"><i style="width:${Math.min(100, 100 * b.week.total / P.max)}%"></i></div><p>${num(b.week.total)} of ${num(P.max)} XP. ${b.week.fin >= 3 ? `The ${P.bonus} XP bonus is yours.` : `Finish ${plural(3 - b.week.fin, 'more workout')} for a ${P.bonus} XP bonus.`}</p></div>
-  ${L ? `<div>${L}</div>` : ''}
   ${can(k) ? `<div><h2>Cash out</h2>${max >= min ? `<div class="step"><button class="line" id="cash-dn" data-a="cash" data-v="-1" aria-label="One dollar less" ${V.cash <= min ? 'disabled' : ''}>&minus;</button><output>$${V.cash}</output><button class="line" id="cash-up" data-a="cash" data-v="1" aria-label="One dollar more" ${V.cash >= max ? 'disabled' : ''}>+</button></div>
   <button class="btn" id="cash-go" data-a="request">Request cash-out</button><p class="sm mut" style="margin-top:8px">A parent approves it before any XP leaves your bank.</p>` : `<p>You can cash out at ${num(min * set.rate)} XP. ${num(Math.max(0, min * set.rate - b.free))} XP to go.</p>`}
   <h2 style="margin-top:28px">Get Builder Bucks</h2><p>$1 is ${SWAP} Builder Bucks for your gym.</p>${max >= 1 ? `<div class="step"><button class="line" id="conv-dn" data-a="conv" data-v="-1" aria-label="One dollar less" ${V.conv <= 1 ? 'disabled' : ''}>&minus;</button><output>$${V.conv}</output><button class="line" id="conv-up" data-a="conv" data-v="1" aria-label="One dollar more" ${V.conv >= max ? 'disabled' : ''}>+</button></div>
   <button class="btn" id="conv-go" data-a="tobucks">Ask to trade for ${num(V.conv * SWAP)} bucks</button><p class="sm mut" style="margin-top:8px">A parent approves it first. You can't turn Builder Bucks back into dollars.</p>` : '<p class="mut">You need $1 in your bank first.</p>'}
   ${rewards.length ? `<h2 style="margin:28px 0 8px">Rewards</h2>${rewards.map(([id, r]) => `<div class="it"><span><b>${esc(r.name)}</b><br><span class="mut">${num(r.xp)} XP</span></span><button class="btn" id="rw-${id}" data-a="reward" data-r="${id}" ${b.free < r.xp ? 'disabled' : ''}>Request</button></div>`).join('')}` : ''}</div>` : ''}
+  ${L ? `<div>${L}</div>` : ''}
   <div><h2 style="margin-bottom:8px">Requests</h2>${reqs.slice(0, 12).map(([, r]) => `<div class="it"><span><b>${esc(r.label)}</b><br><span class="sm mut">${nice(r.date)}, ${num(r.xp)} XP</span></span><b>${{ pending: 'Waiting', approved: 'Approved', declined: 'Not this time' }[r.status]}</b></div>`).join('') || '<p class="mut">Nothing requested yet.</p>'}</div></div>`;
 }
 /* ---------- CALENDAR: plan workouts, ask for a streak freeze, send the plan to a phone calendar ---------- */
@@ -1390,6 +1394,7 @@ function settingsTab() {
   <section><h2>Boys' logins</h2>${mode === 'cloud' ? `<p class="mut">Each boy signs in on his own device. He can see his brothers' pages, but he can only change his own. Use 6 or more characters.</p>${KIDS.map(k => `<form class="grid2 ${k}" data-login="${k}" style="grid-template-columns:minmax(0,1fr) auto"><label>${PLANS[k].nick}: ${s.logins?.[k] ? 'new password' : 'password'}<input id="lp-${k}" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40"></label><button class="btn">${s.logins?.[k] ? 'Replace' : 'Create'}</button></form>`).join('')}<p class="sm mut" style="margin-top:8px">Replacing a password signs that boy out everywhere. His XP and workouts stay.</p>` : '<p class="mut">Sign in to sync first.</p>'}</section>
   <section><h2>Phone alerts</h2><p class="mut">Emails you when a boy asks for something, or when a rating needs your OK.</p><form id="alertform" style="display:grid;gap:12px;margin-top:10px"><label>Google script address<input id="aurl" type="url" autocomplete="off" value="${esc(s.alert)}"></label><div class="row"><button class="btn">Save</button>${s.alert ? '<button type="button" class="line" id="atest" data-a="alerttest">Send a test</button>' : ''}</div></form></section>
   <section><h2>Parent PIN</h2><form id="newpin" style="display:grid;gap:12px;margin-top:10px"><label>New PIN, 4 to 8 digits<input id="np" type="password" inputmode="numeric" autocomplete="off" maxlength="8"></label><button class="btn">Change PIN</button></form></section>
+  <section><h2>Backup</h2><p class="mut">Saves a copy of every workout, balance, request and setting to this device. Your PIN and the boys' passwords are not in it.</p><button class="btn" id="backup" data-a="backup" style="margin-top:10px">Download a backup</button><p class="sm mut" style="margin-top:8px">${store.get('trainapp:backup') ? `Last backup on this device: ${nice(store.get('trainapp:backup'))}.` : 'No backup made on this device yet.'}</p></section>
   <section><h2>This device</h2><p style="margin:8px 0">${mode === 'cloud' ? `Signed in as ${esc(user?.email)}.${queue.length ? ` ${plural(queue.length, 'change')} still to sync.` : ''}` : 'Not signed in.'}</p>${mode === 'cloud' ? `<button class="line" id="signout" data-a="signout">${V.arm === 'out' ? (queue.length ? 'Unsynced changes will be lost. Tap again' : 'Tap again to sign out') : 'Sign out'}</button>` : fb ? '<button class="btn" id="tosignin" data-a="tosignin">Sign in to sync</button>' : ''}</section></div>`;
 }
 function signin() {
@@ -1539,7 +1544,7 @@ $('#sh').addEventListener('click', e => {
 const mine = fn => e => can(V.kid) && fn(e);
 const armed = (key, fn) => { if (V.arm === key) { V.arm = null; fn(); } else { V.arm = key; render(); setTimeout(() => { if (V.arm === key) { V.arm = null; render(true); } }, 4000); } };
 function ask(k, r) { put(`kids/${k}/requests/${uid()}`, { ...r, status: 'pending', ts: Date.now(), date: today() }); V.cash = null; tell(`${PLANS[k].nick} asked for: ${r.label}`); toast('Request sent to your parents'); render(); }
-const go = (kid, o = {}) => { V = { ...V, day: null, cash: null, conv: null, arm: null, msg: '', open: false, tab: 'work', ptab: 'rev', adj: {}, did: {}, focus: null, ...o, kid }; try { history.replaceState(null, '', kid ? '#' + kid : '#home'); } catch {} render(); scrollTo(0, 0); };
+const go = (kid, o = {}) => { V = { ...V, day: null, cash: null, conv: null, arm: null, msg: '', open: false, tab: 'work', ptab: 'rev', adj: {}, did: {}, focus: null, all: null, ...o, kid }; try { history.replaceState(null, '', kid ? '#' + kid : '#home'); } catch {} render(); scrollTo(0, 0); };
 const A = {
   home: () => { stopTimer(); go(null); }, parents: () => { if (mode === 'local' || role === 'parent') go('parents'); }, lock: () => go(null), kid: e => { wake(); go(e.k); }, tab: e => { V.tab = e.t; V.cash = null; V.conv = null; render(); }, ptab: e => { V.ptab = e.t; render(); scrollTo(0, 0); },
   day: e => {
@@ -1580,7 +1585,16 @@ const A = {
     const k = V.kid, D = V.day, s = sessions(k)[today()], all = steps(k, D, drills(k, D)); wake();
     V.focus = e.i === 'go' ? Math.max(0, all.findIndex(x => !stepDone(x, s))) : +e.i; render(); scrollTo(0, 0);
   },
-  unfocus: () => { V.focus = null; render(); scrollTo(0, 0); },
+  backup: async () => {
+    if (!Object.keys(S.kids || {}).length) return toast('There is nothing to back up yet');
+    const { pin, alert, ...set } = S.settings || {}, name = `training-backup-${today()}.json`;   // no PIN and no alert address in the file
+    const file = new File([JSON.stringify({ app: 'training-app', made: new Date().toISOString(), waitingToSync: queue.length, data: { kids: S.kids, settings: set } }, null, 1)], name, { type: 'application/json' });
+    const kept = () => { store.set('trainapp:backup', today()); render(); toast('Backup saved'); };
+    if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [file] })) try { await navigator.share({ files: [file] }); return kept(); } catch (e) { if (e.name === 'AbortError') return; }   // phones: save to Files, mail it, and so on
+    const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); kept();
+  },
+  alllist: () => { V.all = !showAll(); store.set('trainapp:all', V.all); render(); },
+  unfocus: () => { V.focus = null; V.all = true; render(); scrollTo(0, 0); },
   rec: e => { const r = records(V.kid).list.find(x => x.name === e.n); if (r) pop(`<h2>${esc(r.name)}</h2><p style="font-size:20px">Best: ${r.best} ${r.unit}${r.per ? ' ' + r.per : ''}, ${nice(r.on)}</p>${chart(r, 1)}<p>${r.pts.length > 1 ? `${nice(r.pts[0].date)} to ${nice(r.pts.at(-1).date)}, ${r.pts.length} workouts` : 'Do it again to start a line.'}</p>`); },
   hurt: e => { stopTimer(); hurtForm(e.d); },
   unhurt: e => { const k = V.kid, d = todays(k, e.d), s = structuredClone(sessions(k)[today()]); delete s.hurt[d.id]; if ((s.sets?.[d.id] || 0) < d.sets) delete s.done[d.id]; put(sPath(k), s); },
