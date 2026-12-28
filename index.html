@@ -213,7 +213,7 @@ const firebaseConfig = {
   messagingSenderId: "918568066537",
   appId: "1:918568066537:web:3d9dd889fbb62d05103f78"
 };
-const BUILD = '1ccd7a7706';
+const BUILD = '5c8f8e6d6f';
 const FIREBASE_VERSION = '13.5.1';
 
 /* ---------- DRILLS: name, type, coach's cue. Picture = images/<id>.png ---------- */
@@ -507,7 +507,7 @@ const EQ=[
 ['plates','Plate tree',350,'Strength',25,294,44,58,c=>L('M10 292h26',dk,5)+L('M23 290v-38',md,5)+disc(14,268,9,c.c)+disc(32,268,9,dk)+disc(14,282,7,dk)+disc(32,282,7,c.d)],
 ['kettle','Kettlebells',250,'Strength',146,284,54,30,c=>[[128,6,c.c],[146,7,dk],[166,8,c.d]].map(([x,r,f])=>L(`M${x-r*.6} ${278-r*.5}q0-${r*1.2} ${r*.6}-${r*1.2}t${r*.6} ${r*1.2}`,f,3)+O(x,279,r,f,.95)).join('')],
 ['cable','Cable machine',1200,'Strength',304,190,62,92,c=>B(304,190,58,8,10,dk)+B(304,182,20,6,70,md)+[0,1,2,3,4,5].map(i=>`<rect x="296" y="${128+i*8}" width="16" height="5" fill="${i<2?c.c:'#1d1f24'}"/>`).join('')+L('M278 184V106h52v78',c.c,5)+L('M282 112v40M326 112v40',steel,1.5)+L('M278 154h8M322 154h8','#111',4)],
-['bag','Punching bag',450,'Strength',262,268,34,78,c=>sh(262,266,16)+L('M262 192v10',steel,2)+`<rect x="249" y="200" width="26" height="60" rx="10" fill="${c.c}"/><rect x="253" y="204" width="4" height="52" rx="2" fill="#fff4"/>`+L('M249 218h26M249 244h26',c.d,4)],
+['bag','Punching bag',450,'Strength',262,253,34,78,c=>sh(262,266,16)+L('M262 192v10',steel,2)+`<rect x="249" y="200" width="26" height="60" rx="10" fill="${c.c}"/><rect x="253" y="204" width="4" height="52" rx="2" fill="#fff4"/>`+L('M249 218h26M249 244h26',c.d,4)],
 ['skierg','SkiErg',800,'Cardio',362,186,34,84,()=>B(362,186,30,14,5,dk)+B(362,176,10,4,66,md)+B(362,114,24,6,14,'#1a1b1f')+L('M353 116v26M371 116v26',steel,1.5)+L('M350 144h6M368 144h6','#ffd21f',4)],
 ['treadmill','Treadmill',1000,'Cardio',360,266,46,72,c=>B(360,266,42,54,6,dk)+`<rect x="345" y="210" width="30" height="48" fill="#111"/>`+L('M341 222v-26h38v26',md,4)+B(360,200,34,4,9,c.c)],
 ['bike','Air bike',700,'Cardio',356,332,56,54,c=>disc(338,312,16,dk)+L('M338 296v32M322 312h32',md,2)+L('M338 312 362 322 368 298M338 312l-4-24M326 330h52M362 322v8',c.c,5)+L('M360 296h16','#111',6)+L('M328 288h12','#111',4)],
@@ -685,39 +685,167 @@ function rig(el=$('#av')){av=el;const g=av,c=C,m=muscle(c.w),mk=(t,a)=>{const e=
  R.body.innerHTML=`<path d="M${-W} 58 ${W} 58 ${W+1} 72 ${-W-1} 72z" fill="${pc}"/><path d="M${-S} 5Q${-S+2}-3 -8-6H8Q${S-2}-3 ${S} 5L${S-1} 24 ${W} 60H${-W}L${-S+1} 24z" fill="${tc}"/><path d="M${S*.35}-5 ${S} 5 ${S-1} 24 ${W} 60H${W*.35}z" fill="${td}" opacity=".55"/>${print(T[5],S,26,td)}${X('belt')?`<rect x="${-W-1}" y="48" width="${2*W+2}" height="11" rx="3" fill="#7a4d2a"/><rect x="-5" y="46" width="10" height="15" rx="2" fill="none" stroke="#ffd21f" stroke-width="2.500"/>`:''}${m>.35?`<path d="M${-S*.62} 20q${S*.3} 8 ${S*.6} 0q${S*.3} 8 ${S*.64} 0" fill="none" stroke="#0005" stroke-width="2"/>`:''}${c.long?`<path d="M-22-38Q-27-24-25-16L-30-12Q-23-9-18-13L-13-6H13L18-13Q23-9 30-12L25-16Q27-24 22-38z" fill="${mix(c.hair,-.18)}"/>`:''}<rect x="${-5-3*m}" y="-15" width="${10+6*m}" height="13" fill="${sh}"/><circle cy="-32" r="21" fill="${skin}"/><path d="M-21-33C-24-60-8-60-2-57 10-64 27-50 21-32 17-40 12-45 6-45-4-42-14-44-17-42-19-39-20-36-21-33z" fill="${c.hair}"/>${c.long?`<path d="M-21-46Q-28-32-24-20l5 2Q-19-28-15-37-4-36 4-44 10-37 17-36 18-27 19-18l5-2Q28-32 21-46 0-60-21-46z" fill="${c.hair}"/>`:''}<circle cx="-7" cy="-31" r="2.4" fill="#222"/><circle cx="8" cy="-31" r="2.4" fill="#222"/><path d="M-6-21q7 6 13 0" fill="none" stroke="#8a4620" stroke-width="2.4" stroke-linecap="round"/>${H?gear(H[0],col(c,H[4])):''}${X('eyeblack')?gear('eyeblack'):''}${X('shades')?gear('shades','#111111'):''}${X('phones')?gear('phones',c.c):''}${chains(c)}`;
  pose(0)}
 /* a limb picture: x = its middle, top and bot = where the joints are, all in 512ths */
-const LIMB = { au: [256, 92, 418, 134], al: [256, 95, 410, 136], ll: [256, 98, 440, 134], leg: [256, 104, 440, 208], slv: [256, 150, 400, 261], sl: [256, 116, 446, 139], pl: [256, 90, 445, 158] };
+const LIMB = { au: [256, 92, 418, 134], al: [256, 95, 410, 136], fore: [256, 95, 352, 136], ll: [256, 98, 440, 134], leg: [256, 104, 440, 208], slv: [256, 150, 400, 261], sl: [256, 116, 446, 139], pl: [256, 90, 445, 158] };
 function rigPix(g, c, m, o, mk) {
   g.replaceChildren(g.firstChild); const im = (href, p = g) => { const e = document.createElementNS(NS, 'image'); e.setAttribute('href', href); e.setAttribute('width', 512); e.setAttribute('height', 512); p.append(e); return e; }, two = h => [0, 1].map(() => im(h));
-  const S = 20 + 9 * m, bar = mk('g', {}), ls = two(o.ll), lt = two(o.leg), ft = two(o.foot), au = two(o.au), slv = o.slv === 1 ? null : two(o.slv), body = mk('g', {}), X = id => wears(c, id), k = .15, hat = o.hat !== 1;
+  const S = 20 + 9 * m, bar = mk('g', {}), fb = two(o.foot), ls = two(o.ll), lt = two(o.leg), ft = two(o.foot), au = two(o.au), slv = o.slv === 1 ? null : two(o.slv), body = mk('g', {}), X = id => wears(c, id), k = .15, hat = o.hat !== 1;
   const sx = 2 * S / 286, sy = .192, cy = 3 - 470 * k;   // shirt: 286 wide between the shoulder seams, 65 to 445 tall
   const clip = o.long ? `M${o.cut === 'hood' ? '138 15H374' : '185 40H327'}L402 100Q375 170 374 250L388 440L380 470H132L124 440L138 250Q137 170 110 100z` : 'M185 40H327L402 100Q380 170 379 225L392 470H120L133 225Q132 170 110 100z';
   const [hx, hy, hw, hair] = HAT[o.hatId] || [0, 0, 0, 0], pic = (n, x, y, w, t = '') => o['x' + n] ? `<image href="${o['x' + n]}" x="${x}" y="${y}" width="${w}" height="${w}" ${t}/>` : '';
-  body.innerHTML = `<path d="M${-S * .62} 48H${S * .62}L${S * .5} 72L0 79L${-S * .5} 72z" fill="${o.pc}"/><path d="M0 66V79" stroke="#0006" stroke-width="1.2"/><clipPath id="tp-${c.k}"><path d="${clip}"/></clipPath><g transform="translate(${-256 * sx} -20) scale(${sx} ${sy})"><image href="${o.top}" width="512" height="512" clip-path="url(#tp-${c.k})"/></g>${o.cut === 'num' ? `<text x="${S * .5}" y="27" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="15" fill="#fff">1</text>` : ''}${pic('belt', -S * 1.14, 49 - S * .72, S * 2.28, `preserveAspectRatio="none" style="height:${S * 1.44}px"`)}${pic('medal', -19, -9, 38)}`
-    + `${hair ? `<clipPath id="hr-${c.k}"><path d="M0 ${hair}H512V512H0z"/></clipPath>` : ''}<g transform="translate(${-256 * k} ${cy}) scale(${k})"><image href="${o.face}" width="512" height="512" ${hair ? `clip-path="url(#hr-${c.k})"` : ''}/>${hat ? `<image href="${o.hat}" x="${hx}" y="${hy}" width="${hw}" height="${hw}"/>` : ''}${X('eyeblack') && GP.eyeblack ? [[168, 34], [288, 258]].map(([x, v]) => `<svg x="${x}" y="306" width="56" height="23" viewBox="${v} 212 220 90"><image href="${GP.eyeblack.src}" width="512" height="512"/></svg>`).join('') : ''}${pic('shades', 116, 128, 280)}${pic('phones', -24, -84, 560)}</g>`
+  const phones = (box, h, y = 0) => o.xphones ? `<svg x="-54" y="${y - 74}" width="620" height="${h}" viewBox="${box}" preserveAspectRatio="none"><image href="${o.xphones}" width="512" height="512"/></svg>` : '';   // the band goes over his hair or hat, the ear cups sit behind his cheeks
+  body.innerHTML = `<path d="M${-S * .62} 48H${S * .62}L${S * .5} 72L0 79L${-S * .5} 72z" fill="${mix(o.pc, -.13)}"/><path d="M0 66V79" stroke="#0006" stroke-width="1.2"/><clipPath id="tp-${c.k}"><path d="${clip}"/></clipPath><g transform="translate(${-256 * sx} -20) scale(${sx} ${sy})"><image href="${o.top}" width="512" height="512" clip-path="url(#tp-${c.k})"/></g>${o.cut === 'num' ? `<text x="${S * .5}" y="27" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="15" fill="#fff">1</text>` : ''}${pic('belt', -S * 1.14, 49 - S * .72, S * 2.28, `preserveAspectRatio="none" style="height:${S * 1.44}px"`)}${pic('medal', -19, -9, 38)}`
+    + `<g class="hd">${hair ? `<clipPath id="hr-${c.k}"><path d="M0 ${hair}H512V512H0z"/></clipPath>` : ''}<g transform="translate(${-256 * k} ${cy}) scale(${k})">${phones('0 226 512 286', 313, 247)}<image href="${o.face}" width="512" height="512" ${hair ? `clip-path="url(#hr-${c.k})"` : ''}/>${hat ? `<image href="${o.hat}" x="${hx}" y="${hy}" width="${hw}" height="${hw}"/>` : ''}${X('eyeblack') && GP.eyeblack ? [[168, 34], [288, 258]].map(([x, v]) => `<svg x="${x}" y="306" width="56" height="23" viewBox="${v} 212 220 90"><image href="${GP.eyeblack.src}" width="512" height="512"/></svg>`).join('') : ''}${pic('shades', 116, 128, 280)}${phones('0 0 512 226', 247)}</g></g>`
     + `${pic('chain', c.cross ? -14 : -13, -7, c.cross ? 28 : 26)}${X('eyeblack') && !GP.eyeblack ? `<g transform="translate(0 6)">${gear('eyeblack')}</g>` : ''}`;
-  const mid = mk('g', {}), af = two(o.al), sl = o.long ? two(o.sl) : null, hold = o.xgloves ? two(o.xgloves) : null, wb = o.xwrist ? two(o.xwrist) : null, pl = o.pants ? two(o.pl) : null, cape = o.xcape ? im(o.xcape) : null;
+  const mid = mk('g', {}), cut2 = mk('defs', {}), af = two(o.al), fist = two(o.al), sl = o.long ? two(o.sl) : null, hold = o.xgloves ? two(o.xgloves) : null, wb = o.xwrist ? two(o.xwrist) : null, pl = o.pants ? two(o.pl) : null, cape = o.xcape ? im(o.xcape) : null;
+  cut2.innerHTML = `<clipPath id="fa-${c.k}"><path d="M0 0H512V366H0z"/></clipPath><clipPath id="fi-${c.k}"><path d="M0 338H512V512H0z"/></clipPath>`; af.forEach(e => e.setAttribute('clip-path', `url(#fa-${c.k})`)); fist.forEach(e => e.setAttribute('clip-path', `url(#fi-${c.k})`));   // the forearm can shorten without squashing the fist
   if (pl) pl.forEach(e => lt[0].before(e)); if (cape) bar.before(cape); if (GP['hold-dumbbell']) for (const i of [0, 1]) im(piece('hold-dumbbell'), mid).setAttribute('visibility', 'hidden');
-  if (GP['hold-bar'] && GP['hold-plate']) { const n = [0, 1, 2].filter(j => j <= m * 3), pl = [piece('hold-plate', '#3a3d44'), piece('hold-plate', c.c)]; if (pl[0] && pl[1]) { bar.dataset.p = 1; bar.innerHTML = `<image href="${GP['hold-bar'].src}" width="512" height="512" transform="translate(200 0) scale(.42) translate(-256 -256.500)"/>` + [[122, 1], [278, -1]].map(([x, s]) => n.map(j => `<image href="${pl[j % 2]}" width="512" height="512" transform="translate(${x + s * j * 8} 0) scale(${.118 - j * .014}) translate(-256 -256)"/>`).join('')).join(''); } }
-  R = { m, h: c.h, S, pix: 1, bar, mid, cape: null, xcape: cape, lt, ls, ft, au, slv, sl, pl, af, body, wt: mk('g', {}), box: piece('hold-glove', '#ffd21f') ? two(piece('hold-glove', '#ffd21f')) : null, gl: hold, wr: wb }; pose(0);
+  if (GP['hold-bar'] && GP['hold-plate']) { const n = [0, 1, 2].filter(j => j <= m * 3), pl = [piece('hold-plate', '#3a3d44'), piece('hold-plate', c.c)]; if (pl[0] && pl[1]) { bar.dataset.p = 1; bar.innerHTML = `<image href="${GP['hold-bar'].src}" width="512" height="512" transform="translate(200 0) scale(.42) translate(-256 -256.500)"/>` + [[122, 1], [278, -1]].map(([x, s]) => '<g class="end">' + n.map(j => `<image href="${pl[j % 2]}" width="512" height="512" transform="translate(${x + s * j * 8} 0) scale(${.118 - j * .014}) translate(-256 -256)"/>`).join('') + '</g>').join(''); } }
+  R = { m, h: c.h, S, pix: 1, bar, mid, cape: null, xcape: cape, lt, ls, ft, fb, au, slv, sl, pl, af, fist, body, head: body.querySelector('.hd'), ends: [...bar.querySelectorAll('.end')], wt: mk('g', {}), box: piece('hold-glove', '#ffd21f') ? two(piece('hold-glove', '#ffd21f')) : null, gl: hold, wr: wb }; pose(0);
 }
 /* put a limb picture on two joints; wide = how thick, short = how much of the way down it reaches */
 function limb(e, key, a, b, wide, short = 1) { const [cx, t, q] = LIMB[key], len = Math.hypot(b[0] - a[0], b[1] - a[1]) * short, sy = len / (q - t); e.setAttribute('transform', `translate(${a[0]} ${a[1]}) rotate(${Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI - 90}) scale(${wide} ${sy}) translate(${-cx} ${-t})`); }
 const ik=(ax,ay,bx,by,l1,l2,side)=>{const dx=bx-ax,dy=by-ay,d=Math.min(l1+l2-.1,Math.hypot(dx,dy)||1),a=Math.atan2(dy,dx),q=Math.acos(Math.max(-1,Math.min(1,(l1*l1+d*d-l2*l2)/(2*l1*d))));return[ax+l1*Math.cos(a+side*q),ay+l1*Math.sin(a+side*q)]};
-function pose(t){const u=(1-Math.cos(t*2.6))/2,jump=move==='cheer'?Math.abs(Math.sin(t*4.5))*13:0,sq=move==='squat'?u*26:move==='cheer'?-jump:move==='ski'?u*14:move==='run'?-Math.abs(Math.sin(t*9))*4:move==='press'?(1-u)*3:0,h=R.h;av.setAttribute('transform',`translate(200 294) scale(${h}) translate(-200 -294)`);
- const y=152+sq,hy=y+68;R.body.setAttribute('transform',`translate(200 ${y})`);
- R.cape?.setAttribute('d',`M${200-R.S*.7} ${y}Q${188-R.S+Math.sin(t*3)*5} ${y+60} ${176-R.S*.6+Math.sin(t*3)*7} ${y+100}Q200 ${y+112} ${224+R.S*.6+Math.sin(t*3)*7} ${y+100}Q${212+R.S+Math.sin(t*3)*5} ${y+60} ${200+R.S*.7} ${y}z`);const hand=[];for(const i of[0,1]){const s=i?1:-1,hx=200+s*8,fx=200+s*(move==='squat'?26:17),lift=move==='run'?Math.max(0,Math.sin(t*9+(i?Math.PI:0)))*24:jump,fy=284-lift,kn=ik(hx,hy,fx,fy,34,34,i?-1:1);if(R.pix){const f=.086;limb(R.ls[i],'ll',kn,[fx,fy-3],.1*(1+.3*R.m));limb(R.lt[i],'leg',[hx+s*2,hy],kn,.1*(1+.3*R.m),1.04);if(R.pl)limb(R.pl[i],'pl',kn,[fx,fy-1],.11*(1+.3*R.m));R.ft[i].setAttribute('transform',`translate(${fx} ${fy+8}) scale(${s*f} ${f}) translate(-138 -370)`)}else{R.lt[i].setAttribute('d',`M${hx} ${hy}L${kn}`);R.ls[i].setAttribute('d',`M${kn}L${fx} ${fy}`);R.ft[i].setAttribute('d',`M${fx} ${fy+4}h${s*8}`)}
-  const ax=200+s*R.S,ay=y+8;let bx,by;if(move==='curl'){bx=ax+s*(6-2*u);by=ay+52-46*u}else if(move==='hold'){if(C.k==='lenny'){bx=i?ax+6:ax+3;by=i?ay+44:ay+24}else if(C.k==='oz'){bx=i?ax+6:ax-17;by=i?ay+44:ay-14}else{bx=i?ax+25:ax-19;by=i?ay+9:ay+43}}else if(move==='cheer'){bx=ax+s*(25+3*Math.sin(t*9));by=ay-46-jump*.2}else if(move==='press'){bx=ax+s*(10-4*u);by=ay-4-52*u}else if(move==='squat'){bx=ax+s*16;by=ay-7}else if(move==='run'){const r=Math.sin(t*9+(i?0:Math.PI));bx=ax+s*4;by=ay+26-r*14}else if(move==='ski'){bx=ax+s*4;by=ay-36+84*u}else{const p=i?Math.max(0,Math.sin(t*5)):Math.max(0,-Math.sin(t*5));bx=ax+(i?14:20)+p*(i?34:26);by=ay-2-p*4}
-  const E=[1,-1].map(q=>ik(ax,ay,bx,by,28,27,q)),e=move==='punch'?E[0]:move==='hold'&&C.k==='pj'&&i?E[E[0][1]>E[1][1]?0:1]:s*E[0][0]>s*E[1][0]?E[0]:E[1];hand[i]=[bx,by];if(R.pix){const A=[ax-s*3,ay];limb(R.au[i],'au',A,e,.088*(1+.5*R.m));if(R.sl){limb(R.slv[i],'au',A,e,.094*(1+.45*R.m),1.05)}else if(R.slv)limb(R.slv[i],'slv',A,e,.066*(1+.4*R.m),.5);limb(R.af[i],'al',e,[bx,by],s*.088*(1+.35*R.m));if(R.sl)limb(R.sl[i],'sl',e,[bx,by],.102*(1+.38*R.m),.84);const at=(g,x,y,w,o='')=>g.setAttribute('transform',`translate(${x} ${y}) rotate(${Math.atan2(by-e[1],bx-e[0])*180/Math.PI+90}) scale(${s*w} ${w}) translate(-256 -256)${o}`);if(R.wr)at(R.wr[i],e[0]+(bx-e[0])*.72,e[1]+(by-e[1])*.72,.024*(1+.35*R.m));if(R.gl)at(R.gl[i],bx,by,.037*(1+.2*R.m));continue}R.au[i].setAttribute('d',`M${ax} ${ay}L${e}`);R.slv[i].setAttribute('d',`M${ax} ${ay}L${ax+(e[0]-ax)*.38} ${ay+(e[1]-ay)*.38}`);R.af[i].setAttribute('d',`M${e}L${bx} ${by}`);const q=.72;R.wb[i].setAttribute('d',`M${e[0]+(bx-e[0])*q} ${e[1]+(by-e[1])*q}L${e[0]+(bx-e[0])*(q+.1)} ${e[1]+(by-e[1])*(q+.1)}`);R.hd[i].setAttribute('cx',bx);R.hd[i].setAttribute('cy',by)}
- const P=8+9*R.m;let w='',back='';const D=R.mid?.childNodes||[];for(const[i,e]of[...D].entries()){const on=move==='curl'||move==='press',q=.08+.022*R.m;e.setAttribute('visibility',on?'visible':'hidden');if(on)e.setAttribute('transform',`translate(${hand[i]}) scale(${q}) translate(-256 -257)`)}if(R.xcape)R.xcape.setAttribute('transform',`translate(200 ${y-14}) rotate(${Math.sin(t*3)*2}) scale(${.0052*R.S+.09} .3) translate(-256 -110)`);if((move==='curl'||move==='press')&&!D.length)w=hand.map(([x,z])=>`<path d="M${x-15} ${z}h30" stroke="${steel}" stroke-width="4"/><rect x="${x-19}" y="${z-P*.7}" width="9" height="${P*1.4}" rx="3" fill="${dk}"/><rect x="${x+10}" y="${z-P*.7}" width="9" height="${P*1.4}" rx="3" fill="${dk}"/>`).join('');
- if(move==='squat'){const z=y+1;back=`<path d="M112 ${z}h176" stroke="${steel}" stroke-width="5"/>`+[[118,1],[282,-1]].map(([x,s])=>[0,1,2].filter(j=>j<=R.m*3).map(j=>`<rect x="${x+s*j*9-4}" y="${z-24+j*3}" width="8" height="${48-j*6}" rx="3" fill="${j%2?C.c:dk}"/>`).join('')).join('')}
- if(move==='punch'&&!R.box)w=hand.map(([x,z])=>`<circle cx="${x}" cy="${z}" r="12" fill="#ffd21f"/><path d="M${x-9} ${z+6}h12" stroke="#b98a00" stroke-width="3"/>`).join('');R.wt.innerHTML=w;if(R.bar.dataset.p){R.bar.setAttribute('visibility',move==='squat'?'visible':'hidden');R.bar.setAttribute('transform',`translate(0 ${y+1})`)}else R.bar.innerHTML=back;R.box?.forEach((e,i)=>{e.setAttribute('visibility',move==='punch'?'visible':'hidden');e.setAttribute('transform',`translate(${hand[i][0]} ${hand[i][1]-3}) scale(${i?-.064:.064} .064) translate(-256 -270)`)})}
+/* ---------- MOVEMENT ----------
+   Each exercise returns a skeleton for the time t: hips, spine, shoulders, elbows, hands, knees and feet, as seen from the front.
+   Arms and legs that point at the viewer look shorter, so the knees and elbows stay where real ones would. x grows to the viewer's right; side s is -1 or 1. */
+const BEAT = { curl: 3.6, press: 3.6, squat: 4.2, punch: 3.2, run: .74, ski: 2.3, cheer: 1.5, hold: 5.2 };   // seconds for one full repeat
+const mixn = (a, b, q) => a + (b - a) * q, ease = q => q * q * (3 - 2 * q), wave = (t, p, o = 0) => Math.sin((t / p + o) * 2 * Math.PI), rad = a => a * Math.PI / 180;
+/* reads a list of [when, value] over one repeat, easing between them; the last one leads back into the first */
+const track = (q, keys) => { q = (q % 1 + 1) % 1; for (let i = 0; i < keys.length; i++) { const [a, v] = keys[i], [b, w] = keys[i + 1] || [1 + keys[0][0], keys[0][1]]; if (q >= a && q <= b) return mixn(v, w, ease((q - a) / (b - a || 1))); } return keys[0][1]; };
+const GROUND = 284, HIP = 219, SPINE = 67;
+const stance = (w = 14) => [-1, 1].map(s => ({ x: 200 + s * w, y: GROUND, turn: 0 }));
+/* the trunk: hips at (x, y), leaning by r degrees, and shorter when he folds toward the viewer */
+const trunk = (x, y, r = 0, fold = 1, o = {}) => ({ x, y, r, fold, wide: 1, breath: 0, head: 0, nod: 0, shrug: [0, 0], ...o });
+const onTrunk = (T, x, up) => { const a = rad(T.r), X = x * T.wide, Y = -up * T.fold; return [T.x + X * Math.cos(a) - Y * Math.sin(a), T.y + X * Math.sin(a) + Y * Math.cos(a)]; };
+const shoulder = (T, i) => { const s = i ? 1 : -1; return onTrunk(T, s * (R.S - 3), SPINE - 8 + T.shrug[i] + T.breath * .6); };
+/* standing legs: feet stay planted while the hips move; deep = 0 standing, 1 thighs level */
+const planted = (T, feet, deep = 0, out = 1.5) => feet.map((f, i) => { const s = i ? 1 : -1, [hx, hy] = onTrunk(T, s * 9, -1); return { hip: [hx, hy], knee: [mixn(hx, f.x, mixn(.5, .9, deep)) + s * mixn(out, 7, deep), f.y - mixn((f.y - hy) * .5, 31, deep)], foot: [f.x, f.y], turn: f.turn || 0 }; });
+/* elbow between a shoulder and a hand, bending out to the side; near = how much of the arm's length the viewer sees */
+const bend = (a, h, s, near = 1) => { const d = Math.hypot(h[0] - a[0], h[1] - a[1]), l = Math.max(28 * near, d * .51), E = [1, -1].map(q => ik(a[0], a[1], h[0], h[1], l, l, q)); return s * E[0][0] > s * E[1][0] ? E[0] : E[1]; };
+const MOTION = {
+  /* elbows stay pinned at his sides; up in one second, a squeeze, then a slow way down */
+  curl(t) {
+    const q = t / BEAT.curl, up = o => track(q - o, [[0, 0], [.08, 0], [.36, 1], [.46, 1], [.92, 0]]), u = up(0), sway = wave(t, BEAT.curl * 2) * 1.6;
+    const T = trunk(200 + sway, HIP + .8 * u, sway * .4, 1 - .012 * u, { breath: u, head: -sway * .5, nod: u * .8, shrug: [u, u] });
+    const arms = [0, 1].map(i => { const s = i ? 1 : -1, a = shoulder(T, i), g = rad(mixn(8, 146, up(i * .025))), e = [a[0] + s * (4.5 + u), a[1] + 26.5 - 1.5 * u]; return { a, e, h: [e[0] + s * (2 + 9 * Math.sin(g) - 3 * u), e[1] + 25 * Math.cos(g)], near: Math.sin(g) }; });
+    return { T, arms, legs: planted(T, stance()) };
+  },
+  /* a small dip of the knees, a strong push, a hold at the top, and a controlled way down */
+  press(t) {
+    const q = t / BEAT.press, u = track(q, [[0, 0], [.14, 0], [.38, 1], [.52, 1], [.9, 0]]), dip = track(q, [[0, 0], [.12, 1], [.24, 0], [.88, 0], [.95, .5]]), arc = Math.sin(Math.PI * u);
+    const T = trunk(200 + wave(t, BEAT.press * 2) * .9, HIP + dip * 5 - u * 1.2, 0, 1 - .01 * arc, { breath: 1 - u, nod: -u, shrug: [u * 4, u * 4] });
+    const arms = [0, 1].map(i => { const s = i ? 1 : -1, a = shoulder(T, i), h = [a[0] + s * (15 + 7 * arc - 2 * u), a[1] + 1 - 60 * u]; return { a, e: [a[0] + s * (14 - 5 * u + 7 * arc), a[1] + 25 - 54 * u + 3 * arc], h, near: .3 * (1 - u) }; });
+    return { T, arms, legs: planted(T, stance(16), dip * .12) };
+  },
+  /* hips go down between the knees with the chest up, a short pause, then a drive up; the bar bends a little */
+  squat(t) {
+    const q = t / BEAT.squat, d = track(q, [[0, 0], [.08, 0], [.5, 1], [.56, 1], [.84, 0]]), drive = track(q, [[.5, 0], [.64, 1], [.84, 0]]), shift = wave(q, 1, .1) * d * 1.2;
+    const T = trunk(200 + shift, HIP + 28 * d, shift * .5, 1 - .1 * d, { breath: 1 - d * .4, nod: -1.5 * d, head: -shift * .5 });
+    const bar = onTrunk(T, 0, SPINE + 1), arms = [0, 1].map(i => { const s = i ? 1 : -1, a = shoulder(T, i), h = [a[0] + s * 17, bar[1] + 1]; return { a, e: [a[0] + s * 13, a[1] + 20 - 2 * d], h, near: .2 }; });
+    return { T, arms, bar: { x: bar[0], y: bar[1], r: T.r * .2, whip: (drive - .25 * d) * 1.6 }, legs: planted(T, stance(21), d) };
+  },
+  /* jab, jab, cross: the feet and hips turn before the hand goes, and the free hand guards the chin */
+  punch(t) {
+    const q = t / BEAT.punch, hit = at => track(q, [[0, 0], [at, 0], [at + .045, 1], [at + .065, 1], [at + .17, 0]]), jab = hit(.08) + hit(.3), cross = hit(.5), load = track(q, [[0, 0], [.42, 0], [.5, 1], [.55, 0]]), bob = wave(t, BEAT.punch / 6);
+    const go = jab * .6 + cross, T = trunk(199 + 6 * go - 3 * load, HIP + 3 + bob * 1.1 + cross * 2, 3 * go - 3 * load, .985, { wide: 1 - .2 * cross - .06 * jab + .03 * load, head: -2 * go, nod: go, breath: 0 });
+    const guard = [[23, 1], [8, 0]], arms = [0, 1].map(i => { const a = shoulder(T, i), p = i ? jab : cross, g = [a[0] + guard[i][0], a[1] - 4 - bob * .6 + (i ? 0 : 1)], far = [a[0] + (i ? 49 : 52), a[1] + 14], h = [mixn(g[0], far[0], p), mixn(g[1], far[1], p)], el = [a[0] + (i ? 7 : 6), a[1] + 24], out = [mixn(a[0], h[0], .5), mixn(a[1], h[1], .5) + 3]; return { a, e: [mixn(el[0], out[0], p), mixn(el[1], out[1], p)], h, near: .3 * (1 - p) }; });
+    const legs = planted(T, [{ x: 181, y: GROUND - 2 * cross, turn: 0 }, { x: 221, y: GROUND, turn: 0 }], .14, 2); legs[0].knee[0] += 5 * cross; legs[0].foot[0] += 1.5 * cross;
+    return { T, arms, legs, hit: jab + 1.5 * cross };
+  },
+  /* one leg pushes while the other folds under and swings through; the arms cross-swing from the shoulder and the hips ride over the standing foot */
+  run(t) {
+    const q = t / BEAT.run, leg = o => { const p = ((q + o) % 1 + 1) % 1, thigh = 13 + 33 * Math.cos(2 * Math.PI * (p + .15)), knee = track(p, [[0, 14], [.14, 30], [.33, 14], [.62, 104], [.9, 22]]); return { p, thigh, knee, drop: 33 * Math.cos(rad(thigh)) + 33 * Math.cos(rad(thigh - knee)), z: 33 * Math.sin(rad(thigh)) }; };
+    const L = [leg(0), leg(.5)], fly = Math.max(0, Math.cos(4 * Math.PI * (q - .44))) * 3, side = wave(q, 1, .08) * -1, low = Math.max(L[0].drop, L[1].drop);
+    const T = trunk(200 + side * 2.6, GROUND - 1 - low - fly, side * 1.5, .97, { wide: 1 - .04 * Math.abs(wave(q, 1)), head: -side * 1.5, nod: 1, shrug: [side, -side] });
+    const legs = L.map((l, i) => { const s = i ? 1 : -1, [hx, hy] = onTrunk(T, s * 9, 0), k = [hx + s * 1.5 - s * .02 * l.z, hy + 33 * Math.cos(rad(l.thigh))], y = k[1] + 33 * Math.cos(rad(l.thigh - l.knee)); return { hip: [hx, hy], knee: k, foot: [mixn(k[0], 200 + s * 7, .6), y], turn: s * Math.max(0, l.knee - 40) * .55, behind: l.thigh - l.knee < -38, near: Math.max(0, l.z / 33) }; });
+    const arms = [0, 1].map(i => { const s = i ? 1 : -1, a = shoulder(T, i), w = -Math.cos(2 * Math.PI * (q + (i ? .5 : 0) + .15)), up = rad(w * 38 - 4), fore = up + rad(92 + w * 14), e = [a[0] + s * (8 - 2 * w), a[1] + 27 * Math.cos(up)]; return { a, e, h: [e[0] - s * (2 + 7 * Math.max(0, w)), e[1] + 25 * Math.cos(fore)], near: Math.max(0, Math.sin(fore)) }; });
+    return { T, arms, legs };
+  },
+  /* reach tall on the toes, then fold at the hips and pull the handles past the thighs, and float back up */
+  ski(t) {
+    const q = t / BEAT.ski, u = track(q, [[0, 0], [.06, 0], [.4, 1], [.5, 1], [.94, 0]]), body = track(q, [[0, 0], [.04, 0], [.36, 1], [.52, 1], [.92, 0]]);
+    const T = trunk(200, HIP - 2 + 15 * body, wave(t, BEAT.ski * 2) * .8, 1 - .17 * body, { breath: 1 - u, nod: 5 * body - 1.5 * (1 - body), shrug: [4 * (1 - u), 4 * (1 - u)] });
+    const arms = [0, 1].map(i => { const s = i ? 1 : -1, a = shoulder(T, i), h = [a[0] + s * (9 + 5 * Math.sin(Math.PI * u) - 3 * u), a[1] - 52 + 99 * u], near = 1 - .42 * Math.sin(Math.PI * u); return { a, e: bend(a, h, s, near), h, near: 1 - near }; });
+    const feet = stance(14).map(f => ({ ...f, y: f.y - 2 * (1 - body) }));
+    return { T, arms, legs: planted(T, feet, body * .42), cords: 1 };
+  },
+  /* sink, jump, hang, land softly and settle */
+  cheer(t) {
+    const q = t / BEAT.cheer, sink = track(q, [[0, 0], [.17, 1], [.27, 0], [.6, 0], [.7, .85], [.9, 0]]), f = (q % 1 - .27) / .35, air = f > 0 && f < 1 ? 4 * f * (1 - f) : 0, arm = track(q, [[0, .72], [.16, 0], [.32, 1], [.6, 1], [.72, .6]]), tuck = air * 7;
+    const T = trunk(200, HIP + 15 * sink - 25 * air, wave(t, BEAT.cheer * 2) * 2 * air, 1 - .07 * sink + .015 * air, { breath: air, nod: 2 * sink - 2 * air, head: wave(t, BEAT.cheer * 2) * 3, shrug: [4 * arm, 4 * arm] });
+    const arms = [0, 1].map(i => { const s = i ? 1 : -1, a = shoulder(T, i), g = rad(mixn(42, 162, arm)), e = [a[0] + s * (27 * Math.sin(g) + 1), a[1] + 26 * Math.cos(g)], w = g + rad(mixn(24, 8, arm)); return { a, e, h: [e[0] + s * 25 * Math.sin(w), e[1] + 25 * Math.cos(w)], near: 0 }; });
+    return { T, arms, legs: planted(T, stance(15 + 3 * air).map((f, i) => ({ ...f, y: f.y - 25 * air - (i ? tuck : tuck * .3), turn: (i ? 1 : -1) * 16 * air })), sink * .42, 1.5 + 4 * air), air };
+  },
+  /* the home screen: easy breathing and a slow shift from foot to foot, holding his own sport's gear */
+  hold(t) {
+    const b = wave(t, BEAT.hold / 1.6) * .5 + .5, w = wave(t, BEAT.hold * 1.5), toss = C.k === 'pj' ? track(t / BEAT.hold, [[0, 0], [.6, 0], [.66, -.25], [.71, 1], [.77, .5], [.9, 0]]) : 0, f = (t / BEAT.hold % 1 - .7) / .16, ball = C.k === 'pj' && f > 0 && f < 1 ? 4 * f * (1 - f) * 30 : 0;
+    const T = trunk(200 + w * 1.8, HIP + Math.abs(w) * .5, w * .7, 1, { breath: b, head: -w * 1.6, nod: ball ? -1.5 : 0, shrug: [b * .8, b * .8] });
+    const at = { lenny: [[3, 24], [7, 47]], oz: [[-17, -14], [7, 47]], pj: [[-15, 43], [23, 10]] }[C.k];
+    const arms = [0, 1].map(i => { const s = i ? 1 : -1, a = shoulder(T, i), h = i || C.k !== 'pj' ? [a[0] + at[i][0], a[1] + at[i][1] - (i ? toss * 5 : b * .8)] : [200 - R.S - 16, 203]; const e = C.k === 'pj' && i ? [a[0] + 7, a[1] + 26] : C.k === 'lenny' && !i ? [a[0] - 9, a[1] + 25] : C.k === 'oz' && !i ? [a[0] - 13, a[1] + 21] : [mixn(a[0], h[0], .5) + s * 4.5, mixn(a[1], h[1], .5)]; return { a, e, h, near: C.k === 'lenny' && !i ? .4 : 0 }; });
+    return { T, arms, legs: planted(T, stance(14)), ball };
+  },
+};
+function pose(t) {
+  const K = MOTION[move](t), { T, arms, legs } = K, m = R.m, set = (e, v) => e.setAttribute('transform', v);
+  av.setAttribute('transform', `translate(200 294) scale(${R.h}) translate(-200 -294)`);
+  const sh = av.firstChild; if (sh.tagName === 'ellipse') { const q = 1 - .3 * (K.air || 0); set(sh, `translate(${(T.x - 200) * .6} 0)`); sh.setAttribute('rx', 40 * q); sh.setAttribute('opacity', q); }
+  const top = `translate(${T.x} ${T.y}) rotate(${T.r}) scale(${T.wide * (1 + .012 * T.breath)} ${T.fold}) translate(0 ${-SPINE - .5 * T.breath})`; set(R.body, top);
+  if (R.head) set(R.head, `translate(0 ${-4 + T.nod}) rotate(${T.head}) scale(${1 / T.wide} ${1 / T.fold}) translate(0 4)`);   // the head keeps its shape when the trunk folds or turns
+  const neck = onTrunk(T, 0, SPINE), y = neck[1];
+  R.cape?.setAttribute('d', `M${200 - R.S * .7} ${y}Q${188 - R.S + Math.sin(t * 3) * 5} ${y + 60} ${176 - R.S * .6 + Math.sin(t * 3) * 7} ${y + 100}Q200 ${y + 112} ${224 + R.S * .6 + Math.sin(t * 3) * 7} ${y + 100}Q${212 + R.S + Math.sin(t * 3) * 5} ${y + 60} ${200 + R.S * .7} ${y}z`);
+  if (R.xcape) set(R.xcape, `translate(${neck[0]} ${y - 14}) rotate(${T.r + Math.sin(t * 3) * 2 + (move === 'run' ? T.r * 2 : 0)}) scale(${.0052 * R.S + .09} ${.3 - .03 * (K.air || 0)}) translate(-256 -110)`);
+  legs.forEach((l, i) => {
+    const s = i ? 1 : -1, w = .1 * (1 + .3 * m) * (1 + .08 * (l.near || 0)), [fx, fy] = l.foot, f = .086;
+    if (R.pix) {
+      limb(R.ls[i], 'll', l.knee, [fx, fy - 3], w); limb(R.lt[i], 'leg', [l.hip[0] + s, l.hip[1] - 1], [l.knee[0], l.knee[1] + 2], w, 1.04); if (R.pl) limb(R.pl[i], 'pl', l.knee, [fx, fy - 1], w * 1.1);
+      set(R.ft[i], `translate(${fx} ${fy - 3}) rotate(${l.turn}) translate(0 11) scale(${s * f * (move === 'run' ? .8 : .94)} ${f}) translate(-138 -370)`);
+      set(R.fb[i], R.ft[i].getAttribute('transform')); R.fb[i].setAttribute('visibility', l.behind ? 'visible' : 'hidden'); R.ft[i].setAttribute('visibility', l.behind ? 'hidden' : 'visible');   // a foot kicked up behind him goes behind his leg
+    } else { R.lt[i].setAttribute('d', `M${l.hip}L${l.knee}`); R.ls[i].setAttribute('d', `M${l.knee}L${fx} ${fy}`); R.ft[i].setAttribute('d', `M${fx} ${fy + 4}h${s * 8}`); }
+  });
+  arms.forEach((A, i) => {
+    const s = i ? 1 : -1, { a, e, h } = A, big = 1 + .1 * (A.near || 0), to = Math.atan2(h[1] - e[1], h[0] - e[0]);
+    if (R.pix) {
+      const w = .088 * (1 + .35 * m), wrist = 5.4 * (1 + .35 * m), d = Math.hypot(h[0] - e[0], h[1] - e[1]), k = Math.max(0, d - wrist) / (d || 1), turned = `rotate(${to * 180 / Math.PI - 90}) scale(${s * w * big} ${w * big})`;
+      limb(R.au[i], 'au', a, e, .088 * (1 + .5 * m)); if (R.sl) limb(R.slv[i], 'au', a, e, .094 * (1 + .45 * m), 1.05); else if (R.slv) limb(R.slv[i], 'slv', a, e, .066 * (1 + .4 * m), .5);
+      limb(R.af[i], 'fore', e, [e[0] + (h[0] - e[0]) * k, e[1] + (h[1] - e[1]) * k], s * w); set(R.fist[i], `translate(${h}) ${turned} translate(-256 -410)`);
+      if (R.sl) limb(R.sl[i], 'sl', e, h, .102 * (1 + .38 * m), .84);
+      const at = (g, x, y, w) => set(g, `translate(${x} ${y}) rotate(${to * 180 / Math.PI + 90}) scale(${s * w} ${w}) translate(-256 -256)`);
+      if (R.wr) at(R.wr[i], e[0] + (h[0] - e[0]) * .72, e[1] + (h[1] - e[1]) * .72, .024 * (1 + .35 * m)); if (R.gl) at(R.gl[i], ...h, .037 * (1 + .2 * m) * big);
+    } else {
+      const p = q => `${mixn(e[0], h[0], q)} ${mixn(e[1], h[1], q)}`;
+      R.au[i].setAttribute('d', `M${a}L${e}`); R.slv[i].setAttribute('d', `M${a}L${mixn(a[0], e[0], .38)} ${mixn(a[1], e[1], .38)}`); R.af[i].setAttribute('d', `M${e}L${h}`); R.wb[i].setAttribute('d', `M${p(.72)}L${p(.82)}`); R.hd[i].setAttribute('cx', h[0]); R.hd[i].setAttribute('cy', h[1]);
+    }
+  });
+  tools(K, y);
+}
+/* whatever he holds goes where his hands went */
+function tools(K, y) {
+  const m = R.m, hand = K.arms.map(A => A.h), P = 8 + 9 * m, D = R.mid?.childNodes || [], bells = move === 'curl' || move === 'press', set = (e, v) => e.setAttribute('transform', v); let w = '', back = '';
+  if (move !== 'hold') [...D].forEach((e, i) => { e.setAttribute('visibility', bells ? 'visible' : 'hidden'); if (bells) set(e, `translate(${hand[i]}) scale(${(.08 + .022 * m) * (1 + .08 * K.arms[i].near)}) translate(-256 -257)`); });
+  if (bells && !D.length) w = hand.map(([x, z]) => `<path d="M${x - 15} ${z}h30" stroke="${steel}" stroke-width="4"/><rect x="${x - 19}" y="${z - P * .7}" width="9" height="${P * 1.4}" rx="3" fill="${dk}"/><rect x="${x + 10}" y="${z - P * .7}" width="9" height="${P * 1.4}" rx="3" fill="${dk}"/>`).join('');
+  if (move === 'squat' && !R.bar.dataset.p) back = `<path d="M112 0h176" stroke="${steel}" stroke-width="5"/>` + [[118, 1], [282, -1]].map(([x, s]) => [0, 1, 2].filter(j => j <= m * 3).map(j => `<rect x="${x + s * j * 9 - 4}" y="${-24 + j * 3}" width="8" height="${48 - j * 6}" rx="3" fill="${j % 2 ? C.c : dk}"/>`).join('')).join('');
+  if (move === 'punch' && !R.box) w = hand.map(([x, z]) => `<circle cx="${x}" cy="${z}" r="12" fill="#ffd21f"/><path d="M${x - 9} ${z + 6}h12" stroke="#b98a00" stroke-width="3"/>`).join('');
+  if (K.cords) w = hand.map(([x, z], i) => `<path d="M${x} ${z}L${200 + (i ? 24 : -24)} 62" stroke="#d7dbe0" stroke-width="1.4"/><path d="M${x - 8} ${z}h16" stroke="#ffd21f" stroke-width="4.500" stroke-linecap="round"/>`).join('');
+  if (move !== 'hold') R.wt.innerHTML = w;
+  if (R.bar.dataset.p) R.bar.setAttribute('visibility', move === 'squat' ? 'visible' : 'hidden'); else R.bar.innerHTML = back;
+  if (K.bar) { set(R.bar, `translate(${K.bar.x} ${K.bar.y}) rotate(${K.bar.r}) translate(-200 0)`); R.ends?.forEach((e, i) => set(e, `translate(0 ${K.bar.whip}) rotate(${(i ? 1 : -1) * K.bar.whip * 1.2} ${i ? 278 : 122} 0)`)); }
+  R.box?.forEach((e, i) => { e.setAttribute('visibility', move === 'punch' ? 'visible' : 'hidden'); set(e, `translate(${hand[i][0]} ${hand[i][1] - 3}) scale(${i ? -.064 : .064} .064) translate(-256 -270)`); });
+  if (move === 'punch') { const b = $('#swing'); if (b && av.id === 'av') { R.sway = (R.sway || 0) * .93 + K.hit * .55; b.setAttribute('transform', `rotate(${-R.sway} 262 177)`); } }
+  R.props?.forEach(p => set(p.e, p.f(hand, K)));
+}
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const loop = t => { if (!av?.isConnected || av.closest('dialog:not([open])')) { raf = 0; return; } if (!document.hidden) pose(t / 1000); raf = requestAnimationFrame(loop); };
+/* everyone who moves on this page: one athlete in his gym or on the finish screen, or all three on the home screen */
+let cast = [], drawn = 0;
+const loop = t => {
+  const live = av?.isConnected && !av.closest('dialog:not([open])'); cast = cast.filter(x => x.av.isConnected); if (!live && !cast.length) { raf = 0; return; }
+  if (!document.hidden) { if (live) pose(t / 1000); else if (t - drawn > 30) { drawn = t; const old = [C, R, av, move]; for (const x of cast) { ({ C, R, av } = x); move = 'hold'; pose(t / 1000 + x.late); } [C, R, av, move] = old; } }   // three at once run at half speed to save the battery
+  raf = requestAnimationFrame(loop);
+};
 function room() {
   const c = C, M = MOVES.find(m => m[0] === move), flat = e => ['mat', 'turf'].includes(e[0]), wall = e => e[5] < 110, his = gearOf(c.k).filter(e => c.own.includes(e[0])).concat([CASE]), bg = PX['room-' + c.k];
   const spot = e => c.own.includes(e[0]) || (e[9] && !c.own.includes(e[9])) ? '' : `<g data-a="gspot" data-i="${e[0]}" class="spot"><rect x="${e[4] - e[6] / 2}" y="${e[5] - e[7]}" width="${e[6]}" height="${e[7]}" rx="6" fill="#0001" stroke="#fff" stroke-opacity=".42" stroke-width="1.5" stroke-dasharray="5 5"/><path d="M${e[4] - 6} ${e[5] - e[7] / 2}h12M${e[4]} ${e[5] - e[7] / 2 - 6}v12" stroke="#fff" stroke-opacity=".75" stroke-width="2.5"/></g>`;
-  const things = his.filter(e => !flat(e) && !wall(e)).map(e => [e[5], e === CASE ? `<g data-a="gcase" class="spot">${item(e, c)}</g>` : item(e, c)]).concat([[M[4] + 1, `<g transform="translate(${M[3]} ${M[4]}) scale(.62) translate(-200 -290)"><g id="av"></g></g>`]]).sort((a, b) => a[0] - b[0]).map(x => x[1]).join('');
+  const things = his.filter(e => !flat(e) && !wall(e)).map(e => [e[5], e === CASE ? `<g data-a="gcase" class="spot">${item(e, c)}</g>` : e[0] === 'bag' ? `<g id="swing">${item(e, c)}</g>` : item(e, c)]).concat([[M[4] + 1, `<g transform="translate(${M[3]} ${M[4]}) scale(.62) translate(-200 -290)"><g id="av"></g></g>`]]).sort((a, b) => a[0] - b[0]).map(x => x[1]).join('');
   const back = bg ? `<image href="${bg.src}" width="400" height="600" preserveAspectRatio="xMidYMid slice"/>` : `<path d="M0 0h400v122H0z" fill="#4a505c"/><path d="M0 0h400v14H0z" fill="#30343c"/>${Array.from({ length: 6 }, (_, r) => Array.from({ length: 12 }, (_, x) => `<rect x="${x * 38 - (r % 2) * 19 + 1}" y="${15 + r * 18}" width="36" height="16" rx="1.5" fill="#535a67"/>`).join('')).join('')}<path d="M0 108h400v14H0z" fill="${c.c}"/><path d="M0 122h400v478H0z" fill="#6b6f78"/>${Array.from({ length: 12 }, (_, i) => `<path d="M0 ${162 + i * 40}h400" stroke="#62666f" stroke-width="1.5"/>`).join('')}${Array.from({ length: 9 }, (_, i) => `<path d="M${40 + i * 40} 122v478" stroke="#62666f" stroke-width="1.5"/>`).join('')}<path d="M0 122h400v8H0z" fill="#0003"/><path d="M94 300v292M94 432h210M318 196v216M262 412h138" stroke="${c.c}" stroke-width="3" opacity=".7" fill="none"/>`;
   return back + his.filter(flat).map(e => item(e, c)).join('') + his.filter(wall).map(e => item(e, c)).join('') + gearOf(c.k).map(spot).join('') + things;
 }
@@ -742,20 +870,23 @@ function html(k) {
   <div class="shop">${tab === 'gym' ? gearOf(k).filter(e => e[3] === zone).map(gear1).join('') : (l => l.map((e, i) => (slot !== 'extra' && (!i || (l[i - 1][2] <= 60 && e[2] > 60)) ? `<h3 class="grp">${i ? 'Cool stuff' : 'Basics'}</h3>` : '') + wear1(e)).join(''))(WE.filter(e => e[3] === slot).sort((a, b) => a[2] - b[2]))}</div>
   <h2>Visit a brother</h2><div class="chips">${KIDS.filter(x => x !== k).map(x => `<button class="line" id="gv-${x}" data-a="gvisit" data-k="${x}">${PLANS[x].nick}'s gym</button>`).join('')}</div></div></div>`;
 }
-/* a still picture of him for the home screen */
-function still(k) { const old = [C, R, av, move], g = document.createElementNS(NS, 'g'); C = data(k); const need = { lenny: ['hold-bat-wood'], oz: ['hold-football'], pj: ['hold-bat-metal', 'baseball', 'home-plate'] }[k]; move = need.every(n => GP[n]) ? 'hold' : 'curl'; rig(g); if (move === 'hold' && !R.pix) move = 'curl'; pose(.5);
-  if (move === 'hold') {   // each boy with his favorite sport; "right" and "left" are his own
-    const S = R.S, x = 200 - S, y = 160, put1 = (n, t, at = R.mid, w = 512, h = 512) => { const e = document.createElementNS(NS, 'image'); e.setAttribute('href', GP[n].src); e.setAttribute('width', w); e.setAttribute('height', h); e.setAttribute('transform', t); at.append(e); return e; };
-    if (k === 'lenny') put1('hold-bat-wood', `translate(${x + 3} ${y + 24}) rotate(-33) scale(.2) translate(-256 -400)`);
-    else if (k === 'oz') put1('hold-football', `translate(${x - 18} ${y - 19}) rotate(28) scale(.096) translate(-256 -256)`);
-    else { put1('hold-bat-metal', `translate(${x - 19} ${y + 41}) rotate(180) scale(.195) translate(-256 -470)`); put1('baseball', `translate(${200 + S + 26} ${y +2}) scale(.075) translate(-128 -128)`, R.wt, 256, 256); g.firstChild.after(put1('home-plate', 'translate(200 296) scale(.19) translate(-256 -70)', g, 512, 160)); }
-  }
-  const out = g.outerHTML; [C, R, av, move] = old; return `<svg class="me" viewBox="120 58 160 246" aria-hidden="true">${out}</svg>`; }
+/* the athletes on the home screen, each with his favorite sport; "right" and "left" are his own */
+function sporty(k, g) {
+  const need = { lenny: ['hold-bat-wood'], oz: ['hold-football'], pj: ['hold-bat-metal', 'baseball', 'home-plate'] }[k]; C = data(k); g.innerHTML = ''; move = 'hold'; rig(g);
+  if (!R.pix || !need.every(n => GP[n])) { move = 'curl'; pose(.5); return false; }
+  const put1 = (n, f, at = R.mid, w = 512, h = 512) => { const e = document.createElementNS(NS, 'image'); e.setAttribute('href', GP[n].src); e.setAttribute('width', w); e.setAttribute('height', h); at.append(e); return { e, f }; };
+  if (k === 'lenny') R.props = [put1('hold-bat-wood', ([h], K) => `translate(${h[0]} ${h[1]}) rotate(${-33 + K.T.r + K.T.breath}) scale(.2) translate(-256 -400)`)];
+  else if (k === 'oz') R.props = [put1('hold-football', ([h], K) => `translate(${h[0] - 1} ${h[1] - 5}) rotate(${28 + K.T.r * 2}) scale(.096) translate(-256 -256)`)];
+  else { const x = 200 - R.S - 16; R.props = [put1('hold-bat-metal', () => `translate(${x} 201) rotate(180) scale(.195) translate(-256 -470)`), put1('baseball', ([, h], K) => `translate(${h[0] + 1} ${h[1] - 7 - K.ball}) rotate(${K.ball * 9}) scale(.075) translate(-128 -128)`, R.wt, 256, 256)]; const p = put1('home-plate', 0, g, 512, 160).e; p.setAttribute('transform', 'translate(200 296) scale(.19) translate(-256 -70)'); g.firstChild.after(p); }
+  pose(.5); return true;
+}
+function still(k) { const old = [C, R, av, move], g = document.createElementNS(NS, 'g'); sporty(k, g); const out = g.outerHTML; [C, R, av, move] = old; return `<svg class="me" data-k="${k}" viewBox="120 58 160 246" aria-hidden="true">${out}</svg>`; }
+function wake() { cast = []; if (calm.matches) return; const old = [C, R, av, move]; document.querySelectorAll('.me[data-k]').forEach((s, i) => { const g = s.firstChild; if (sporty(s.dataset.k, g)) cast.push({ C, R, av: g, late: i * 1.7 }); }); [C, R, av, move] = old; if (cast.length && !raf) raf = requestAnimationFrame(loop); }
 /* the finish screen: he jumps for joy in his own gym, and anything he just won drops into the case */
 let was = 'curl';
 function cheer(k, el) { if (move !== 'cheer') was = move; C = data(k); move = 'cheer'; rig(el); pose(.25); if (!raf && !calm.matches) raf = requestAnimationFrame(loop); }
 const shelf = (k, fresh) => { const c = data(k); return `<svg class="won" viewBox="0 0 400 372" role="img" aria-label="Trophy case, ${c.won.length} won">${caseArt(c, fresh)}</svg>`; };
-const mount = () => { loadGear(); if (!$('#rm')) return; rig(); look(); if (!raf && !calm.matches) raf = requestAnimationFrame(loop); };
+const mount = () => { loadGear(); if (!$('#rm')) return wake(); rig(); look(); if (!raf && !calm.matches) raf = requestAnimationFrame(loop); };
 const acts = {
   gcase: () => $('#tcase').scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }),
   cup: e => { const k = V.kid, n = +e.i.slice(1), b = /^b\d/.test(e.i), t = b ? { name: n + ' training days in a row', how: 'Finish a workout on every training day. Rest days don\'t break it.', won: kidData(k).badges?.[e.i], on: kidData(k).badges?.[e.i], xp: STREAKS[n][0], bucks: STREAKS[n][1], n: Math.min(streak(k), n), goal: n } : trophies(k).find(x => x.id === e.i);
