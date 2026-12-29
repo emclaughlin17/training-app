@@ -58,7 +58,7 @@ main{padding-block:20px 140px}
 .dayplan{min-width:0}.days{width:100%;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;max-width:760px}.days button{display:grid;align-content:center;gap:1px;padding:6px 4px;min-height:58px;text-align:center;line-height:1.15}.days span{font-size:14px;font-weight:500}.days b{font:700 21px/1 "Barlow Condensed","Arial Narrow",sans-serif}
 .days button{flex:none}.days [aria-pressed=true]{background:var(--c);color:var(--on);box-shadow:none}
 .pic{width:104px;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--soft);display:grid;place-items:center;padding:0}
-.pic img{width:100%;height:100%;object-fit:cover;display:block}.pic svg{width:58%;height:58%}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}.pic svg{width:58%;height:58%}.pic svg.demo{width:100%;height:100%}
 .rx{font-weight:700}.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:5px;background:var(--soft);margin:4px 6px 0 0}
 .tag.pp{background:var(--ink);color:var(--bg)}
 .log{flex:1 1 170px}.log input{min-height:46px}
@@ -217,7 +217,7 @@ const firebaseConfig = {
   messagingSenderId: "918568066537",
   appId: "1:918568066537:web:3d9dd889fbb62d05103f78"
 };
-const BUILD = '0c9a72952b';
+const BUILD = 'e1888969c4';
 const FIREBASE_VERSION = '13.5.1';
 
 /* ---------- DRILLS: name, type, coach's cue. Picture = images/<id>.png ---------- */
@@ -523,6 +523,121 @@ const LEVELS = [['Rookie', 0], ['Grinder', 10], ['Contender', 20], ['Beast', 40]
 const STREAKS = { 3: [25, 100], 6: [50, 200], 9: [75, 300], 12: [100, 400], 18: [150, 600], 24: [200, 800], 30: [250, 1000], 42: [400, 1500] };
 const BADGES = Object.keys(STREAKS).map(Number);
 
+/* ---------- EXERCISE EXAMPLES: the boy himself, seen from the side, doing the exercise with good form ----------
+   Pieces are images/side/*.webp plus his arms, shoes and dumbbell from images/gear/ and images/extras/. Each one is hung between two joints.
+   An exercise is a list of key poses. Between them the joints glide, and the knees and elbows are worked out from where the feet and hands are.
+   Room is 400 x 400, the floor is y = 352, angles are degrees from straight up (body) or straight down (arms), forward is positive. */
+const DEMO = (() => {
+const NS = 'http://www.w3.org/2000/svg', FLOOR = 352, TH = 66, SH = 64, TO = 84, UA = 48, FA = 47, ANK = FLOOR - 18, rad = Math.PI / 180;
+const add = (p, a, l) => [p[0] + Math.sin(a * rad) * l, p[1] - Math.cos(a * rad) * l];       // a point l away at angle a from straight up
+const down = (p, a, l) => [p[0] + Math.sin(a * rad) * l, p[1] + Math.cos(a * rad) * l];
+const mid = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+/* the joint between A and B for two bones; side 1 bends it forward, -1 back. If B is out of reach it comes closer */
+function bend(A, B, a, b, side) {
+  let dx = B[0] - A[0], dy = B[1] - A[1], d = Math.hypot(dx, dy) || 1; const far = a + b - .4; if (d > far) { B = [A[0] + dx * far / d, A[1] + dy * far / d]; dx = B[0] - A[0]; dy = B[1] - A[1]; d = far; }
+  B = [B[0], B[1]]; const c = (a * a + d * d - b * b) / (2 * d), h = Math.sqrt(Math.max(0, a * a - c * c)); return [[A[0] + dx * c / d + side * dy * h / d, A[1] + dy * c / d - side * dx * h / d], B];
+}
+/* key poses. at = seconds, hip = [x, y], lean = body angle, head = head angle, n/f = near and far foot [x, y, shoe angle], an/af = near and far arm [upper arm angle, elbow bend] or hn/hf = hand [x, y] */
+const X = 186, stand = { hip: [X, 206], lean: 3, head: 0, n: [X, ANK, 0], f: [X + 7, ANK - 3, 0] }, sq = { hip: [148, 281], lean: 34, head: 6, n: [X, ANK, 0], f: [X + 7, ANK - 3, 0] };
+const FLAT = 14;                                       // his palm on the floor: how high the wrist is
+const MOVES = {
+  'bodyweight-squat': { end: 3.8, keys: [{ at: 0, ...stand, an: [6, 12], af: [10, 12] }, { at: 1.5, ...sq, an: [84, 6], af: [88, 6] }, { at: 1.9, ...sq, an: [84, 6], af: [88, 6] }, { at: 3, ...stand, an: [6, 12], af: [10, 12] }] },
+  'goblet-squat': { end: 3.8, hold: 'chest', keys: [{ at: 0, ...stand, an: [14, 140], af: [18, 138] }, { at: 1.5, ...sq, an: [40, 122], af: [44, 120] }, { at: 1.9, ...sq, an: [40, 122], af: [44, 120] }, { at: 3, ...stand, an: [14, 140], af: [18, 138] }] },
+  'dumbbell-rdl': { end: 4, hold: 'hands', keys: (() => { const up = { ...stand, an: [2, 8], af: [6, 8] }, low = { hip: [146, 217], lean: 74, head: 52, n: [X, ANK, 0], f: [X + 7, ANK - 3, 0], an: [-7, 4], af: [-3, 4] }; return [{ at: 0, ...up }, { at: 1.7, ...low }, { at: 2, ...low }, { at: 3.2, ...up }]; })() }
+};
+MOVES['push-up'] = { end: 3, flat: 1, line: 1, keys: [{ at: 0, sh: [282, 243], head: 74 }, { at: 1.2, sh: [289, 303], head: 78 }, { at: 1.4, sh: [289, 303], head: 78 }, { at: 2.3, sh: [282, 243], head: 74 }] };
+/* hands on a bench, the easier version PJ does */
+const BN = { x: 246, y: FLOOR - 56 };
+MOVES['push-up-bench'] = { end: 3, flat: 1, line: 1, bench: BN, hand: [270, BN.y - 24], keys: [{ at: 0, sh: [254, 187], head: 56 }, { at: 1.2, sh: [281, 243], head: 66 }, { at: 1.4, sh: [281, 243], head: 66 }, { at: 2.3, sh: [254, 187], head: 56 }] };
+/* box jump: load, fly, land soft, stand tall, step down one foot at a time */
+const B = { x: 222, y: FLOOR - 74, w: 128 }, bt = B.y - 18, bx = 280, G = 128;
+MOVES['box-jump'] = { end: 5, box: B, view: '16 -44 420 420', keys: [
+  { at: 0, hip: [G, 206], lean: 3, head: 0, n: [G, ANK, 0], f: [G + 7, ANK - 3, 0], an: [4, 10], af: [8, 10] },
+  { at: .55, hip: [G - 24, 246], lean: 42, head: 12, n: [G, ANK, 0], f: [G + 7, ANK - 3, 0], an: [-58, 8], af: [-54, 8] },
+  { at: .8, hip: [G + 22, 190], lean: 12, head: 0, n: [G - 2, ANK - 10, 42], f: [G + 5, ANK - 13, 42], an: [120, 24], af: [124, 24] },
+  { at: 1.05, hip: [G + 88, 142], lean: 26, head: 4, n: [G + 92, 246, 12], f: [G + 100, 242, 12], an: [118, 30], af: [122, 30] },
+  { at: 1.28, hip: [bx - 26, 190], lean: 30, head: 6, n: [bx, bt, 0], f: [bx + 7, bt - 3, 0], an: [70, 24], af: [74, 24] },
+  { at: 1.5, hip: [bx - 34, 206], lean: 38, head: 8, n: [bx, bt, 0], f: [bx + 7, bt - 3, 0], an: [44, 34], af: [48, 34] },
+  { at: 2.2, hip: [bx, 132], lean: 3, head: 0, n: [bx, bt, 0], f: [bx + 7, bt - 3, 0], an: [4, 10], af: [8, 10] },
+  { at: 2.7, hip: [bx, 132], lean: 3, head: 0, n: [bx, bt, 0], f: [bx + 7, bt - 3, 0], an: [4, 10], af: [8, 10] },
+  { at: 3.1, hip: [bx - 28, 146], lean: 16, head: 10, n: [bx - 74, bt - 16, 14], f: [bx + 2, bt - 3, 0], an: [14, 20], af: [-6, 20] },
+  { at: 3.6, hip: [bx - 88, 214], lean: 18, head: 8, n: [G + 16, ANK, 0], f: [bx - 16, bt - 3, 14], an: [20, 24], af: [-10, 24] },
+  { at: 4, hip: [G + 28, 212], lean: 9, head: 2, n: [G + 6, ANK, 0], f: [G + 66, 292, 16], an: [10, 16], af: [-6, 16] },
+  { at: 4.4, hip: [G, 206], lean: 3, head: 0, n: [G, ANK, 0], f: [G + 7, ANK - 3, 0], an: [4, 10], af: [8, 10] }] };
+/* sprint: one leg's path under the hip through a full stride, then the other half a stride later. [ankle x, ankle y from the hip, shoe angle] */
+const STRIDE = [[24, 120, -6], [-10, 124, 4], [-52, 110, 46], [-72, 74, 82], [-44, 44, 78], [8, 50, 34], [44, 76, 6], [48, 104, -8]];
+MOVES.sprint = { end: .62, run: 1 };
+const loopAt = (list, u) => { const n = list.length, x = ((u % 1) + 1) % 1 * n, i = Math.floor(x), t = x - i, p = k => list[(i + k + n) % n]; return list[0].map((_, j) => { const [a, b, c, d] = [p(-1)[j], p(0)[j], p(1)[j], p(2)[j]]; return b + .5 * t * (c - a + t * (2 * a - 5 * b + 4 * c - d + t * (3 * (b - c) + d - a))); }); };
+const ease = t => t * t * (3 - 2 * t);
+const mix2 = (a, b, t) => Array.isArray(a) ? a.map((v, i) => v + (b[i] - v) * t) : a + (b - a) * t;
+/* every joint at time t */
+function joints(id, t) {
+  const M = MOVES[id]; let K; t = (t % M.end + M.end) % M.end;
+  if (M.run) {
+    const u = t / M.end, hip = [188, 198 - 6 * Math.abs(Math.sin(2 * Math.PI * (u - .02)))], leg = v => { const p = loopAt(STRIDE, v); return [hip[0] + p[0], Math.min(ANK, hip[1] + p[1] + 4), p[2]]; }, arm = v => [-12 + 52 * Math.cos(2 * Math.PI * (v + .5)), 92 + 12 * Math.cos(2 * Math.PI * (v + .5))];
+    K = { hip, lean: 13, head: 3, n: leg(u), f: leg(u + .5), an: arm(u), af: arm(u + .5) };
+  } else {
+    let i = M.keys.findLastIndex(k => k.at <= t); const a = M.keys[i], b = M.keys[i + 1] || { ...M.keys[0], at: M.end }, w = b.at > a.at ? (t - a.at) / (b.at - a.at) : 0, e = M.box ? smooth(M, i, w) : null; K = {};
+    for (const k in a) if (k !== 'at') K[k] = e ? e(k) : mix2(a[k], b[k], ease(w));
+  }
+  if (M.line) {                                       // push-up: heels, hips and shoulders stay in one line, the toes don't move
+    const toe = [76, FLOOR], s = K.sh, foot = [toe[0] + 3, FLOOR - 40], k = (TH + SH) / (TH + SH + TO); K.hip = mid(foot, s, k); K.hip[1] -= 2; K.lean = Math.atan2(s[0] - K.hip[0], K.hip[1] - s[1]) / rad; K.n = [...foot, 74]; K.f = [foot[0] + 5, foot[1] - 2, 74];
+    const H = M.hand || [286, FLOOR - 24]; K.hn = H; K.hf = [H[0] + 7, H[1] - 3];
+  }
+  const J = { hip: K.hip, lean: K.lean, head: K.head }; J.sh = K.sh || add(K.hip, K.lean, TO); J.neck = add(J.sh, K.lean, 9);
+  for (const [s, o] of [['n', 0], ['f', 1]]) {
+    const hp = [K.hip[0] + o * 3, K.hip[1] - o], [kn, an] = bend(hp, K[s], TH, SH, 1), S = [J.sh[0] + o * 4, J.sh[1] + o]; let el, h;
+    if (K['h' + s]) { const w = K['h' + s], d = Math.hypot(w[0] - S[0], w[1] - S[1]); [el, h] = bend(S, w, UA - 15 * Math.max(0, 1 - d / (UA + FA - 9)), FA - 9, -1); }   // his elbows also swing out toward us, so the upper arm looks shorter
+    else { const [u, f] = K['a' + s]; el = down(S, u, UA); h = down(el, u + f, FA); }
+    J[s] = { hip: hp, knee: kn, ankle: an, toe: K[s][2], sh: S, el, h };
+  }
+  return J;
+}
+/* a smooth path through many poses, for the box jump; feet that stand still stay still */
+const smooth = (M, i, w) => k => { const Q = M.keys, n = Q.length, tm = j => Q[(j + n) % n].at + Math.floor(j / n) * M.end, v = j => Q[(j + n) % n][k], one = (a, b, c, d) => { const h = tm(i + 1) - tm(i), m = (p, q, r, x, y) => (q - p) * (r - q) <= 0 ? 0 : (r - p) / (y - x), s0 = m(a, b, c, tm(i - 1), tm(i + 1)) * h, s1 = m(b, c, d, tm(i), tm(i + 2)) * h, t2 = w * w, t3 = t2 * w; return (2 * t3 - 3 * t2 + 1) * b + (t3 - 2 * t2 + w) * s0 + (3 * t2 - 2 * t3) * c + (t3 - t2) * s1; }; const [a, b, c, d] = [v(i - 1), v(i), v(i + 1), v(i + 2)]; return Array.isArray(b) ? b.map((_, j) => one(a[j], b[j], c[j], d[j])) : one(a, b, c, d); };
+
+/* pieces: [picture, start joint, end joint in the picture, width scale] */
+const P = { thigh: ['side-knee-thigh', [264, 92], [264, 440], .19], short: ['side-thigh-shorts', [256, 92], [256, 440], .19], shin: ['side-leg-lower', [266, 86], [258, 448], .178], ua: ['part-arm-upper', [256, 88], [256, 432], .15], slv: ['part-sleeve-short', [256, 116], [256, 430], .118], fa: ['part-arm-lower', [256, 92], [256, 408], .15], tee: ['side-top-tee', [256, 455], [256, 122], .195], hips: ['side-hips', [256, 300], [256, 66], .118] };
+const NAMES = ['side-head-lenny', 'side-head-oz', 'side-head-pj', 'side-top-tee', 'side-hips', 'side-thigh-shorts', 'side-knee-thigh', 'side-leg-lower', 'side-hand-flat', 'side-box', 'side-bench'];
+function hang(el, [, a, b, w], A, Z) {
+  const L = Math.hypot(Z[0] - A[0], Z[1] - A[1]), l = Math.hypot(b[0] - a[0], b[1] - a[1]), r = Math.atan2(Z[1] - A[1], Z[0] - A[0]) / rad, r0 = Math.atan2(b[1] - a[1], b[0] - a[0]) / rad;
+  el.setAttribute('transform', `translate(${A[0].toFixed(2)} ${A[1].toFixed(2)}) rotate(${r.toFixed(2)}) scale(${(L / l).toFixed(4)} ${w}) rotate(${-r0}) translate(${-a[0]} ${-a[1]})`);
+}
+/* builds him inside an svg: src(name, tint) gives a picture's address; col = shirt and shorts colors */
+let uid = 0;
+function build(svg, id, k, src, col) {
+  const M = MOVES[id], n = ++uid; svg.setAttribute('viewBox', M.view || (M.line ? '20 40 360 360' : '25 20 350 350')); svg.innerHTML = '';
+  const G = (a = {}, to = svg) => { const e = document.createElementNS(NS, 'g'); for (const i in a) e.setAttribute(i, a[i]); to.append(e); return e; };
+  const im = (name, to, tint, clip) => { const e = document.createElementNS(NS, 'image'); e.setAttribute('href', src(name, tint)); e.setAttribute('width', 512); e.setAttribute('height', 512); if (clip) e.setAttribute('clip-path', `url(#${clip})`); to.append(e); return e; };
+  const defs = document.createElementNS(NS, 'defs'); defs.innerHTML = `<clipPath id="dw${n}"><path d="M0 0H512V352H0z"/></clipPath><clipPath id="kn${n}"><path d="M0 250H512V512H0z"/></clipPath><clipPath id="te${n}"><path d="M120 512V190Q124 96 262 44H330Q384 96 386 190V512z"/></clipPath>`; svg.append(defs);
+  const back = G(); back.innerHTML = `<rect x="-200" y="${FLOOR}" width="800" height="200" fill="#000" opacity=".07"/>`;
+  const R = { M, shade: null, marks: [] }; const sh = document.createElementNS(NS, 'ellipse'); sh.setAttribute('fill', '#000'); sh.setAttribute('opacity', '.16'); back.append(sh); R.shade = sh;
+  if (M.run) for (let i = 0; i < 4; i++) { const m = document.createElementNS(NS, 'rect'); m.setAttribute('width', 46); m.setAttribute('height', 4); m.setAttribute('rx', 2); m.setAttribute('fill', '#0003'); m.setAttribute('y', FLOOR + 14 + i % 2 * 12); back.append(m); R.marks.push(m); }
+  const dark = 'filter:brightness(.76)', arm = to => { const o = { ua: im(P.ua[0], to), fa: im(P.fa[0], to, 0, M.flat ? 'dw' + n : 0) }; if (M.flat) o.hand = im('side-hand-flat', to); o.slv = im(P.slv[0], to, col.top); return o; }, leg = to => ({ shin: im(P.shin[0], to), shoe: im(col.shoe[0], to, col.shoe[1]), thigh: im(P.thigh[0], to, 0, 'kn' + n), short: im(P.short[0], to, col.leg) });
+  const fa = G({ style: dark }), fl = G({ style: dark });
+  if (M.box) { const b = im('side-box', svg), s = M.box; b.setAttribute('transform', `translate(${s.x} ${s.y}) scale(${s.w / 436} ${(FLOOR - s.y) / 345}) translate(-38 -84)`); svg.insertBefore(b, fa); }
+  if (M.bench) { const b = im('side-bench', svg); b.setAttribute('transform', `translate(${M.bench.x} ${M.bench.y}) scale(.24) translate(-38 -140)`); svg.insertBefore(b, fa); }
+  R.fwt = M.hold === 'hands' ? im('hold-dumbbell', fa) : null; R.f = { ...arm(fa), ...leg(fl) };
+  const body = G(); R.hips = im(P.hips[0], body, col.leg); const near = G(); R.tee = im(P.tee[0], near, col.top, 'te' + n); R.head = im('side-head-' + k, near);
+  const nl = G(); svg.insertBefore(nl, near); const top = G(); R.wt = M.hold ? im('hold-dumbbell', top) : null; R.n = { ...leg(nl), ...arm(top) }; R.k = k; return R;
+}
+function draw(R, id, t) {
+  const J = joints(id, t), M = R.M;
+  for (const s of ['f', 'n']) {
+    const j = J[s], r = R[s]; hang(r.thigh, P.thigh, j.hip, j.knee); hang(r.short, P.short, j.hip, mid(j.hip, j.knee, .74)); hang(r.shin, P.shin, j.knee, j.ankle);
+    r.shoe.setAttribute('transform', `translate(${j.ankle}) rotate(${j.toe}) scale(.126) translate(-150 -228)`);
+    hang(r.ua, P.ua, j.sh, j.el); hang(r.slv, P.slv, j.sh, mid(j.sh, j.el, .62)); hang(r.fa, M.flat ? ['', [256, 92], [256, 340], .15] : P.fa, j.el, j.h);
+    if (r.hand) r.hand.setAttribute('transform', `translate(${j.h}) scale(.094) translate(-72 -128)`);
+  }
+  const hipTop = add(J.hip, J.lean, 26); hang(R.hips, P.hips, J.hip, hipTop); hang(R.tee, P.tee, add(J.hip, J.lean, 8), J.sh);
+  const nk = R.k === 'lenny' ? [268, 462] : [262, 462], c = add(J.neck, J.lean + 90, 4); R.head.setAttribute('transform', `translate(${c}) rotate(${J.head}) scale(.19) translate(${-nk[0]} ${-nk[1]})`);
+  if (R.wt) { if (M.hold === 'chest') { const h = J.n.h; R.wt.setAttribute('transform', `translate(${h[0] + 3} ${h[1] + 4}) rotate(${90 + J.lean * .5}) scale(.13) translate(-256 -256)`); } else for (const [e, s] of [[R.wt, 'n'], [R.fwt, 'f']]) e.setAttribute('transform', `translate(${J[s].h}) rotate(${J.lean * .06}) scale(.12) translate(-256 -256)`); }
+  const lift = M.box ? 0 : 1, x = M.line ? 182 : (J.n.ankle[0] + J.f.ankle[0]) / 2 + 8; R.shade.setAttribute('cx', M.line ? 182 : M.box ? J.hip[0] : x); R.shade.setAttribute('cy', M.box && J.hip[0] > 212 ? -99 : FLOOR + 3); R.shade.setAttribute('rx', M.line ? 130 : 50); R.shade.setAttribute('ry', 6);
+  R.marks.forEach((m, i) => m.setAttribute('x', 440 - ((t / M.end * 230 + i * 130) % 520)));
+}
+return { MOVES, NAMES, build, draw, joints };
+})();
+
 /* ---------- HOME GYM: bucks, shop, and an athlete who grows with finished workouts ----------
    Saved under kids/<boy>/gym: own/<item> and wear/<item> hold the price he paid, on/<slot> is what he is wearing.
    Bucks are worked out from finished workouts each time, so nothing extra has to sync. */
@@ -676,12 +791,12 @@ const CUT={blackcap:'cap',navycap:'cap',graycap:'cap',redcap:'cap',blackbeanie:'
 function gear(id,x){id=CUT[id]||id;return id==='band'||id==='teamband'?L('M-20-41q20-7 40 0',x,5):id==='cap'||id==='whitecap'?`<path d="M-22-40q2-24 22-24t22 24z" fill="${x}"/><path d="M-24-41q24-8 48 0l-2 7q-22-9-44 0z" fill="${mix(x,-.3)}"/>`:id==='back'?`<path d="M-22-38q2-26 22-26t22 26q-22-9-44 0z" fill="${x}"/><path d="M-9-44q9-7 18 0" fill="none" stroke="#fff8" stroke-width="2.500"/>`:id==='beanie'||id==='teambeanie'?`<path d="M-22-39q0-28 22-28t22 28z" fill="${x}"/><rect x="-23" y="-45" width="46" height="9" rx="4" fill="${mix(x,.25)}"/>`:id==='crown'?`<path d="M-19-44-22-68l11 11L0-71l11 14 11-11-3 24z" fill="${x}"/><circle cy="-52" r="3" fill="#c4122d"/>`:id==='shades'?`<rect x="-16" y="-36" width="14" height="9" rx="3" fill="${x}"/><rect x="2" y="-36" width="14" height="9" rx="3" fill="${x}"/>`+L('M-20-33H20',x,2):id==='helmet'?`<path d="M-24-34q-1-32 24-32t24 30l1 12h-8l-2-14q-19-7-39 4z" fill="${x}"/><path d="M-22-40q22-10 48 1l-1 6q-23-9-47 0z" fill="${mix(x,-.3)}"/><path d="M-8-62q10-4 18 2" fill="none" stroke="#fff8" stroke-width="3"/>`:id==='bucket'?`<path d="M-17-43q1-22 17-22t17 22z" fill="${x}"/><path d="M-18-46h36l9 11q-27-8-54 0z" fill="${mix(x,-.25)}"/>`:id==='cowboy'?`<path d="M-16-44q0-26 9-24l7 4 7-4q9-2 9 24z" fill="${x}"/><path d="M-34-49q34 14 68 0-6 14-34 14t-34-14z" fill="${mix(x,-.25)}"/>`:id==='viking'?`<path d="M-20-48q-16-2-15-20 6 9 17 10zM20-48q16-2 15-20-6 9-17 10z" fill="#f4f2ee"/><path d="M-22-39q0-27 22-27t22 27z" fill="${x}"/><rect x="-23" y="-45" width="46" height="8" rx="3" fill="#b98a00"/><path d="M-3-66h6v24h-6z" fill="#b98a00"/>`:id==='phones'?L('M-22-32q0-32 22-32t22 32','#222',5)+`<rect x="-27" y="-39" width="9" height="17" rx="4" fill="${x}"/><rect x="18" y="-39" width="9" height="17" rx="4" fill="${x}"/>`:id==='eyeblack'?L('M-12-25h9M4-25h9','#111',4):''}
 /* Pictures by ChatGPT. The athlete is built from images/gear/<piece>.webp, one piece each, placed on the same joints as the drawn athlete.
    Light gray pieces are colored here once and kept. Anything without a picture yet keeps its drawing. images/extras/ holds the trophies and what he holds, images/home/ the home cards. */
-const GP = {}, TINT = {}; let gearing = 0;
+const GP = {}, TINT = {}; let gearing = 0, geared = 0;
 const GEAR = ['face-lenny', 'face-oz', 'face-pj', ...['arm-upper', 'arm-lower', 'leg-lower', 'sleeve-short', 'sleeve-upper', 'sleeve-lower', 'short-leg', 'pants-upper', 'pants-lower'].map(n => 'part-' + n),
   ...['tee', 'long', 'sweat', 'hood', 'tank', 'raglan', 'stripe', 'camo', 'star', 'bolt', 'dye', 'flame', 'jersey'].map(n => 'top-' + n), ...['shorts', 'sweats', 'khakis', 'jeans', 'ballpants'].map(n => 'leg-' + n),
   ...['trainers', 'sneakers', 'boots', 'lifters', 'runners', 'cleats', 'hightops'].map(n => 'feet-' + n), ...['cap', 'back', 'beanie', 'band', 'bucket', 'helmet', 'cowboy', 'viking', 'crown'].map(n => 'head-' + n),
   ...['belt', 'cape', 'chain', 'cross', 'gloves', 'medal', 'phones', 'shades', 'wrist'].map(n => 'extra-' + n)].map(n => 'gear/' + n)
-  .concat(['case', 'case-small', 'coin', 'eyeblack', 'medal-bronze', 'medal-silver', 'medal-gold', 'hold-dumbbell', 'hold-bar', 'hold-plate', 'hold-glove', ...['first', 'week', 'round', 'road', 'pr', 'clean', 'mob', 'speed', 'bros', 'month', 'pr20', 'season', 'owner', 'prac', 'hike'].map(n => 'trophy-' + n)].map(n => 'extras/' + n), ['scene-lenny', 'scene-oz', 'scene-pj', 'clouds', 'glow', 'net', 'baseball', 'home-plate', 'hold-bat-wood', 'hold-bat-metal', 'hold-football'].map(n => 'home/' + n));
+  .concat(['case', 'case-small', 'coin', 'eyeblack', 'medal-bronze', 'medal-silver', 'medal-gold', 'hold-dumbbell', 'hold-bar', 'hold-plate', 'hold-glove', ...['first', 'week', 'round', 'road', 'pr', 'clean', 'mob', 'speed', 'bros', 'month', 'pr20', 'season', 'owner', 'prac', 'hike'].map(n => 'trophy-' + n)].map(n => 'extras/' + n), ['scene-lenny', 'scene-oz', 'scene-pj', 'clouds', 'glow', 'net', 'baseball', 'home-plate', 'hold-bat-wood', 'hold-bat-metal', 'hold-football'].map(n => 'home/' + n), DEMO.NAMES.map(n => 'side/' + n));
 /* the picture for a piece of clothing, and the color to give it (0 = it has its own colors) */
 const LOOKS = { crew: 'sweat', hood: 'hood', tank: 'tank', raglan: 'raglan', num: 'jersey' }, SHOE = { boots: 'boots', red: 'lifters', blueshoe: 'runners', neon: 'runners', orange: 'cleats', teamshoe: 'hightops', goldshoe: 'hightops', redshoe: 'sneakers', greenshoe: 'sneakers' };
 const HATS = { back: 'back', band: 'band', teamband: 'band', beanie: 'beanie', teambeanie: 'beanie', blackbeanie: 'beanie', navybeanie: 'beanie', bucket: 'bucket', helmet: 'helmet', cowboy: 'cowboy', viking: 'viking', crown: 'crown' };
@@ -693,7 +808,7 @@ function look1([id, , , s, x, p], c) {
   if (s === 'head') return ['head-' + (HATS[id] || 'cap'), ['back', 'bucket', 'cowboy', 'viking', 'crown'].includes(id) ? 0 : t];
   return ['extra-' + (id === 'chain' && c.cross ? 'cross' : id), ['wrist', 'gloves', 'phones', 'cape', 'medal'].includes(id) ? c.c : 0];
 }
-async function loadGear() { if (gearing) return; gearing = 1; await Promise.all(GEAR.map(n => new Promise(done => { const i = new Image(); i.onload = () => { GP[n.split('/')[1]] = i; done(); }; i.onerror = done; i.src = `images/${n}.webp`; }))); if (GP['part-arm-lower']) render(true); }
+async function loadGear() { if (gearing) return; gearing = 1; await Promise.all(GEAR.map(n => new Promise(done => { const i = new Image(); i.onload = () => { GP[n.split('/')[1]] = i; done(); }; i.onerror = done; i.src = `images/${n}.webp`; }))); geared = 1; render(true); }
 let redo = 0;
 function piece(n, c) {                            // the address of a piece, colored if asked; empty until it is ready
   if (!GP[n]) return ''; if (!c) return GP[n].src; const key = n + c; if (key in TINT) return TINT[key]; TINT[key] = '';
@@ -925,7 +1040,20 @@ function wake() { cast = []; if (calm.matches) return; const old = [C, R, av, mo
 let was = 'curl';
 function cheer(k, el) { if (move !== 'cheer') was = move; C = data(k); move = 'cheer'; rig(el); pose(.25); if (!raf && !calm.matches) raf = requestAnimationFrame(loop); }
 const shelf = (k, fresh) => { const c = data(k); return `<svg class="won" viewBox="0 0 400 372" role="img" aria-label="Trophy case, ${c.won.length} won">${caseArt(c, fresh)}</svg>`; };
-const mount = () => { loadGear(); if (!$('#rm')) return wake(); rig(); look(); if (!raf && !calm.matches) raf = requestAnimationFrame(loop); };
+/* the exercise examples: the boy himself, from the side, in his own shirt, shorts and shoes. DEMO (demo.js) knows the moves.
+   demo() gives the empty frame, or '' when the move or a picture is missing and the old picture should show instead. */
+let demos = [], demoRaf = 0; const seen = new IntersectionObserver(es => es.forEach(e => { e.target.see = e.isIntersecting; }));
+const demo = (k, id, name) => !DEMO.MOVES[id] || !PLANS[k] || (geared && ![...DEMO.NAMES, 'part-arm-upper', 'part-arm-lower', 'part-sleeve-short', 'hold-dumbbell'].every(n => GP[n])) ? '' : `<svg class="demo" data-demo="${id}" data-k="${k}" viewBox="0 0 400 400" role="img" aria-label="${name}"></svg>`;
+function moveDemos() {
+  if (geared) for (const g of document.querySelectorAll('.demo:empty')) {
+    const c = data(g.dataset.k), it = s => WE.find(w => w[0] === c.on[s]), P = it('leg'), top = col(c, it('top')[4]), leg = { khakis: '#c9ab78', jeans: '#4f79ad', ballpants: '#f4f2ee' }[P[0]] || col(c, P[4]), shoe = look1(it('feet'), c), id = g.dataset.demo;
+    if (![piece('side-top-tee', top), piece('part-sleeve-short', top), piece('side-hips', leg), piece('side-thigh-shorts', leg), piece(...shoe)].every(Boolean)) continue;   // still being colored: render() comes back here
+    g.r = DEMO.build(g, id, c.k, piece, { top, leg, shoe }); g.see = true; DEMO.draw(g.r, id, calm.matches ? DEMO.MOVES[id].end * .4 : performance.now() / 1000 % DEMO.MOVES[id].end); seen.observe(g); demos.push(g);
+  }
+  demos = demos.filter(g => g.isConnected || (seen.unobserve(g), false)); if (demos.length && !demoRaf && !calm.matches) demoRaf = requestAnimationFrame(demoLoop);
+}
+function demoLoop(t) { demoRaf = 0; demos = demos.filter(g => g.isConnected || (seen.unobserve(g), false)); for (const g of demos) if (g.see) DEMO.draw(g.r, g.dataset.demo, t / 1000 % DEMO.MOVES[g.dataset.demo].end); if (demos.length) demoRaf = requestAnimationFrame(demoLoop); }
+const mount = () => { loadGear(); moveDemos(); if (!$('#rm')) return wake(); rig(); look(); if (!raf && !calm.matches) raf = requestAnimationFrame(loop); };
 const acts = {
   gcase: () => $('#tcase').scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }),
   cup: e => { const k = V.kid, n = +e.i.slice(1), b = /^b\d/.test(e.i), t = b ? { name: n + ' training days in a row', how: 'Finish a workout on every training day. Rest days don\'t break it.', won: kidData(k).badges?.[e.i], on: kidData(k).badges?.[e.i], xp: STREAKS[n][0], bucks: STREAKS[n][1], n: Math.min(streak(k), n), goal: n } : trophies(k).find(x => x.id === e.i);
@@ -948,7 +1076,7 @@ const scene = k => {
   return `<span class="scene" style="background-image:url(images/home/scene-${k}.webp)"></span><svg class="air" viewBox="0 0 1400 1400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="drift">${I('clouds', 0, 245, 1400, 250)}${I('clouds', 1400, 245, 1400, 250)}</g>${
     k === 'lenny' ? glow(808, '') + glow(1232, 'g2') + `<g class="fly"><g class="spin">${I('baseball', -32, -32, 64, 64)}</g></g>` : k === 'oz' ? glow(1232, '') + `<g class="fly fb"><g class="spin">${I('hold-football', -56, -56, 112, 112)}</g></g>` : `<g class="mesh">${I('net', 0, 283, 1400, 520)}</g>`}</svg>`;
 };
-return { PAY, html, still, scene, cheer, shelf, mount, acts, earned, info: { EQ, WE, gearOf } };
+return { PAY, demo, moveDemos, html, still, scene, cheer, shelf, mount, acts, earned, info: { EQ, WE, gearOf } };
 })();
 
 /* ---------- HELPERS ---------- */
@@ -1437,7 +1565,8 @@ const thick = d => `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" s
 const LOOP = thick('<path d="M8 22a16 16 0 0 1 28-9l4 4M40 7v10H30M40 26a16 16 0 0 1-28 9l-4-4M8 41V31h10"/>'), DOWN = thick('<path d="M24 6v34M12 29l12 12 12-12"/>'), CLOCK = thick('<circle cx="24" cy="27" r="16"/><path d="M24 18v9l6 4M18 5h12"/>');
 const clockText = s => s > 59 ? Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') : s + ' sec';
 const timed = x => { const m = /^(.*), (\d+) (sec|min)$/.exec(x); return m ? [m[1], m[2] * (m[3] === 'min' ? 60 : 1)] : [x]; };   // 'High knees, 30 sec' gets a 30-second timer
-const photo = x => { const d = x.img ? { id: x.img, name: DRILLS[x.img][0], cat: DRILLS[x.img][1] } : x; return `<button class="pic" id="pic-${d.id}" data-a="look" data-d="${d.id}" data-n="${esc(d.name)}" aria-label="See ${esc(d.name)} bigger">${pic(d)}</button>`; };
+const moveOf = d => d.id === 'push-up' && /bench/i.test(d.load || '') ? 'push-up-bench' : d.id;   // PJ's easier version has its own example
+const photo = x => { const d = x.img ? { id: x.img, name: DRILLS[x.img][0], cat: DRILLS[x.img][1] } : x; return `<button class="pic" id="pic-${d.id}" data-a="look" data-d="${d.id}" data-n="${esc(d.name)}" data-m="${moveOf(d)}" aria-label="See ${esc(d.name)} bigger">${GYM.demo(V.kid, moveOf(d), esc(d.name)) || pic(d)}</button>`; };
 function body(k, D, list, s, each) {
   const ps = parts(k, D, list), off = s?.fin || !can(k) ? 'disabled' : '', fin = p => p.ex.every(d => s?.done?.[d.id]);
   return `<ol class="plan">${ps.map((p, i) => `<li class="${fin(p) ? 'ok' : ''}"><i>${i + 1}</i><b>${esc(p.t)}</b><span>${fin(p) ? 'Done' : `${p.sum}, ${p.ex.length * each} XP`}</span></li>`).join('')}</ol>${ps.map((p, i) => PART[p.type](p, k, s, off, i)).join('')}`;
@@ -1870,7 +1999,7 @@ const A = {
   teaminfo: () => { const t = team(), k = PLANS[role] ? role : V.voter, said = KIDS.filter(x => t.votes[x]).map(x => `${PLANS[x].nick}: ${esc(t.votes[x])}`).join('<br>'); pop(`<h2>Team goals</h2><h3>Team week: ${Math.min(t.week, TEAM.need)} of ${TEAM.need}</h3><p>Finish ${TEAM.need} workouts between the three of you, Monday to Sunday. You each get ${TEAM.bucks} Builder Bucks.</p><h3 style="margin-top:16px">Brothers' challenge: ${t.n} of ${t.goal}</h3><p>${!t.done ? `Finish ${t.goal} workouts together, then vote for a family reward: ${esc(t.menu.join(', '))}.` : t.prize ? `You did it together! You all earned ${esc(t.prize)}. A parent starts the next one.` : t.split ? 'You did it together! You each picked something different, so a parent breaks the tie. You can still change your vote.' : 'You did it together! Now vote. The most votes wins.'}</p>${t.extra ? `<p>${plural(t.extra, 'extra workout')} already ${t.extra === 1 ? 'counts' : 'count'} toward the next reward.</p>` : ''}${t.done && !t.prize ? (k ? `${PLANS[role] ? '' : `<p><b>${PLANS[k].nick} is voting</b></p>`}<div class="chips votes">${t.menu.map((r, i) => `<button class="line" id="vt-${i}" data-a="vote" data-i="${i}" aria-pressed="${t.votes[k] === r}">${esc(r)}</button>`).join('')}</div>` : `<p><b>Who is voting?</b></p><div class="chips votes">${KIDS.map(x => `<button class="line" id="vk-${x}" data-a="voter" data-k="${x}">${PLANS[x].nick}</button>`).join('')}</div>`) : ''}${t.done && said ? `<p>${said}</p>` : ''}<p class="mut">Each of you counts for up to ${TEAM.cap} workouts a week.</p>`); },
   nextteam: () => armed('nextteam', () => { const t = settings().team; if (!team().done) return render(); put('settings/team', { ...t, used: t.used + t.goal }); toast('The next challenge has started'); }),
   clear: () => armed('clear', () => { stopTimer(); put(sPath(V.kid), null); }),
-  look: e => { const d = { id: e.d, name: e.n, cat: DRILLS[e.d][1] }; pop(`<h2>${esc(e.n)}</h2><div class="pic">${pic(d)}</div><p style="font-size:18px">${esc(DRILLS[e.d][2])}</p>`); },
+  look: e => { const d = { id: e.d, name: e.n, cat: DRILLS[e.d][1] }; pop(`<h2>${esc(e.n)}</h2><div class="pic">${GYM.demo(V.kid, e.m, esc(e.n)) || pic(d)}</div><p style="font-size:18px">${esc(DRILLS[e.d][2])}</p>`); GYM.moveDemos(); },
   closepop: () => $('#pop').close(), seegym: () => { $('#pop').close(); go(V.kid, { tab: 'gym' }); },
   cash: e => { V.cash += +e.v; render(); },
   conv: e => { V.conv += +e.v; render(); },
