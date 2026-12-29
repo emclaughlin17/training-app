@@ -58,7 +58,7 @@ main{padding-block:20px 140px}
 .dayplan{min-width:0}.days{width:100%;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;max-width:760px}.days button{display:grid;align-content:center;gap:1px;padding:6px 4px;min-height:58px;text-align:center;line-height:1.15}.days span{font-size:14px;font-weight:500}.days b{font:700 21px/1 "Barlow Condensed","Arial Narrow",sans-serif}
 .days button{flex:none}.days [aria-pressed=true]{background:var(--c);color:var(--on);box-shadow:none}
 .pic{width:104px;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--soft);display:grid;place-items:center;padding:0}
-.pic img{width:100%;height:100%;object-fit:cover;display:block}.pic svg{width:58%;height:58%}.pic svg.demo{width:100%;height:100%}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}.pic svg{width:58%;height:58%}.pic svg.demo{width:100%;height:100%}.demo text{font:700 24px 'Barlow Condensed',sans-serif;fill:#2a2d33}button.pic .demo text{display:none}
 .rx{font-weight:700}.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:5px;background:var(--soft);margin:4px 6px 0 0}
 .tag.pp{background:var(--ink);color:var(--bg)}
 .log{flex:1 1 170px}.log input{min-height:46px}
@@ -217,7 +217,7 @@ const firebaseConfig = {
   messagingSenderId: "918568066537",
   appId: "1:918568066537:web:3d9dd889fbb62d05103f78"
 };
-const BUILD = 'e1888969c4';
+const BUILD = 'e210f4bb41';
 const FIREBASE_VERSION = '13.5.1';
 
 /* ---------- DRILLS: name, type, coach's cue. Picture = images/<id>.png ---------- */
@@ -567,34 +567,129 @@ MOVES['box-jump'] = { end: 5, box: B, view: '16 -44 420 420', keys: [
 /* sprint: one leg's path under the hip through a full stride, then the other half a stride later. [ankle x, ankle y from the hip, shoe angle] */
 const STRIDE = [[24, 120, -6], [-10, 124, 4], [-52, 110, 46], [-72, 74, 82], [-44, 44, 78], [8, 50, 34], [44, 76, 6], [48, 104, -8]];
 MOVES.sprint = { end: .62, run: 1 };
+
+/* ---- more exercises. Poses: lying on his back = head left, feet right, lean -90. sh pinned (pin: 1) = shoulders stay put and the hips lift.
+   cut = the last pose holds and it starts over, sm = smooth path, lin = even speed, elb = which way the elbows bend ---- */
+const K = (at, hip, lean, head, n, f, an, af, o) => ({ at, hip, lean, head, n, f, an, af: af || [an[0] + 4, an[1]], ...o }), F = (x, y = 0, a = 0) => [x, ANK - y, a], LOW = 330;
+const hold2 = (a, b, up, stay, dn, rest) => { const T = [0, up, up + stay, up + stay + dn]; return { end: T[3] + rest, keys: [{ ...a, at: T[0] }, { ...b, at: T[1] }, { ...b, at: T[2] }, { ...a, at: T[3] }] }; };
+const both = (a, b) => ({ n: a, f: [a[0] + 7, a[1] - 3, a[2]], ...b }), hang2 = { an: [2, 6], af: [6, 6] }, WIDE = '-14 34 370 370';
+/* strength */
+{ const top = { hip: [178, 220], lean: 4, head: 0, n: F(232), f: F(118, 8, 44), an: [4, 14], af: [8, 14] }, low = { ...top, hip: [176, 280], f: F(116, 6, 48) }; MOVES['split-squat'] = hold2(top, low, 1.4, .2, 1, .5);
+  const t2 = { ...top, ...hang2, hip: [184, 222], f: [104, 279, 84] }, l2 = { ...t2, hip: [172, 276], lean: 9 }; MOVES['split-squat-raised'] = { ...hold2(t2, l2, 1.5, .2, 1, .5), hold: 'hands', bench: { x: 34, y: 296, w: 96 } }; }
+{ const s = { hip: [X, 206], lean: 3, head: 0, n: F(X), f: F(X + 7, 3), an: [4, 10], af: [8, 10] }, half = (a, b) => { const o = a === 'n' ? 0 : 7, back = { hip: [X - 34, 280], lean: 7, [a]: F(X - 92, 6, 48), [b]: F(X + 7 - o, 3 - o * 3 / 7) }; return [{ ...s }, { ...s, hip: [X - 14, 226], [a]: F(X - 50, 24, 26) }, { ...s, ...back }, { ...s, ...back }, { ...s, hip: [X - 14, 226], [a]: F(X - 46, 20, 20) }]; };
+  const T = [0, .5, 1.1, 1.3, 1.8]; const k = [...half('f', 'n').map((q, i) => ({ ...q, at: T[i] })), ...half('n', 'f').map((q, i) => ({ ...q, at: 2.4 + T[i] }))]; MOVES['reverse-lunge'] = { end: 4.8, sm: 1, keys: k }; MOVES['reverse-lunge-db'] = { end: 4.8, sm: 1, hold: 'hands', keys: k.map(q => ({ ...q, ...hang2 })) }; }
+MOVES['calf-raise'] = { ...hold2({ hip: [X, 206], lean: 2, head: 0, n: F(X), f: F(X - 40, 38, 36), ...hang2 }, { hip: [X + 6, 188], lean: 2, head: 0, n: [X + 4, ANK - 19, 32], f: F(X - 34, 56, 36), ...hang2 }, .9, 1, 1.2, .4), hold: 'hands' };
+{ const b = { hip: [146, 226], lean: 62, head: 38, n: F(X), f: F(X + 7, 3) }; MOVES['bent-over-row'] = { ...hold2({ ...b, an: [-2, 6], af: [2, 6] }, { ...b, an: [-76, 78], af: [-72, 78] }, .8, .35, 1.1, .3), hold: 'hands' };
+  const c = { hip: [132, 226], lean: 70, head: 44, n: F(150), f: F(96, 4, 20), hf: [236, 275] }; MOVES['one-arm-row'] = { ...hold2({ ...c, an: [0, 6] }, { ...c, an: [-80, 80] }, .8, .35, 1.1, .3), hold: 'near', bench: { x: 190, y: 285, w: 150 } }; }
+{ const b = { hip: [226, 276], lean: -90, head: -90, n: F(282), f: F(289, 3) }; MOVES['bench-press'] = { ...hold2({ ...b, an: [180, 0], af: [184, 0] }, { ...b, an: [66, 112], af: [70, 112] }, 1.8, .2, .8, .5), hold: 'hands', bench: { x: 70, y: 294, w: 176 }, view: '10 30 350 350' }; }
+{ const a = [84, 4], lie = { sh: [116, LOW], hip: [200, LOW], head: -90, an: a, af: [88, 4] };
+  MOVES['glute-bridge'] = { ...hold2({ ...lie, ...both(F(256)) }, { ...lie, hip: [184, 276], ...both(F(256)) }, .9, .8, 1, .4), pin: 1, loop: 1, view: '10 30 350 350' };
+  const bx2 = { x: 262, y: 298, w: 100 }; const L2 = { ...lie, sh: [106, LOW], hip: [190, LOW] };
+  MOVES['bench-hamstring-curl'] = { ...hold2({ ...L2, ...both([284, 280, -34]) }, { ...L2, hip: [174, 280], ...both([284, 280, -34]) }, .9, .7, 1.2, .4), pin: 1, bench: bx2, view: WIDE };
+  MOVES['hamstring-bridge'] = { ...hold2({ ...L2, n: [284, 280, -34], f: [262, 226, -60] }, { ...L2, hip: [174, 280], n: [284, 280, -34], f: [252, 178, -50] }, .9, 1.8, 1.2, .4), pin: 1, bench: bx2, view: WIDE }; }
+{ const at = a => { const kn = [156, 334], hip = add(kn, a, TH); return { hip, lean: a, head: a * .5, n: [93, 336, 84], f: [97, 334, 84], an: [30, 118], af: [34, 116] }; }; MOVES['nordic-curl'] = { ...hold2(at(2), at(46), 3, .1, 1.2, .5), band: { from: [38, 214], to: 'chest', c: '#7a4bb0' }, post: 30, mat: [80, 104] }; }
+{ const b = { hip: [150, 206], lean: -3, head: 0, n: F(150), f: F(168, 3) }; MOVES['face-pull'] = { ...hold2({ ...b, an: [88, 2], af: [92, 2] }, { ...b, an: [80, 96], af: [84, 96] }, .8, .8, 1.1, .3), elb: 1, band: { from: [364, 116], to: 'hands', c: '#2a2d33' }, post: 366 }; }
+{ const b = { hip: [150, 268], lean: 26, head: 10, n: F(212), f: F(219, 3) }; MOVES['wrist-curl'] = { ...hold2({ ...b, an: [16, 66], af: [20, 66] }, { ...b, an: [16, 66], af: [20, 66], wr: -46 }, .8, .4, 1, .3), hold: 'near', curl: 1, bench: { x: 70, y: 290, w: 130 } }; }
+/* core */
+{ const flat = { hip: [180, LOW], lean: -83, head: -74, n: [307, 320, -72], f: [311, 317, -72], an: [-100, -4], af: [-97, -4] }, hh = { ...flat, lean: -72, head: -56, n: [304, 296, -66], f: [308, 293, -66], an: [-110, -4], af: [-107, -4] };
+  MOVES['hollow-hold'] = { ...hold2(hh, { ...hh, lean: -70, n: [304, 292, -66], f: [308, 289, -66], an: [-112, -4], af: [-109, -4] }, 1.4, .1, 1.4, .1), view: WIDE };
+  MOVES['v-up'] = { ...hold2(flat, { hip: [180, LOW], lean: -38, head: -14, n: [268, 236, -34], f: [272, 234, -34], an: [-246, -4], af: [-243, -4] }, .9, .2, 1.1, .3), view: WIDE };
+  const tt = { hip: [196, LOW], lean: -90, head: -88, n: [264, 266, -62], f: [268, 263, -62], an: [180, 0], af: [184, 0] }, out = [322, 316, -72];
+  MOVES['dead-bug'] = { end: 5, view: WIDE, keys: [{ at: 0, ...tt }, { at: 1.1, ...tt, f: out, an: [264, 2] }, { at: 1.5, ...tt, f: out, an: [264, 2] }, { at: 2.5, ...tt }, { at: 3.6, ...tt, n: out, af: [264, 2] }, { at: 4, ...tt, n: out, af: [264, 2] }] };
+  const rt = { hip: [160, 322], lean: -36, head: -8, n: [262, 312, -14], f: [268, 309, -14] }; MOVES['russian-twist'] = { ...hold2({ ...rt, an: [58, 40], af: [62, 40] }, { ...rt, lean: -33, an: [-8, 70], af: [40, 40] }, .6, .12, .6, .12), hold: 'near', view: '0 40 360 360' }; }
+MOVES.plank = { end: 3.2, line: 1, arms: 1, keys: [{ at: 0, sh: [270, 294], head: 74, an: [0, 88], af: [4, 86] }, { at: 1.6, sh: [270, 292], head: 74, an: [0, 88], af: [4, 86] }] };
+{ const sh = { sh: [282, 243], head: 74 }, g = [286, FLOOR - 24], g2 = [293, FLOOR - 27], tap = [292, 262]; MOVES['shoulder-tap'] = { end: 3, line: 1, flat: 1, keys: [[0, g, g2], [.5, tap, g2], [.75, tap, g2], [1.3, g, g2], [1.5, g, g2], [2, g, tap], [2.25, g, tap], [2.8, g, g2]].map(([at, hn, hf]) => ({ at, ...sh, hn, hf })) };
+  const c = { hip: [198, 256], sh: [280, 243], lean: 81, head: 74, hn: g, hf: g2 }, bk = [79, 312, 74], bk2 = [84, 310, 74], up = [206, 318, 50]; MOVES['mountain-climber'] = { end: .8, flat: 1, view: '20 40 360 360', keys: [{ at: 0, ...c, n: up, f: bk2 }, { at: .16, ...c, hip: [198, 253], n: [160, 300, 70], f: [130, 302, 72] }, { at: .4, ...c, n: bk, f: up }, { at: .56, ...c, hip: [198, 253], n: [130, 302, 72], f: [160, 300, 70] }], sm: 1 };
+  const q = { hip: [146, 268], lean: 84, head: 70, n: [84, 338, 86], f: [88, 336, 86], hn: [232, 328], hf: [239, 325] }, bd = o => ({ ...q, ...o }); MOVES['bird-dog'] = { end: 5, flat: 1, view: '-24 10 390 390', keys: [bd({ at: 0 }), bd({ at: 1, f: [20, 262, 84], hn: [316, 270] }), bd({ at: 1.6, f: [20, 262, 84], hn: [316, 270] }), bd({ at: 2.4 }), bd({ at: 3.4, n: [20, 262, 84], hf: [316, 270] }), bd({ at: 4, n: [20, 262, 84], hf: [316, 270] })] };
+  MOVES['down-dog'] = { ...hold2({ hip: [170, 217], lean: 134, head: 150, hn: [286, 328], hf: [293, 325], n: F(108, 6, 24), f: F(115, 9, 24) }, { hip: [202, 268], lean: 73, head: 74, hn: [286, 328], hf: [293, 325], n: [92, 314, 66], f: [97, 312, 66] }, 1.1, .5, 1.1, .5), flat: 1 };
+  MOVES['bear-crawl'] = { end: 1.2, flat: 1, scroll: 90, sm: 1, keys: [0, 1, 2, 3].map(i => { const e = i % 2, a = i < 2, y = e ? 22 : 0; const A = v => [92 + v * 58, 332 - (e ? 0 : 0), 50], pos = [0, .5, 1, .5]; const n = pos[i], f = pos[(i + 2) % 4]; return { at: i * .3, hip: [150, 258], sh: [232, 246], lean: 82, head: 66, n: [84 + n * 54, 324 - (a && e ? 16 : 0), 40], f: [88 + f * 54, 322 - (!a && e ? 16 : 0), 40], hn: [218 + f * 40, 328 - (!a && e ? 16 : 0)], hf: [224 + n * 40, 325 - (a && e ? 16 : 0)] }; }) }; }
+/* jumping */
+{ const J = (x, o) => K(0, [x, 206], 3, 0, F(x), F(x + 7, 3), [4, 10], [8, 10], o), load = x => ({ hip: [x - 30, 256], lean: 48, head: 16, n: F(x), f: F(x + 7, 3), an: [-62, 6], af: [-58, 6] }), land = x => ({ hip: [x - 34, 268], lean: 40, head: 8, n: F(x), f: F(x + 7, 3), an: [66, 16], af: [70, 16] });
+  MOVES['broad-jump'] = { end: 4, sm: 1, cut: 1, view: '0 -6 400 400', keys: [{ ...J(84), at: 0 }, { ...load(84), at: .7 }, { at: .95, hip: [130, 194], lean: 32, head: 6, n: F(86, 12, 46), f: F(93, 15, 46), an: [128, 14], af: [132, 14] }, { at: 1.25, hip: [212, 186], lean: 30, head: 6, n: F(230, 58, 0), f: F(237, 61, 0), an: [104, 16], af: [108, 16] }, { at: 1.5, hip: [270, 226], lean: 34, head: 8, n: F(312, 6, -10), f: F(319, 9, -10), an: [80, 16], af: [84, 16] }, { ...land(312), at: 1.7 }, { ...land(312), at: 2.6 }, { ...J(312), at: 3.3 }] };
+  const one = (x, o) => ({ hip: [x, 214], lean: 8, head: 0, n: F(x), f: F(x - 30, 44, 30), an: [10, 30], af: [-10, 30], ...o }); MOVES['hop-and-stick'] = { end: 4.4, sm: 1, cut: 1, view: '10 0 380 380', keys: [{ ...one(116), at: 0 }, { ...one(116, { hip: [100, 240], lean: 28, an: [-40, 14], af: [-36, 14] }), at: .5 }, { at: .75, hip: [152, 196], lean: 14, head: 0, n: F(126, 14, 44), f: F(152, 62, 20), an: [70, 40], af: [74, 40] }, { at: 1.02, hip: [218, 190], lean: 14, head: 0, n: F(222, 40, 6), f: F(200, 66, 30), an: [60, 40], af: [64, 40] }, { ...one(254, { hip: [236, 246], lean: 30, head: 4, f: F(214, 50, 34), an: [52, 30], af: [56, 30] }), at: 1.35 }, { ...one(254, { hip: [236, 246], lean: 30, head: 4, f: F(214, 50, 34), an: [52, 30], af: [56, 30] }), at: 3.3 }, { ...one(254), at: 3.9 }] };
+  const a = (x, y, o) => ({ hip: [x, 206 - y], lean: 6, head: 0, n: F(x, y, y ? 40 : 0), f: F(x + 7, y + 3, y ? 40 : 0), an: [170, 6], af: [174, 6], ...o }); MOVES['squat-jump'] = { end: 1.5, sm: 1, view: '-14 -62 430 430', keys: [{ ...load(X), at: 0 }, { ...a(X, 6), at: .28 }, { ...a(X, 46), at: .52 }, { ...a(X, 6), at: .76 }, { ...land(X), at: .98 }] };
+  MOVES['pogo'] = { end: .5, sm: 1, view: '10 -16 384 384', keys: [{ at: 0, hip: [X, 210], lean: 4, head: 0, n: F(X, 0, 0), f: F(X + 7, 3), an: [-6, 74], af: [-2, 74] }, { at: .25, hip: [X, 184], lean: 4, head: 0, n: F(X, 22, 30), f: F(X + 7, 25, 30), an: [-14, 80], af: [-10, 80] }] }; MOVES['jump-rope'] = { ...MOVES.pogo, end: .62, rope: 1, view: '-6 -26 385 385', keys: MOVES.pogo.keys.map((k, i) => ({ ...k, at: i * .31, an: [-14, 62 + i * 6], af: [-10, 62 + i * 6] })) }; }
+/* running. run: how long the stride is, lean, arm swing */
+const run = (end, amp, lean, o) => ({ end, run: 1, amp, lean, ...o });
+Object.assign(MOVES, { 'flying-sprint': run(.6, 1, 6), 'curve-sprint': run(.62, 1, 10), 'run-intervals': run(.68, .86, 7), jog: run(.76, .62, 5), 'farmer-carry': run(1.15, .4, 2, { hold: 'hands', walk: 1 }), march: run(1.3, 1, 2, { high: 1 }), 'high-knees': run(.62, 1, 3, { high: 1, hop: 1 }) });
+{ const s = { hip: [X, 208], lean: 2, head: 0, f: F(X + 4, 0), an: [-8, 20], af: [20, 20] }, leg = a => [...down([X, 208], a, 124), -a * .8]; MOVES['leg-swing'] = { ...hold2({ ...s, n: leg(-34), an: [30, 14] }, { ...s, n: leg(58), an: [-26, 14] }, .8, .05, .8, .05) };
+  MOVES['arm-circle'] = { end: 1.6, lin: 1, view: '0 -20 390 390', keys: [{ at: 0, hip: [X, 206], lean: 1, head: 0, n: F(X), f: F(X + 7, 3), an: [0, 2], af: [4, 2] }, { at: 1.6, hip: [X, 206], lean: 1, head: 0, n: F(X), f: F(X + 7, 3), an: [360, 2], af: [364, 2] }] }; }
+{ const hk = { hip: [150, 268], lean: 40, head: 16, n: F(206), f: [84, 334, 66], an: [40, 60], af: [-50, 40] }; MOVES['half-kneel'] = hold2(hk, { ...hk, hip: [156, 264], lean: 44 }, .8, .2, .4, .1);
+  const t = { hip: [142, 268], lean: 64, head: 40, n: F(206), f: F(104, 6, 30), hn: [240, 334], af: [-60, 20] }; MOVES['touch-line'] = { ...hold2({ ...t, hip: [150, 250], lean: 50, hn: [236, 300] }, t, .25, .12, .25, .1) };
+  const w = { hip: [196, 226], lean: 40, head: 26, hn: [330, 156], hf: [334, 154] }, d = F(112, 10, 34), u = [250, 278, 18]; MOVES['wall-drive'] = { end: 2.4, wall: 340, view: '20 10 380 380', keys: [{ at: 0, ...w, n: d, f: u }, { at: .8, ...w, n: d, f: u }, { at: 1.05, ...w, n: u, f: d }, { at: 1.9, ...w, n: u, f: d }, { at: 2.2, ...w, n: d, f: u }] };
+  const rd = { hip: [X, 210], lean: 4, head: 0, n: F(X), f: F(X + 7, 3), an: [-20, 90], af: [40, 90] }; MOVES.freeze = { end: 2, keys: [{ at: 0, ...rd, hip: [X, 212], f: F(X + 40, 52, 10) }] }; }
+/* stretching */
+{ const h = { hip: [158, 266], lean: -2, head: 0, n: F(222), f: [92, 338, 86], an: [28, 60], af: [32, 60] }; MOVES['hip-flexor'] = hold2(h, { ...h, hip: [176, 268], lean: -4 }, 1.4, 1, 1.4, .3);
+  const ws = { hip: [220, 206], lean: 3, head: 0, n: F(214), f: F(221, 3) }; MOVES['wall-slide'] = { ...hold2({ ...ws, an: [70, 106], af: [74, 102] }, { ...ws, an: [140, 36], af: [144, 34] }, 1.2, .3, 1.2, .3), wall: 290 };
+  const g = { hip: [148, 262], lean: 18, head: 8, n: [262, 322, -46], f: [92, 338, 86], an: [36, 20], af: [40, 20] }; MOVES['hamstring-stretch'] = hold2(g, { ...g, hip: [140, 266], lean: 52, head: 34 }, 1.4, 1, 1.4, .3);
+  const q = { hip: [152, 268], lean: 84, head: 74, n: [90, 338, 86], f: [94, 336, 86], hn: [244, 328], hf: [251, 325] }; MOVES['rock-back'] = { ...hold2(q, { ...q, hip: [112, 292], lean: 74 }, 1.2, .6, 1.2, .3), flat: 1 };
+  const wg = { hip: [166, 286], lean: 66, head: 44, n: F(268), f: F(48, 8, 56), hf: [254, 328] }; MOVES['worlds-greatest'] = { ...hold2({ ...wg, an: [14, 60] }, { ...wg, lean: 60, head: 0, an: [184, 0] }, 1.2, .8, 1.2, .5), view: '10 40 360 360' };
+  const kw = { hip: [180, 226], lean: 8, head: 0, n: F(234), f: F(116, 4, 20), hn: [282, 160], hf: [285, 158] }; MOVES['knee-to-wall'] = { ...hold2(kw, { ...kw, hip: [206, 238] }, .9, .4, .9, .3), wall: 292 };
+  const ds = { hip: [152, 294], lean: 28, head: 4, ...both(F(X)), an: [52, 58], af: [56, 58] }; MOVES['deep-squat-hold'] = hold2(ds, { ...ds, hip: [152, 296], lean: 25 }, 1.6, .1, 1.6, .1); }
+/* several moves in a row: 'seq:jog*3,squat-jump*2' gives each move its seconds */
+const LABEL = { 'bodyweight-squat': 'Squats', 'push-up': 'Push-ups', 'reverse-lunge': 'Lunges', 'reverse-lunge-db': 'Lunges', 'hollow-hold': 'Hollow hold', 'v-up': 'V-ups', 'dead-bug': 'Dead bugs', 'russian-twist': 'Russian twists', 'mountain-climber': 'Mountain climbers', 'bird-dog': 'Bird dogs', 'glute-bridge': 'Glute bridges', 'down-dog': 'Down dog to plank', 'bear-crawl': 'Bear crawl', 'squat-jump': 'Squat jumps', pogo: 'Pogo hops', 'jump-rope': 'Jump rope', jog: 'Run', 'farmer-carry': 'Farmer carry', march: 'A-march', 'high-knees': 'High knees', 'leg-swing': 'Leg swings', 'arm-circle': 'Arm circles', 'hip-flexor': 'Hip flexor stretch', 'wall-slide': 'Wall slides', 'hamstring-stretch': 'Hamstring stretch', 'rock-back': 'Rock-back', 'worlds-greatest': "World's greatest stretch", 'knee-to-wall': 'Ankle rock', 'deep-squat-hold': 'Deep squat hold', 'calf-raise': 'Calf raises' };
+Object.assign(MOVES, { 'run-squats': 'seq:jog*3,bodyweight-squat*3.8', 'run-push-ups': 'seq:jog*3,push-up*3', 'run-lunges': 'seq:jog*3,reverse-lunge*4.8', 'run-climbers': 'seq:jog*3,mountain-climber*3.2', 'easy-run': 'seq:jog*4', 'half-kneeling-start': 'seq:half-kneel*1.4,sprint*1.86', 'shuttle-10': 'seq:sprint*1.24,touch-line*.6,<sprint*1.24,<touch-line*.6', 'shuttle-5-10-5': 'seq:sprint*.93,touch-line*.6,<sprint*1.86,<touch-line*.6,sprint*.93', 'red-light': 'seq:sprint*1.86,freeze*1.6', 'hip-flexor-wall-slide': 'seq:hip-flexor*4.1,wall-slide*3', 'hamstring-adductor': 'seq:hamstring-stretch*4.1,rock-back*3.3' });
+
+/* ---- seen from the front, for moves that go sideways. Same athlete as in the gym: his own units (feet at 284, hips at 219), drawn larger.
+   c = hips, r = lean, f0/f1 = left and right foot, h0/h1 = hands measured from the shoulder, k0/k1 and e0/e1 = knees and elbows if they can't be worked out ---- */
+const ST = { c: [200, 219], r: 0, f0: [186, 284, 0], f1: [214, 284, 0], h0: [-7, 51], h1: [7, 51] }, fr = (end, keys, o) => ({ front: 1, end, keys, ...o });
+MOVES['jumping-jack'] = fr(1, [{ at: 0, ...ST }, { at: .25, ...ST, c: [200, 212], f0: [174, 278, 8], f1: [226, 278, -8], h0: [-44, 0], h1: [44, 0] }, { at: .5, ...ST, c: [200, 224], f0: [164, 284, 0], f1: [236, 284, 0], h0: [-6, -50], h1: [6, -50] }, { at: .75, ...ST, c: [200, 212], f0: [174, 278, 8], f1: [226, 278, -8], h0: [-44, 0], h1: [44, 0] }], { sm: 1, z: 1.55 });
+{ const R1 = { ...ST, c: [234, 247], r: 3, fold: .92, f0: [178, 284, 0], f1: [250, 284, 0], h0: [2, 50], h1: [2, 50] }, L1 = { ...ST, c: [166, 247], r: -3, fold: .92, f0: [150, 284, 0], f1: [222, 284, 0], h0: [-2, 50], h1: [-2, 50] }, up = { f0: [178, 284, 0], f1: [232, 272, 0], c: [206, 222] }, ul = { f1: [222, 284, 0], f0: [168, 272, 0], c: [194, 222] };
+  MOVES['lateral-lunge'] = fr(6, [{ at: 0, ...ST, f0: [178, 284, 0] }, { at: .45, ...ST, ...up }, { at: 1.3, ...R1 }, { at: 1.6, ...R1 }, { at: 2.2, ...ST, ...up }, { at: 2.7, ...ST, f0: [178, 284, 0], f1: [222, 284, 0] }, { at: 3.2, ...ST, ...ul }, { at: 4.1, ...L1 }, { at: 4.4, ...L1 }, { at: 5, ...ST, ...ul }, { at: 5.5, ...ST, f0: [178, 284, 0], f1: [222, 284, 0] }], { sm: 1, hold: 1, wide: 1 });
+  const cl = { h0: [15, 24], h1: [-15, 24] }, w = { f0: [160, 284, 0], f1: [240, 284, 0] }, mid0 = { ...ST, ...w, ...cl, c: [200, 230] }, CR = { ...mid0, c: [226, 256], r: 4, fold: .94, f0: [160, 284, 16] }, CL = { ...mid0, c: [174, 256], r: -4, fold: .94, f1: [240, 284, -16] }; MOVES['cossack-squat'] = fr(7, [{ at: 0, ...mid0 }, { at: 1.2, ...CR }, { at: 2.6, ...CR }, { at: 3.5, ...mid0 }, { at: 4.7, ...CL }, { at: 6.1, ...CL }], { wide: 1 }); }
+{ const S = (x, s, o = {}) => { const a = { c: [x + s * 1, 224], r: s * 3, h0: [-20, 30], h1: [20, 30], ...o }, st = [x, 284, 0], up = [x - s * 22, 256, s * 14]; return s > 0 ? { ...a, f1: st, f0: up } : { ...a, f0: st, f1: up }; }, a = 128, b = 272;
+  MOVES['lateral-bound'] = fr(4, [{ at: 0, ...S(a, -1) }, { at: .4, ...S(a, -1, { c: [a + 6, 240], r: 9, fold: .93, h0: [-26, 26], h1: [6, 40] }) }, { at: .72, c: [200, 200], r: 4, f0: [166, 262, 14], f1: [232, 262, -12], h0: [-34, 16], h1: [34, 16] }, { at: 1.02, ...S(b, 1, { c: [b - 8, 240], r: -4, fold: .93 }) }, { at: 1.9, ...S(b, 1) }, { at: 2.4, ...S(b, 1, { c: [b - 6, 240], r: -9, fold: .93, h1: [26, 26], h0: [-6, 40] }) }, { at: 2.72, c: [200, 200], r: -4, f1: [234, 262, -14], f0: [168, 262, 12], h0: [-34, 16], h1: [34, 16] }, { at: 3.02, ...S(a, -1, { c: [a + 8, 240], r: 4, fold: .93 }) }, { at: 3.9, ...S(a, -1) }], { sm: 1, z: 1.4 });
+  const H = (x, y) => ({ c: [x, 224 - y], r: 0, f0: [x - 8, 284 - y, 0], f1: [x + 8, 284 - y, 0], h0: [-14, 30], h1: [14, 30] }); MOVES['line-hops'] = fr(.8, [{ at: 0, ...H(182, 0) }, { at: .2, ...H(200, 16) }, { at: .4, ...H(218, 0) }, { at: .6, ...H(200, 16) }], { sm: 1, line0: 1 });
+  const G = (x, w, l, q) => ({ c: [x, 238], r: 0, fold: .93, f0: [x - w, 284 - (l < 0 ? q : 0), 0], f1: [x + w, 284 - (l > 0 ? q : 0), 0], h0: [-14, 32], h1: [14, 32] }), k = []; for (let i = 0; i < 12; i++) { const go = i < 6 ? 1 : -1, j = i % 6, x = go > 0 ? 146 + j * 18 : 254 - j * 18, wide = j % 2 === 0; k.push({ at: i * .16 + (i > 5 ? .12 : 0), ...G(x, wide ? 30 : 17, wide ? go : -go, j ? (wide ? 0 : 4) : 0) }); } MOVES.shuffle = fr(2.16, k, { sm: 1, wide: 1, z: 1.4 }); }
+{ const b = { ...ST, c: [200, 223], f0: [180, 284, 0], f1: [220, 284, 0] }, i = { ...b, h0: [15, 20], h1: [-15, 20], e0: [-12, 23], e1: [12, 23], g: 1 }, o = { ...b, h0: [17, 12], h1: [-17, 12], e0: [4, 14], e1: [-4, 14], g: 1.4 }; MOVES['pallof-press'] = { ...fr(5.6, [{ at: 0, ...i }, { at: .9, ...o }, { at: 3.9, ...o }, { at: 4.9, ...i }]), band0: [96, 184], bc: '#2a2d33' };
+  const E = { ...ST, e0: [-4, 27], e1: [4, 27] }; MOVES['band-rotation'] = { ...fr(3.6, [{ at: 0, ...E, h0: [8, 25], h1: [-8, 25], g: 1.15 }, { at: 1, ...E, h0: [-27, 24], h1: [27, 24], g: 1.05 }, { at: 1.5, ...E, h0: [-27, 24], h1: [27, 24], g: 1.05 }, { at: 3.1, ...E, h0: [8, 25], h1: [-8, 25], g: 1.15 }]), band2: '#f2b705' };
+  const cb = { ...ST, h1: [-47, 6], e1: [-23, 7], h0: [21, 8], e0: [-3, 25] }; MOVES['cross-body'] = fr(4, [{ at: 0, ...cb }, { at: 1.6, ...cb, h1: [-51, 4], e1: [-26, 5], h0: [15, 6], r: 0 }, { at: 2.4, ...cb, h1: [-51, 4], e1: [-26, 5], h0: [15, 6] }]); }
+{ const sp = { c: [178, 262], r: 72, f0: [111, 271, 62], f1: [109, 281, 62], h0: [-32, 26], e0: [-22, -8], h1: [22, 20], e1: [2, 21], k0: [145, 265], k1: [143, 272], head: 0 }, dp = { ...sp, c: [182, 275], r: 60, k0: [147, 271], k1: [145, 279], h1: [26, 21], e1: [4, 21] }; MOVES['side-plank'] = { ...fr(3.4, [{ at: 0, ...sp }, { at: 1.7, ...sp, c: [178, 261] }]), side: 1, z: 1.5 }; MOVES['side-plank-dip'] = { ...fr(2.8, [{ at: 0, ...sp }, { at: 1.1, ...dp }, { at: 1.3, ...dp }, { at: 2.2, ...sp }]), side: 1, z: 1.5 };
+  const hs = { c: [200, 268], r: 0, f0: [160, 284, 0], f1: [240, 284, 0], h0: [-30, 40], h1: [30, 40], head: 0 }, m0 = { ...hs, k0: [178, 250], k1: [222, 250] }, kr = { ...hs, r: 2, k0: [204, 280], k1: [262, 270] }, kl = { ...hs, r: -2, k0: [138, 270], k1: [196, 280] }; MOVES['hip-switch'] = fr(5, [{ at: 0, ...kr }, { at: .5, ...kr }, { at: 1.4, ...m0 }, { at: 2.3, ...kl }, { at: 2.9, ...kl }, { at: 3.9, ...m0 }], { z: 1.6 }); }
+/* lying on his side, seen from above: the side pieces work here too, on a mat instead of the floor */
+{ const b = { hip: [170, 236], lean: -90, head: -90, n: [252, 224, -10], f: [252, 220, -10], af: [184, 2] }; MOVES['open-book'] = { end: 5, above: 1, view: '-6 20 380 380', keys: [{ at: 0, ...b, hn: [92, 142] }, { at: 1.7, ...b, lean: -92, hn: [82, 330], head: -100 }, { at: 2.7, ...b, lean: -92, hn: [82, 330], head: -100 }, { at: 4.3, ...b, hn: [92, 142] }] };
+  MOVES.sleeper = { end: 4, above: 1, view: '-6 20 380 380', keys: [{ at: 0, ...b, af: [182, -62], hn: [132, 176] }, { at: 1.6, ...b, af: [182, -84], hn: [132, 186] }, { at: 2.6, ...b, af: [182, -84], hn: [132, 186] }] }; }
+Object.assign(MOVES, { 'reaction-shuffle': 'seq:shuffle*4.32', 'shuffle-and-go': 'seq:shuffle*2.16,sprint*1.86', 'squat-hold-rotation': 'seq:deep-squat-hold*3.4,open-book*5', 'shoulder-stretch': 'seq:sleeper*4,cross-body*4' });
+Object.assign(LABEL, { shuffle: 'Shuffle', 'jumping-jack': 'Jumping jacks', 'hip-switch': '90/90 hip switch', 'open-book': 'Open book', sleeper: 'Sleeper stretch', 'cross-body': 'Cross-body stretch', 'side-plank': 'Side plank', 'side-plank-dip': 'Hip dips', sprint: 'Sprint' });
+const seqs = {};
+function get(id) { let m = MOVES[id]; if (typeof m === 'string') id = m; if (!id.startsWith('seq:')) return m; if (seqs[id]) return seqs[id]; let at = 0; const seq = id.slice(4).split(',').map(x => { const [n, s] = x.replace('<', '').split('*'), o = { id: n, at, flip: x[0] === '<' }; at += +s || Math.max(3, MOVES[n].end * Math.max(1, Math.round(3 / MOVES[n].end))); return o; }); return seqs[id] = { seq, end: at }; }
+/* the moves in a warm-up or circuit, from the words in its list; names it can't show yet are left out */
+const WORDS = [[/hip dip/i, 'side-plank-dip'], [/side plank/i, 'side-plank'], [/jumping jack/i, 'jumping-jack'], [/hip switch/i, 'hip-switch'], [/shuffle/i, 'shuffle'], [/open-book/i, 'open-book'], [/dead bug/i, 'dead-bug'], [/hollow/i, 'hollow-hold'], [/v-up/i, 'v-up'], [/russian/i, 'russian-twist'], [/climber/i, 'mountain-climber'], [/glute bridge/i, 'glute-bridge'], [/bird dog/i, 'bird-dog'], [/shuttle run|jog|build-up|skips,/i, 'jog'], [/squat jump/i, 'squat-jump'], [/farmer/i, 'farmer-carry'], [/bodyweight squat/i, 'bodyweight-squat'], [/lunge/i, 'reverse-lunge'], [/arm circle/i, 'arm-circle'], [/high knee|a-skip/i, 'high-knees'], [/a-march/i, 'march'], [/jump rope/i, 'jump-rope'], [/greatest/i, 'worlds-greatest'], [/knee-to-wall/i, 'knee-to-wall'], [/pogo/i, 'pogo'], [/leg swing|leg kick/i, 'leg-swing'], [/calf/i, 'calf-raise'], [/down dog/i, 'down-dog'], [/bear/i, 'bear-crawl'], [/deep squat/i, 'deep-squat-hold']];
+function fromList(names) { const got = [...new Set(names.map(n => WORDS.find(w => w[0].test(n))?.[1]).filter(Boolean))]; return got.length ? 'seq:' + got.join(',') : ''; }
 const loopAt = (list, u) => { const n = list.length, x = ((u % 1) + 1) % 1 * n, i = Math.floor(x), t = x - i, p = k => list[(i + k + n) % n]; return list[0].map((_, j) => { const [a, b, c, d] = [p(-1)[j], p(0)[j], p(1)[j], p(2)[j]]; return b + .5 * t * (c - a + t * (2 * a - 5 * b + 4 * c - d + t * (3 * (b - c) + d - a))); }); };
 const ease = t => t * t * (3 - 2 * t);
 const mix2 = (a, b, t) => Array.isArray(a) ? a.map((v, i) => v + (b[i] - v) * t) : a + (b - a) * t;
+/* the pose between two key poses */
+function pose(M, t) {
+  t = (t % M.end + M.end) % M.end; let i = M.keys.findLastIndex(k => k.at <= t); const a = M.keys[i], b = M.keys[i + 1] || { ...(M.cut ? a : M.keys[0]), at: M.end }, w = b.at > a.at ? (t - a.at) / (b.at - a.at) : 0, e = M.box || M.sm ? smooth(M, i, w) : null; const K = {};
+    for (const k in a) if (k !== 'at') K[k] = e ? e(k) : mix2(a[k], b[k] ?? a[k], M.lin ? w : ease(w));
+  return K;
+}
 /* every joint at time t */
 function joints(id, t) {
-  const M = MOVES[id]; let K; t = (t % M.end + M.end) % M.end;
+  const M = get(id); let K; t = (t % M.end + M.end) % M.end;
   if (M.run) {
-    const u = t / M.end, hip = [188, 198 - 6 * Math.abs(Math.sin(2 * Math.PI * (u - .02)))], leg = v => { const p = loopAt(STRIDE, v); return [hip[0] + p[0], Math.min(ANK, hip[1] + p[1] + 4), p[2]]; }, arm = v => [-12 + 52 * Math.cos(2 * Math.PI * (v + .5)), 92 + 12 * Math.cos(2 * Math.PI * (v + .5))];
-    K = { hip, lean: 13, head: 3, n: leg(u), f: leg(u + .5), an: arm(u), af: arm(u + .5) };
+    const u = t / M.end, am = M.amp || 1, hip = [188, (M.high ? 206 : 198 + 6 * (1 - am)) - (M.high && !M.hop ? 0 : 6 * am) * Math.abs(Math.sin(2 * Math.PI * (u - .02)))], leg = v => { if (M.high) { const q = ((v % 1) + 1) % 1, w = q < .5 ? Math.sin(q * 2 * Math.PI) ** 1.4 : 0; return [hip[0] + 46 * w, ANK - 72 * w - (M.hop ? 10 * Math.abs(Math.sin(2 * Math.PI * u)) : 0), w * 4]; } const p = loopAt(STRIDE, v); return [hip[0] + p[0] * am, Math.min(ANK, hip[1] + 126 - (126 - p[1]) * am + 4), p[2] * am]; }, s = v => Math.cos(2 * Math.PI * (v + (M.high ? .25 : .5))), arm = v => M.walk ? [2 + 7 * s(v), 6] : [-12 + 52 * Math.sqrt(am) * s(v), 92 + 12 * s(v)];
+    K = { hip, lean: M.lean ?? 13, head: M.lean == null ? 3 : 0, n: leg(u), f: leg(u + .5), an: arm(u), af: arm(u + .5) };
   } else {
-    let i = M.keys.findLastIndex(k => k.at <= t); const a = M.keys[i], b = M.keys[i + 1] || { ...M.keys[0], at: M.end }, w = b.at > a.at ? (t - a.at) / (b.at - a.at) : 0, e = M.box ? smooth(M, i, w) : null; K = {};
-    for (const k in a) if (k !== 'at') K[k] = e ? e(k) : mix2(a[k], b[k], ease(w));
+    K = pose(M, t);
   }
+  if (M.pin) { const s = K.sh, d = Math.hypot(K.hip[0] - s[0], K.hip[1] - s[1]); K.hip = [s[0] + (K.hip[0] - s[0]) * TO / d, s[1] + (K.hip[1] - s[1]) * TO / d]; K.lean = Math.atan2(s[0] - K.hip[0], K.hip[1] - s[1]) / rad; }
   if (M.line) {                                       // push-up: heels, hips and shoulders stay in one line, the toes don't move
     const toe = [76, FLOOR], s = K.sh, foot = [toe[0] + 3, FLOOR - 40], k = (TH + SH) / (TH + SH + TO); K.hip = mid(foot, s, k); K.hip[1] -= 2; K.lean = Math.atan2(s[0] - K.hip[0], K.hip[1] - s[1]) / rad; K.n = [...foot, 74]; K.f = [foot[0] + 5, foot[1] - 2, 74];
-    const H = M.hand || [286, FLOOR - 24]; K.hn = H; K.hf = [H[0] + 7, H[1] - 3];
+    if (!M.arms && !K.hn) { const H = M.hand || [286, FLOOR - 24]; K.hn = H; K.hf = [H[0] + 7, H[1] - 3]; }
   }
-  const J = { hip: K.hip, lean: K.lean, head: K.head }; J.sh = K.sh || add(K.hip, K.lean, TO); J.neck = add(J.sh, K.lean, 9);
+  const J = { hip: K.hip, lean: K.lean, head: K.head }; J.sh = K.sh || add(K.hip, K.lean, TO); J.neck = add(J.sh, M.pin ? -90 : K.lean, 9); J.nk = M.pin ? -90 : K.lean; J.wr = K.wr || 0;
   for (const [s, o] of [['n', 0], ['f', 1]]) {
     const hp = [K.hip[0] + o * 3, K.hip[1] - o], [kn, an] = bend(hp, K[s], TH, SH, 1), S = [J.sh[0] + o * 4, J.sh[1] + o]; let el, h;
-    if (K['h' + s]) { const w = K['h' + s], d = Math.hypot(w[0] - S[0], w[1] - S[1]); [el, h] = bend(S, w, UA - 15 * Math.max(0, 1 - d / (UA + FA - 9)), FA - 9, -1); }   // his elbows also swing out toward us, so the upper arm looks shorter
+    if (K['h' + s]) { const w = K['h' + s], d = Math.hypot(w[0] - S[0], w[1] - S[1]); [el, h] = bend(S, w, UA - 15 * Math.max(0, 1 - d / (UA + FA - 9)), M.flat ? FA - 9 : FA, M.elb || -1); }   // his elbows also swing out toward us, so the upper arm looks shorter
     else { const [u, f] = K['a' + s]; el = down(S, u, UA); h = down(el, u + f, FA); }
     J[s] = { hip: hp, knee: kn, ankle: an, toe: K[s][2], sh: S, el, h };
   }
   return J;
 }
 /* a smooth path through many poses, for the box jump; feet that stand still stay still */
-const smooth = (M, i, w) => k => { const Q = M.keys, n = Q.length, tm = j => Q[(j + n) % n].at + Math.floor(j / n) * M.end, v = j => Q[(j + n) % n][k], one = (a, b, c, d) => { const h = tm(i + 1) - tm(i), m = (p, q, r, x, y) => (q - p) * (r - q) <= 0 ? 0 : (r - p) / (y - x), s0 = m(a, b, c, tm(i - 1), tm(i + 1)) * h, s1 = m(b, c, d, tm(i), tm(i + 2)) * h, t2 = w * w, t3 = t2 * w; return (2 * t3 - 3 * t2 + 1) * b + (t3 - 2 * t2 + w) * s0 + (3 * t2 - 2 * t3) * c + (t3 - t2) * s1; }; const [a, b, c, d] = [v(i - 1), v(i), v(i + 1), v(i + 2)]; return Array.isArray(b) ? b.map((_, j) => one(a[j], b[j], c[j], d[j])) : one(a, b, c, d); };
+const smooth = (M, i, w) => k => { const Q = M.keys, n = Q.length; if (M.cut) { const g = j => Q[Math.max(0, Math.min(n - 1, j))]; if (i >= n - 1) return Q[n - 1][k]; const A = g(i)[k], B = g(i + 1)[k], P = g(i - 1), N = g(i + 2), one = (p, b, c, d) => { const h = Q[i + 1].at - Q[i].at, m = (x, y, z, t0, t1) => (y - x) * (z - y) <= 0 ? 0 : (z - x) / ((t1 - t0) || 1), s0 = m(p, b, c, P.at, Q[i + 1].at) * h, s1 = m(b, c, d, Q[i].at, N.at) * h, t2 = w * w, t3 = t2 * w; return (2 * t3 - 3 * t2 + 1) * b + (t3 - 2 * t2 + w) * s0 + (3 * t2 - 2 * t3) * c + (t3 - t2) * s1; }; return Array.isArray(A) ? A.map((_, j) => one(P[k][j], A[j], B[j], N[k][j])) : one(P[k], A, B, N[k]); } const tm = j => Q[(j + n) % n].at + Math.floor(j / n) * M.end, v = j => Q[(j + n) % n][k]; const one = (a, b, c, d) => { const h = tm(i + 1) - tm(i), m = (p, q, r, x, y) => (q - p) * (r - q) <= 0 ? 0 : (r - p) / (y - x), s0 = m(a, b, c, tm(i - 1), tm(i + 1)) * h, s1 = m(b, c, d, tm(i), tm(i + 2)) * h, t2 = w * w, t3 = t2 * w; return (2 * t3 - 3 * t2 + 1) * b + (t3 - 2 * t2 + w) * s0 + (3 * t2 - 2 * t3) * c + (t3 - t2) * s1; }; const [a, b, c, d] = [v(i - 1), v(i), v(i + 1), v(i + 2)]; return Array.isArray(b) ? b.map((_, j) => one(a[j], b[j], c[j], d[j])) : one(a, b, c, d); };
 
 /* pieces: [picture, start joint, end joint in the picture, width scale] */
 const P = { thigh: ['side-knee-thigh', [264, 92], [264, 440], .19], short: ['side-thigh-shorts', [256, 92], [256, 440], .19], shin: ['side-leg-lower', [266, 86], [258, 448], .178], ua: ['part-arm-upper', [256, 88], [256, 432], .15], slv: ['part-sleeve-short', [256, 116], [256, 430], .118], fa: ['part-arm-lower', [256, 92], [256, 408], .15], tee: ['side-top-tee', [256, 455], [256, 122], .195], hips: ['side-hips', [256, 300], [256, 66], .118] };
@@ -605,23 +700,61 @@ function hang(el, [, a, b, w], A, Z) {
 }
 /* builds him inside an svg: src(name, tint) gives a picture's address; col = shirt and shorts colors */
 let uid = 0;
+const LM = { ua: ['part-arm-upper', 92, 418, .096], fa: ['part-arm-lower', 95, 410, .094], slv: ['part-sleeve-short', 150, 400, .073], th: ['part-short-leg', 104, 440, .108], sh: ['part-leg-lower', 98, 440, .108] };
+function buildFront(M, svg, n, k, src, col) {
+  const mk = (t, a, to) => { const e = document.createElementNS(NS, t); for (const i in a) e.setAttribute(i, a[i]); to.append(e); return e; }, z = M.z || 1.6, S = 22;
+  svg.setAttribute('viewBox', '10 14 380 380'); svg.innerHTML = ''; mk('rect', { x: -200, y: FLOOR, width: 800, height: 200, fill: '#000', opacity: .07 }, svg);
+  const g = mk('g', { transform: `translate(200 ${FLOOR + 4}) scale(${z}) translate(-200 -294)` }, svg), im = (name, tint, to = g, o = {}) => mk('image', { href: src(name, tint), width: 512, height: 512, ...o }, to), two = (name, tint) => [0, 1].map(() => im(name, tint));
+  const R = { M, front: 1 }; R.shade = mk('ellipse', { fill: '#000', opacity: .16, cy: 293, ry: 4 }, g); if (M.line0) mk('path', { d: 'M196 298h8l3 14h-14z', fill: '#fff' }, g);
+  R.sh = two(LM.sh[0]); R.shoe = two(...col.shoe); R.th = two(LM.th[0], col.leg);
+  R.ua = two(LM.ua[0]); R.slv = two(LM.slv[0], col.top); R.body = mk('g', {}, g);
+  R.body.innerHTML = `<path d="M${-S * .62} 48H${S * .62}L${S * .5} 72L0 79L${-S * .5} 72z" fill="${col.leg}"/><clipPath id="fb${n}"><path d="M185 40H327L402 100Q380 170 379 225L392 470H120L133 225Q132 170 110 100z"/></clipPath><g transform="translate(${-256 * 2 * S / 286} -20) scale(${2 * S / 286} .192)"><image href="${src('top-tee', col.top)}" width="512" height="512" clip-path="url(#fb${n})"/></g><g class="hd"><image href="${src('face-' + k)}" width="512" height="512" transform="translate(-38.4 ${3 - 70.5}) scale(.15)"/></g>`;
+  R.head = R.body.querySelector('.hd'); R.fa = two(LM.fa[0]);
+  if (M.band0 || M.band2) R.band = mk('path', { fill: 'none', stroke: M.bc || M.band2, 'stroke-width': 3, 'stroke-linecap': 'round' }, g); if (M.band0) { mk('rect', { x: M.band0[0] - 6, y: 110, width: 6, height: 184, rx: 2, fill: '#3a3e45' }, g); g.append(...R.fa); }
+  if (M.hold) R.wt = two('hold-dumbbell'); return R;
+}
+function drawFront(R, t) {
+  const M = R.M, K = pose(M, t), S = 22, fold = K.fold || 1, a = (K.r || 0) * rad, on = (x, up) => { const y = -up * fold; return [K.c[0] + x * Math.cos(a) - y * Math.sin(a), K.c[1] + x * Math.sin(a) + y * Math.cos(a)]; }, set = (e, v) => e.setAttribute('transform', v);
+  const lm = (e, q, A, Z, w = 1, len = 1) => { const [, top, bot, th] = LM[q], L = Math.hypot(Z[0] - A[0], Z[1] - A[1]) * len; set(e, `translate(${A}) rotate(${Math.atan2(Z[1] - A[1], Z[0] - A[0]) / rad - 90}) scale(${w * th} ${L / (bot - top)}) translate(-256 ${-top})`); };
+  set(R.body, `translate(${K.c}) rotate(${K.r || 0}) scale(1 ${fold}) translate(0 -67)`); set(R.head, `rotate(${K.head ?? -(K.r || 0) * .6}) scale(1 ${1 / fold})`);
+  const hands = [];
+  for (const i of [0, 1]) {
+    const s = i ? 1 : -1, f = K['f' + i], H = on(s * 9, 0), ank = [f[0], f[1] - 3]; let kn = K['k' + i], ft = ank;
+    if (!kn) { [kn, ft] = bend(H, ank, 33, 33, s); const m = mid(H, ft, .5), o = Math.hypot(kn[0] - m[0], kn[1] - m[1]), q = M.wide ? o / (o + 9) : .3; kn = mid(m, kn, q); }   /* most of a knee bend points at the viewer */ lm(R.sh[i], 'sh', kn, ft); lm(R.th[i], 'th', [H[0] + s * Math.cos(a), H[1] - 1], [kn[0], kn[1] + (M.side ? 0 : 2)], 1, 1.04);
+    set(R.shoe[i], `translate(${ft}) rotate(${f[2]}) translate(0 11) scale(${s * .081} .086) translate(-138 -370)`);
+    const sh = on(s * 19, 59), h = K['h' + i], P = [sh[0] + h[0], sh[1] + h[1]], eo = K['e' + i]; let e, p = P; if (eo) e = [sh[0] + eo[0], sh[1] + eo[1]]; else { const d = Math.hypot(...h), l = Math.max(24, d * .51); [e, p] = bend(sh, P, l, l, s); }
+    lm(R.ua[i], 'ua', sh, e); lm(R.slv[i], 'slv', sh, e, 1, .55); const g = K.g || 1; lm(R.fa[i], 'fa', e, p, s * g); hands.push(p); if (R.wt) set(R.wt[i], `translate(${p}) scale(.088) translate(-256 -256)`);
+  }
+  if (R.band) R.band.setAttribute('d', M.band2 ? `M${hands[0]}L${hands[1]}` : `M${M.band0}L${mid(hands[0], hands[1], .3)}`);
+  const lift = Math.max(0, 284 - Math.max(K.f0[1], K.f1[1])); R.shade.setAttribute('cx', M.side ? 180 : (K.f0[0] + K.f1[0]) / 2 * .5 + K.c[0] * .5); R.shade.setAttribute('rx', M.side ? 84 : 14 + Math.abs(K.f1[0] - K.f0[0]) * .55 - lift * .3);
+}
 function build(svg, id, k, src, col) {
-  const M = MOVES[id], n = ++uid; svg.setAttribute('viewBox', M.view || (M.line ? '20 40 360 360' : '25 20 350 350')); svg.innerHTML = '';
+  const M = get(id), n = ++uid;
+  if (M.seq) { svg.innerHTML = ''; svg.setAttribute('viewBox', '0 14 380 380'); return { M, parts: M.seq.map(q => { const g = document.createElementNS(NS, 'g'), i = document.createElementNS(NS, 'g'); g.append(i); svg.append(g); const r = build(i, q.id, k, src, col); if (q.flip) i.setAttribute('transform', 'translate(380 0) scale(-1 1)'); const l = LABEL[q.id]; if (l && M.seq.length > 1) { const x = document.createElementNS(NS, 'text'); x.setAttribute('x', 20); x.setAttribute('y', 50); x.textContent = l; g.append(x); } g.style.display = 'none'; return { g, r }; }) }; }
+  if (M.front) return buildFront(M, svg, n, k, src, col);
+  svg.setAttribute('viewBox', M.view || (M.line ? '20 40 360 360' : '25 20 350 350')); svg.innerHTML = '';
   const G = (a = {}, to = svg) => { const e = document.createElementNS(NS, 'g'); for (const i in a) e.setAttribute(i, a[i]); to.append(e); return e; };
   const im = (name, to, tint, clip) => { const e = document.createElementNS(NS, 'image'); e.setAttribute('href', src(name, tint)); e.setAttribute('width', 512); e.setAttribute('height', 512); if (clip) e.setAttribute('clip-path', `url(#${clip})`); to.append(e); return e; };
   const defs = document.createElementNS(NS, 'defs'); defs.innerHTML = `<clipPath id="dw${n}"><path d="M0 0H512V352H0z"/></clipPath><clipPath id="kn${n}"><path d="M0 250H512V512H0z"/></clipPath><clipPath id="te${n}"><path d="M120 512V190Q124 96 262 44H330Q384 96 386 190V512z"/></clipPath>`; svg.append(defs);
-  const back = G(); back.innerHTML = `<rect x="-200" y="${FLOOR}" width="800" height="200" fill="#000" opacity=".07"/>`;
+  const back = G(); back.innerHTML = M.above ? '<rect x="6" y="150" width="352" height="150" rx="12" fill="#41618c" opacity=".85"/>' : `<rect x="-200" y="${FLOOR}" width="800" height="200" fill="#000" opacity=".07"/>`;
   const R = { M, shade: null, marks: [] }; const sh = document.createElementNS(NS, 'ellipse'); sh.setAttribute('fill', '#000'); sh.setAttribute('opacity', '.16'); back.append(sh); R.shade = sh;
-  if (M.run) for (let i = 0; i < 4; i++) { const m = document.createElementNS(NS, 'rect'); m.setAttribute('width', 46); m.setAttribute('height', 4); m.setAttribute('rx', 2); m.setAttribute('fill', '#0003'); m.setAttribute('y', FLOOR + 14 + i % 2 * 12); back.append(m); R.marks.push(m); }
+  if (M.run || M.scroll) for (let i = 0; i < 4; i++) { const m = document.createElementNS(NS, 'rect'); m.setAttribute('width', 46); m.setAttribute('height', 4); m.setAttribute('rx', 2); m.setAttribute('fill', '#0003'); m.setAttribute('y', FLOOR + 14 + i % 2 * 12); back.append(m); R.marks.push(m); }
   const dark = 'filter:brightness(.76)', arm = to => { const o = { ua: im(P.ua[0], to), fa: im(P.fa[0], to, 0, M.flat ? 'dw' + n : 0) }; if (M.flat) o.hand = im('side-hand-flat', to); o.slv = im(P.slv[0], to, col.top); return o; }, leg = to => ({ shin: im(P.shin[0], to), shoe: im(col.shoe[0], to, col.shoe[1]), thigh: im(P.thigh[0], to, 0, 'kn' + n), short: im(P.short[0], to, col.leg) });
   const fa = G({ style: dark }), fl = G({ style: dark });
   if (M.box) { const b = im('side-box', svg), s = M.box; b.setAttribute('transform', `translate(${s.x} ${s.y}) scale(${s.w / 436} ${(FLOOR - s.y) / 345}) translate(-38 -84)`); svg.insertBefore(b, fa); }
-  if (M.bench) { const b = im('side-bench', svg); b.setAttribute('transform', `translate(${M.bench.x} ${M.bench.y}) scale(.24) translate(-38 -140)`); svg.insertBefore(b, fa); }
+  if (M.bench) { const b = im('side-bench', svg); b.setAttribute('transform', `translate(${M.bench.x} ${M.bench.y}) scale(${(M.bench.w || 104.6) / 436} ${(FLOOR - M.bench.y) / 233}) translate(-38 -140)`); svg.insertBefore(b, fa); }
+  const mk = (t, a, to = back) => { const e = document.createElementNS(NS, t); for (const i in a) e.setAttribute(i, a[i]); to.append(e); return e; };
+  if (M.wall) mk('rect', { x: M.wall, y: -60, width: 300, height: FLOOR + 60, fill: '#000', opacity: .1 });
+  if (M.post) { mk('rect', { x: M.post, y: 60, width: 12, height: FLOOR - 60, rx: 3, fill: '#3a3e45' }); mk('rect', { x: M.post - 14, y: FLOOR - 6, width: 40, height: 6, rx: 2, fill: '#2a2d33' }); }
+  if (M.mat) mk('rect', { x: M.mat[0], y: FLOOR - 7, width: M.mat[1], height: 8, rx: 4, fill: '#41618c' });
+  if (M.rope) R.rope = mk('ellipse', { fill: 'none', stroke: '#2a2d33', 'stroke-width': 3 });
   R.fwt = M.hold === 'hands' ? im('hold-dumbbell', fa) : null; R.f = { ...arm(fa), ...leg(fl) };
   const body = G(); R.hips = im(P.hips[0], body, col.leg); const near = G(); R.tee = im(P.tee[0], near, col.top, 'te' + n); R.head = im('side-head-' + k, near);
-  const nl = G(); svg.insertBefore(nl, near); const top = G(); R.wt = M.hold ? im('hold-dumbbell', top) : null; R.n = { ...leg(nl), ...arm(top) }; R.k = k; return R;
+  const nl = G(); svg.insertBefore(nl, near); const top = G(); if (M.band) R.band = mk('path', { fill: 'none', stroke: M.band.c, 'stroke-width': 5, 'stroke-linecap': 'round' }, top); if (M.loop) R.loop = mk('path', { fill: 'none', stroke: '#7a4bb0', 'stroke-width': 9 }, nl); R.wt = M.hold ? im('hold-dumbbell', top) : null; R.n = { ...leg(nl), ...arm(top) }; R.k = k; if (R.loop) nl.append(R.loop); if (R.band && M.band.to === 'chest') top.prepend(R.band); return R;
 }
 function draw(R, id, t) {
+  if (R.parts) { t %= R.M.end; const i = R.M.seq.findLastIndex(q => q.at <= t); R.parts.forEach((p, j) => { p.g.style.display = i === j ? '' : 'none'; }); return draw(R.parts[i].r, R.M.seq[i].id, t - R.M.seq[i].at); }
+  if (R.front) return drawFront(R, t);
   const J = joints(id, t), M = R.M;
   for (const s of ['f', 'n']) {
     const j = J[s], r = R[s]; hang(r.thigh, P.thigh, j.hip, j.knee); hang(r.short, P.short, j.hip, mid(j.hip, j.knee, .74)); hang(r.shin, P.shin, j.knee, j.ankle);
@@ -630,12 +763,15 @@ function draw(R, id, t) {
     if (r.hand) r.hand.setAttribute('transform', `translate(${j.h}) scale(.094) translate(-72 -128)`);
   }
   const hipTop = add(J.hip, J.lean, 26); hang(R.hips, P.hips, J.hip, hipTop); hang(R.tee, P.tee, add(J.hip, J.lean, 8), J.sh);
-  const nk = R.k === 'lenny' ? [268, 462] : [262, 462], c = add(J.neck, J.lean + 90, 4); R.head.setAttribute('transform', `translate(${c}) rotate(${J.head}) scale(.19) translate(${-nk[0]} ${-nk[1]})`);
-  if (R.wt) { if (M.hold === 'chest') { const h = J.n.h; R.wt.setAttribute('transform', `translate(${h[0] + 3} ${h[1] + 4}) rotate(${90 + J.lean * .5}) scale(.13) translate(-256 -256)`); } else for (const [e, s] of [[R.wt, 'n'], [R.fwt, 'f']]) e.setAttribute('transform', `translate(${J[s].h}) rotate(${J.lean * .06}) scale(.12) translate(-256 -256)`); }
-  const lift = M.box ? 0 : 1, x = M.line ? 182 : (J.n.ankle[0] + J.f.ankle[0]) / 2 + 8; R.shade.setAttribute('cx', M.line ? 182 : M.box ? J.hip[0] : x); R.shade.setAttribute('cy', M.box && J.hip[0] > 212 ? -99 : FLOOR + 3); R.shade.setAttribute('rx', M.line ? 130 : 50); R.shade.setAttribute('ry', 6);
-  R.marks.forEach((m, i) => m.setAttribute('x', 440 - ((t / M.end * 230 + i * 130) % 520)));
+  const nk = R.k === 'lenny' ? [268, 462] : [262, 462], c = add(J.neck, J.nk + 90, 4); R.head.setAttribute('transform', `translate(${c}) rotate(${J.head}) scale(.19) translate(${-nk[0]} ${-nk[1]})`);
+  if (R.wt) { if (M.hold === 'chest') { const h = J.n.h; R.wt.setAttribute('transform', `translate(${h[0] + 3} ${h[1] + 4}) rotate(${90 + J.lean * .5}) scale(.13) translate(-256 -256)`); } else for (const [e, s] of [[R.wt, 'n'], [R.fwt, 'f']]) if (e) e.setAttribute('transform', `translate(${J[s].h}) rotate(${M.curl ? 90 + J.wr : J.lean * (M.line ? 0 : .06)}) scale(.12) translate(-256 -256)`); }
+  if (R.band) { const a = M.band.from, h = M.band.to === 'hands' ? J.n.h : add(J.hip, J.lean, 62); R.band.setAttribute('d', `M${a}L${h}`); }
+  if (R.loop) { const c = mid(J.n.hip, J.n.knee, .8), a = Math.atan2(J.n.knee[1] - J.n.hip[1], J.n.knee[0] - J.n.hip[0]), d = [-Math.sin(a) * 13, Math.cos(a) * 13]; R.loop.setAttribute('d', `M${c[0] - d[0]} ${c[1] - d[1]}L${c[0] + d[0]} ${c[1] + d[1]}`); }
+  if (R.rope) { const a = t / M.end * 2 * Math.PI + Math.PI / 2, h = J.n.h, L = 72 + 40 * Math.abs(Math.sin(a)); R.rope.setAttribute('cx', L); R.rope.setAttribute('rx', L); R.rope.setAttribute('ry', 8); R.rope.setAttribute('transform', `translate(${h}) rotate(${a / rad})`); }
+  const lift = M.box ? 0 : 1, x = M.line ? 182 : Math.abs(J.lean) > 60 && J.lean < 0 || M.view === WIDE ? J.hip[0] : (J.n.ankle[0] + J.f.ankle[0]) / 2 + 8; R.shade.setAttribute('cx', M.line ? 182 : M.box ? J.hip[0] : x); R.shade.setAttribute('cy', M.box && J.hip[0] > 212 ? -99 : FLOOR + 3); R.shade.setAttribute('rx', M.line ? 130 : 50); R.shade.setAttribute('ry', M.above ? 0 : 6);
+  R.marks.forEach((m, i) => m.setAttribute('x', 440 - (((t / M.end * (M.scroll || 230 * (M.amp || 1) * (M.high ? .3 : 1))) + i * 130) % 520)));
 }
-return { MOVES, NAMES, build, draw, joints };
+return { MOVES, NAMES, get, fromList, build, draw, joints };
 })();
 
 /* ---------- HOME GYM: bucks, shop, and an athlete who grows with finished workouts ----------
@@ -1043,16 +1179,16 @@ const shelf = (k, fresh) => { const c = data(k); return `<svg class="won" viewBo
 /* the exercise examples: the boy himself, from the side, in his own shirt, shorts and shoes. DEMO (demo.js) knows the moves.
    demo() gives the empty frame, or '' when the move or a picture is missing and the old picture should show instead. */
 let demos = [], demoRaf = 0; const seen = new IntersectionObserver(es => es.forEach(e => { e.target.see = e.isIntersecting; }));
-const demo = (k, id, name) => !DEMO.MOVES[id] || !PLANS[k] || (geared && ![...DEMO.NAMES, 'part-arm-upper', 'part-arm-lower', 'part-sleeve-short', 'hold-dumbbell'].every(n => GP[n])) ? '' : `<svg class="demo" data-demo="${id}" data-k="${k}" viewBox="0 0 400 400" role="img" aria-label="${name}"></svg>`;
+const demo = (k, id, name) => !DEMO.get(id) || !PLANS[k] || (geared && ![...DEMO.NAMES, 'part-arm-upper', 'part-arm-lower', 'part-sleeve-short', 'part-leg-lower', 'part-short-leg', 'top-tee', 'face-' + k, 'hold-dumbbell'].every(n => GP[n])) ? '' : `<svg class="demo" data-demo="${id}" data-k="${k}" viewBox="0 0 400 400" role="img" aria-label="${name}"></svg>`;
 function moveDemos() {
   if (geared) for (const g of document.querySelectorAll('.demo:empty')) {
     const c = data(g.dataset.k), it = s => WE.find(w => w[0] === c.on[s]), P = it('leg'), top = col(c, it('top')[4]), leg = { khakis: '#c9ab78', jeans: '#4f79ad', ballpants: '#f4f2ee' }[P[0]] || col(c, P[4]), shoe = look1(it('feet'), c), id = g.dataset.demo;
-    if (![piece('side-top-tee', top), piece('part-sleeve-short', top), piece('side-hips', leg), piece('side-thigh-shorts', leg), piece(...shoe)].every(Boolean)) continue;   // still being colored: render() comes back here
-    g.r = DEMO.build(g, id, c.k, piece, { top, leg, shoe }); g.see = true; DEMO.draw(g.r, id, calm.matches ? DEMO.MOVES[id].end * .4 : performance.now() / 1000 % DEMO.MOVES[id].end); seen.observe(g); demos.push(g);
+    if (![piece('side-top-tee', top), piece('part-sleeve-short', top), piece('side-hips', leg), piece('side-thigh-shorts', leg), piece('top-tee', top), piece('part-short-leg', leg), piece(...shoe)].every(Boolean)) continue;   // still being colored: render() comes back here
+    g.r = DEMO.build(g, id, c.k, piece, { top, leg, shoe }); g.see = true; DEMO.draw(g.r, id, calm.matches ? DEMO.get(id).end * .4 : performance.now() / 1000 % DEMO.get(id).end); seen.observe(g); demos.push(g);
   }
   demos = demos.filter(g => g.isConnected || (seen.unobserve(g), false)); if (demos.length && !demoRaf && !calm.matches) demoRaf = requestAnimationFrame(demoLoop);
 }
-function demoLoop(t) { demoRaf = 0; demos = demos.filter(g => g.isConnected || (seen.unobserve(g), false)); for (const g of demos) if (g.see) DEMO.draw(g.r, g.dataset.demo, t / 1000 % DEMO.MOVES[g.dataset.demo].end); if (demos.length) demoRaf = requestAnimationFrame(demoLoop); }
+function demoLoop(t) { demoRaf = 0; demos = demos.filter(g => g.isConnected || (seen.unobserve(g), false)); for (const g of demos) if (g.see) DEMO.draw(g.r, g.dataset.demo, t / 1000 % DEMO.get(g.dataset.demo).end); if (demos.length) demoRaf = requestAnimationFrame(demoLoop); }
 const mount = () => { loadGear(); moveDemos(); if (!$('#rm')) return wake(); rig(); look(); if (!raf && !calm.matches) raf = requestAnimationFrame(loop); };
 const acts = {
   gcase: () => $('#tcase').scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }),
@@ -1565,8 +1701,9 @@ const thick = d => `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" s
 const LOOP = thick('<path d="M8 22a16 16 0 0 1 28-9l4 4M40 7v10H30M40 26a16 16 0 0 1-28 9l-4-4M8 41V31h10"/>'), DOWN = thick('<path d="M24 6v34M12 29l12 12 12-12"/>'), CLOCK = thick('<circle cx="24" cy="27" r="16"/><path d="M24 18v9l6 4M18 5h12"/>');
 const clockText = s => s > 59 ? Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') : s + ' sec';
 const timed = x => { const m = /^(.*), (\d+) (sec|min)$/.exec(x); return m ? [m[1], m[2] * (m[3] === 'min' ? 60 : 1)] : [x]; };   // 'High knees, 30 sec' gets a 30-second timer
-const moveOf = d => d.id === 'push-up' && /bench/i.test(d.load || '') ? 'push-up-bench' : d.id;   // PJ's easier version has its own example
-const photo = x => { const d = x.img ? { id: x.img, name: DRILLS[x.img][0], cat: DRILLS[x.img][1] } : x; return `<button class="pic" id="pic-${d.id}" data-a="look" data-d="${d.id}" data-n="${esc(d.name)}" data-m="${moveOf(d)}" aria-label="See ${esc(d.name)} bigger">${GYM.demo(V.kid, moveOf(d), esc(d.name)) || pic(d)}</button>`; };
+// which example shows for a drill: warm-ups and circuits play the moves on their own list, and some drills have an easier or loaded version
+const moveOf = d => (d.steps || (/^warmup/.test(d.id) && d.list) ? DEMO.fromList((d.steps || d.list).map(x => Array.isArray(x) ? x[0] : x)) : '') || (d.id === 'push-up' && /bench/i.test(d.load || '') ? 'push-up-bench' : d.id === 'reverse-lunge' && d.lb ? 'reverse-lunge-db' : d.id === 'side-plank' && /dip/i.test(d.name) ? 'side-plank-dip' : d.id);
+const photo = x => { const mv = moveOf(x), d = x.img ? { id: x.img, name: DRILLS[x.img][0], cat: DRILLS[x.img][1] } : x; return `<button class="pic" id="pic-${d.id}" data-a="look" data-d="${d.id}" data-n="${esc(d.name)}" data-m="${esc(mv)}" aria-label="See ${esc(d.name)} bigger">${GYM.demo(V.kid, mv, esc(d.name)) || pic(d)}</button>`; };
 function body(k, D, list, s, each) {
   const ps = parts(k, D, list), off = s?.fin || !can(k) ? 'disabled' : '', fin = p => p.ex.every(d => s?.done?.[d.id]);
   return `<ol class="plan">${ps.map((p, i) => `<li class="${fin(p) ? 'ok' : ''}"><i>${i + 1}</i><b>${esc(p.t)}</b><span>${fin(p) ? 'Done' : `${p.sum}, ${p.ex.length * each} XP`}</span></li>`).join('')}</ol>${ps.map((p, i) => PART[p.type](p, k, s, off, i)).join('')}`;
