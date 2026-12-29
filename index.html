@@ -218,7 +218,7 @@ const firebaseConfig = {
   messagingSenderId: "918568066537",
   appId: "1:918568066537:web:3d9dd889fbb62d05103f78"
 };
-const BUILD = '35bbdecf2a';
+const BUILD = 'b0b064ff5a';
 const FIREBASE_VERSION = '13.5.1';
 
 /* ---------- DRILLS: name, type, coach's cue. Picture = images/<id>.png ---------- */
@@ -731,30 +731,34 @@ function hang(el, [, a, b, w], A, Z) {
 }
 /* builds him inside an svg: src(name, tint) gives a picture's address; col = shirt and shorts colors */
 let uid = 0;
+/* how low the front of each collar sits, in the shirt picture, and the part of the shirt that goes in front of his neck */
+const COLLAR = { tee: 111, camo: 111, dye: 111, star: 111, bolt: 111, flame: 111, stripe: 111, raglan: 107, jersey: 111, tank: 130, long: 106, sweat: 99, hood: 122 };
+const collar = (n, lim, back) => { const w = n === 'hood' ? 83 : 78, y0 = n === 'hood' ? 44 : 65, b = back ? 76 : COLLAR[n] || 111, c = n === 'hood' || n === 'jersey' ? `Q${256 - w * .55} ${b - 8} 256 ${b}Q${256 + w * .55} ${b - 8} ${256 + w} ${y0}` : `A${w} ${b - y0} 0 0 0 ${256 + w} ${y0}`, L = Math.max(lim, 40); return L > w ? `M${256 - w} ${y0}${c}H${256 + L}V240H${256 - L}V${y0}z` : `M${256 - L} ${y0 + (b - y0) * Math.sqrt(1 - (L / w) ** 2)}Q256 ${b + (b - y0) * (1 - Math.sqrt(1 - (L / w) ** 2))} ${256 + L} ${y0 + (b - y0) * Math.sqrt(1 - (L / w) ** 2)}V240H${256 - L}z`; };
+const HAIR = 'M0 349H175L193 378 196 407 195 433 183 460V512H0zM512 349H358L335 378 333 407 333 436 345 460V512H512z';   // the long hair that falls in front of Lenny's shirt
 const LM = { ua: ['part-arm-upper', 92, 418, .096], fa: ['part-arm-lower', 95, 410, .094], slv: ['part-sleeve-short', 150, 400, .073], th: ['part-short-leg', 104, 440, .108], sh: ['part-leg-lower', 98, 440, .108] };
 function buildFront(M, svg, n, k, src, col) {
   const mk = (t, a, to) => { const e = document.createElementNS(NS, t); for (const i in a) e.setAttribute(i, a[i]); to.append(e); return e; }, z = M.z || 1.6, S = 22;
   svg.setAttribute('viewBox', '10 14 380 380'); svg.innerHTML = ''; mk('rect', M.prone ? { x: 128, y: 6, width: 144, height: 372, rx: 12, fill: '#41618c', opacity: .85 } : { x: -200, y: FLOOR, width: 800, height: 200, fill: '#000', opacity: .07 }, svg);
   const g = mk('g', { transform: `translate(200 ${FLOOR + 4}) scale(${z}) translate(-200 -294)` }, svg), im = (name, tint, to = g, o = {}) => mk('image', { href: src(name, tint), width: 512, height: 512, ...o }, to), two = (name, tint) => [0, 1].map(() => im(name, tint));
   const R = { M, front: 1, props: [] }, prop = q => { let e; if (q.n) e = im(q.n, 0, g, q.s ? { width: q.s, height: q.s } : {}); else { e = mk(q.tag, q.a, g); if (q.html) e.innerHTML = q.html; } R.props.push([e, q]); }; (M.props || []).filter(q => q.to === 'back').forEach(prop); R.shade = mk('ellipse', { fill: '#000', opacity: .16, cy: 293, ry: 4 }, g); if (M.line0) mk('path', { d: 'M196 298h8l3 14h-14z', fill: '#fff' }, g);
-  R.sh = two(LM.sh[0]); R.shoe = two(...col.shoe); R.th = two(LM.th[0], col.leg);
+  const toes = !(M.side || M.back || M.prone) && col.toe; if (toes) R.rim = two(...col.rim); R.sh = two(LM.sh[0]); R.shoe = two(...(toes || col.shoe)); R.th = two(LM.th[0], col.leg);
   R.ua = two(LM.ua[0]); R.slv = two(LM.slv[0], col.top); R.body = mk('g', {}, g);
-  R.body.innerHTML = `<path d="M${-S * .62} 48H${S * .62}L${S * .5} 72L0 79L${-S * .5} 72z" fill="${col.leg}"/><clipPath id="fb${n}"><path d="M185 40H327L402 100Q380 170 379 225L392 470H120L133 225Q132 170 110 100z"/></clipPath><g transform="translate(${-256 * 2 * S / 286} -20) scale(${2 * S / 286} .192)"><image href="${src('top-tee', col.top)}" width="512" height="512" clip-path="url(#fb${n})"/></g><g class="hd"><image href="${src(M.prone || M.back ? 'side-back-' + k : 'face-' + k)}" width="512" height="512" transform="translate(-38.4 ${3 - 70.5}) scale(.15)"/></g>`;
-  R.head = R.body.querySelector('.hd'); R.fa = two(LM.fa[0]); if (M.back) g.insertBefore(R.fa[0], R.ua[0]), g.insertBefore(R.fa[1], R.ua[0]);
+  R.body.innerHTML = `<linearGradient id="fp${n}" x1="0" y1="0" x2="0" y2="1"><stop offset=".86" stop-color="${col.leg}"/><stop offset="1" stop-color="${col.leg}" stop-opacity=".9"/></linearGradient><path d="M${-S * .62} 48H${S * .62}L${S * .5} 72L0 79L${-S * .5} 72z" fill="url(#fp${n})"/><clipPath id="fb${n}"><path d="M165 40H347L366 82Q382 120 373 225L392 470H120L139 225Q130 120 146 82z"/></clipPath><g transform="translate(${-256 * 2 * S / 286} -20) scale(${2 * S / 286} .192)"><image href="${src('top-tee', col.top)}" width="512" height="512" clip-path="url(#fb${n})"/></g><g class="hd"><image href="${src(M.prone || M.back ? 'side-back-' + k : 'face-' + k)}" width="512" height="512" transform="translate(-38.4 ${3 - 70.5}) scale(.15)"/></g><clipPath id="fc${n}"><path d="${collar('tee', 13.6 * 286 / 2 / S, M.prone || M.back)}"/></clipPath><g transform="translate(${-256 * 2 * S / 286} -20) scale(${2 * S / 286} .192)"><image href="${src('top-tee', col.top)}" width="512" height="512" clip-path="url(#fc${n})"/></g>${k === 'lenny' && !M.prone && !M.back ? `<g class="hd"><clipPath id="fh${n}"><path d="${HAIR}"/></clipPath><g transform="translate(-38.4 ${3 - 70.5}) scale(.15)"><image href="${src('face-lenny')}" width="512" height="512" clip-path="url(#fh${n})"/></g></g>` : ''}`;
+  R.head = [...R.body.querySelectorAll('.hd')]; R.fa = two(LM.fa[0]); R.full = src('part-arm-lower-full'); R.part = src('part-arm-lower'); if (M.back) g.insertBefore(R.fa[0], R.ua[0]), g.insertBefore(R.fa[1], R.ua[0]);
   if (M.band0 || M.band2) R.band = mk('path', { fill: 'none', stroke: M.bc || M.band2, 'stroke-width': 3, 'stroke-linecap': 'round' }, g); if (M.band0) { mk('rect', { x: M.band0[0] - 6, y: 110, width: 6, height: 184, rx: 2, fill: '#3a3e45' }, g); g.append(...R.fa); }
   if (M.hold) R.wt = two('hold-dumbbell'); (M.props || []).filter(q => q.to !== 'back').forEach(prop); if (M.props?.some(q => /landmine|bat/.test(q.n))) g.append(...R.fa); return R;
 }
 function drawFront(R, t) {
   const M = R.M, K = pose(M, t), S = 22, fold = K.fold || 1, a = (K.r || 0) * rad, on = (x, up) => { const y = -up * fold; return [K.c[0] + x * Math.cos(a) - y * Math.sin(a), K.c[1] + x * Math.sin(a) + y * Math.cos(a)]; }, set = (e, v) => e.setAttribute('transform', v);
   const lm = (e, q, A, Z, w = 1, len = 1) => { const [, top, bot, th] = LM[q], L = Math.hypot(Z[0] - A[0], Z[1] - A[1]) * len; set(e, `translate(${A}) rotate(${Math.atan2(Z[1] - A[1], Z[0] - A[0]) / rad - 90}) scale(${w * th} ${L / (bot - top)}) translate(-256 ${-top})`); };
-  set(R.body, `translate(${K.c}) rotate(${K.r || 0}) scale(1 ${fold}) translate(0 -67)`); set(R.head, `rotate(${K.head ?? -(K.r || 0) * .6}) scale(1 ${1 / fold})`);
+  set(R.body, `translate(${K.c}) rotate(${K.r || 0}) scale(1 ${fold}) translate(0 -67)`); R.head.forEach(e => set(e, `rotate(${K.head ?? -(K.r || 0) * .6}) scale(1 ${1 / fold})`));
   const hands = [];
   for (const i of [0, 1]) {
     const s = i ? 1 : -1, f = K['f' + i], H = on(s * 9, 0), ank = [f[0], f[1] - 3]; let kn = K['k' + i], ft = ank;
     if (!kn) { [kn, ft] = bend(H, ank, 33, 33, s); const m = mid(H, ft, .5), o = Math.hypot(kn[0] - m[0], kn[1] - m[1]), q = M.wide ? o / (o + 9) : .3; kn = mid(m, kn, q); }   /* most of a knee bend points at the viewer */ lm(R.sh[i], 'sh', kn, ft); lm(R.th[i], 'th', [H[0] + s * Math.cos(a), H[1] - 1], [kn[0], kn[1] + (M.side ? 0 : 2)], 1, 1.04);
-    set(R.shoe[i], `translate(${ft}) rotate(${f[2]}) translate(0 11) scale(${s * .081} .086) translate(-138 -370)`);
+    for (const e of R.rim ? [R.rim[i], R.shoe[i]] : [R.shoe[i]]) set(e, `translate(${ft}) rotate(${f[2]}) translate(0 11) ` + (R.rim ? `scale(${s * .066} .066) translate(-253 -452)` : `scale(${s * .057} .086) translate(-138 -370)`));
     const sh = on(s * 19, 59), ab = K.hp ? [K.hp[0] + s * 3, K.hp[1]] : K['ha' + i], h = ab ? [ab[0] - sh[0], ab[1] - sh[1]] : K['h' + i], P = [sh[0] + h[0], sh[1] + h[1]], eo = K['e' + i]; let e, p = P; if (eo) e = [sh[0] + eo[0], sh[1] + eo[1]]; else { const d = Math.hypot(...h), l = Math.max(24, d * .51); [e, p] = bend(sh, P, l, l, s); }
-    lm(R.ua[i], 'ua', sh, e); lm(R.slv[i], 'slv', sh, e, 1, .55); const g = K.g || 1; lm(R.fa[i], 'fa', e, p, s * g); hands.push(p); if (R.wt) set(R.wt[i], `translate(${p}) scale(.088) translate(-256 -256)`);
+    lm(R.ua[i], 'ua', sh, e); lm(R.slv[i], 'slv', sh, e, 1, .55); const g = K.g || 1, c = on(0, 59), q = Math.abs(e[0] - c[0]) < 20 && !M.back && !M.prone && !R.long; if (R.full && R.fa[i].full !== q) { R.fa[i].full = q; R.fa[i].setAttribute('href', q ? R.full : R.part); } lm(R.fa[i], 'fa', e, p, s * g); hands.push(p); if (R.wt) set(R.wt[i], `translate(${p}) scale(.088) translate(-256 -256)`);
   }
   if (R.band) R.band.setAttribute('d', M.band2 ? `M${hands[0]}L${hands[1]}` : `M${M.band0}L${mid(hands[0], hands[1], .3)}`);
   const H = { h: hands, hp: K.hp }; for (const [e, q] of R.props) place(e, q.f(H, (t % M.end + M.end) % M.end, K));
@@ -810,7 +814,7 @@ function draw(R, id, t) {
   const lift = M.box ? 0 : 1, x = M.line ? 182 : Math.abs(J.lean) > 60 && J.lean < 0 || M.view === WIDE ? J.hip[0] : (J.n.ankle[0] + J.f.ankle[0]) / 2 + 8; R.shade.setAttribute('cx', M.line ? 182 : M.box ? J.hip[0] : x); R.shade.setAttribute('cy', M.box && J.hip[0] > 212 ? -99 : FLOOR + 3); R.shade.setAttribute('rx', M.line ? 130 : 50); R.shade.setAttribute('ry', M.above ? 0 : 6);
   R.marks.forEach((m, i) => m.setAttribute('x', 440 - (((t / M.end * (M.scroll || 230 * (M.amp || 1) * (M.high ? .3 : 1))) + i * 130) % 520)));
 }
-return { MOVES, NAMES, get, fromList, build, draw, joints };
+return { COLLAR, HAIR, collar, MOVES, NAMES, get, fromList, build, draw, joints };
 })();
 
 /* ---------- HOME GYM: bucks, shop, and an athlete who grows with finished workouts ----------
@@ -969,7 +973,7 @@ function gear(id,x){id=CUT[id]||id;return id==='band'||id==='teamband'?L('M-20-4
 const GP = {}, TINT = {}; let gearing = 0, geared = 0;
 const GEAR = ['face-lenny', 'face-oz', 'face-pj', ...['arm-upper', 'arm-lower', 'leg-lower', 'sleeve-short', 'sleeve-upper', 'sleeve-lower', 'short-leg', 'pants-upper', 'pants-lower'].map(n => 'part-' + n),
   ...['tee', 'long', 'sweat', 'hood', 'tank', 'raglan', 'stripe', 'camo', 'star', 'bolt', 'dye', 'flame', 'jersey'].map(n => 'top-' + n), ...['shorts', 'sweats', 'khakis', 'jeans', 'ballpants'].map(n => 'leg-' + n),
-  ...['trainers', 'sneakers', 'boots', 'lifters', 'runners', 'cleats', 'hightops'].map(n => 'feet-' + n), ...['cap', 'back', 'beanie', 'band', 'bucket', 'helmet', 'cowboy', 'viking', 'crown'].map(n => 'head-' + n),
+  ...['trainers', 'sneakers', 'boots', 'lifters', 'runners', 'cleats', 'hightops'].flatMap(n => ['feet-' + n, 'front-' + n]), ...['cap', 'back', 'beanie', 'band', 'bucket', 'helmet', 'cowboy', 'viking', 'crown'].map(n => 'head-' + n),
   ...['belt', 'cape', 'chain', 'cross', 'gloves', 'medal', 'phones', 'shades', 'wrist'].map(n => 'extra-' + n)].map(n => 'gear/' + n)
   .concat(['case', 'case-small', 'coin', 'eyeblack', 'medal-bronze', 'medal-silver', 'medal-gold', 'hold-dumbbell', 'hold-bar', 'hold-plate', 'hold-glove', ...['first', 'week', 'round', 'road', 'pr', 'clean', 'mob', 'speed', 'bros', 'month', 'pr20', 'season', 'owner', 'prac', 'hike'].map(n => 'trophy-' + n)].map(n => 'extras/' + n), ['scene-lenny', 'scene-oz', 'scene-pj', 'clouds', 'glow', 'net', 'baseball', 'home-plate', 'hold-bat-wood', 'hold-bat-metal', 'hold-football'].map(n => 'home/' + n), DEMO.NAMES.map(n => 'side/' + n));
 /* the picture for a piece of clothing, and the color to give it (0 = it has its own colors) */
@@ -985,25 +989,60 @@ function look1([id, , , s, x, p], c) {
 }
 async function loadGear() { if (gearing) return; gearing = 1; await Promise.all(GEAR.map(n => new Promise(done => { const i = new Image(); i.onload = () => { GP[n.split('/')[1]] = i; done(); }; i.onerror = done; i.src = `images/${n}.webp`; }))); geared = 1; render(true); ['lenny', 'oz', 'pj'].forEach((k, i) => setTimeout(() => { try { worn(k); } catch {} }, 150 + i * 250)); }
 let redo = 0;
+/* where each tongue starts, peaks and ends */
+const TONGUE = { trainers: [198, 221, 201, 314, 221], runners: [207, 229, 201, 313, 227], cleats: [191, 226, 198, 313, 226], hightops: [205, 126, 109, 320, 124], lifters: [182, 224, 199, 308, 222], sneakers: [195, 219, 198, 305, 221], boots: [191, 127, 105, 301, 125] };
+/* Touch-ups made once, right after a picture loads and before it is colored: collars wide enough for his neck, arms and legs that melt into each other at the joints,
+   and patterned sleeves (camo, tie-dye, stripes) cut from the shirt itself. */
+const PRINTS = ['camo', 'dye', 'stripe'], done1 = new Set(), soft = (v, a, b) => { const q = Math.min(1, Math.max(0, (v - a) / (b - a))); return q * q * (3 - 2 * q); };
+const FADE = { 'part-arm-lower': y => soft(y, 60, 108), 'part-pants-lower': y => soft(y, 50, 104), 'part-pants-upper': y => 1 - soft(y, 424, 456), 'part-sleeve-lower': y => soft(y, 44, 112) };
+function pixels(i) { const v = document.createElement('canvas'); v.width = i.naturalWidth; v.height = i.naturalHeight; const x = v.getContext('2d', { willReadFrequently: true }); x.drawImage(i, 0, 0); return { v, x, d: x.getImageData(0, 0, v.width, v.height) }; }
+function keep(n, { v, x, d }) { x.putImageData(d, 0, 0); v.src = URL.createObjectURL(new Blob([Uint8Array.from(atob(v.toDataURL().split(',')[1]), q => q.charCodeAt(0))], { type: 'image/png' })); v.naturalWidth = v.width; v.naturalHeight = v.height; GP[n] = v; }
+function touchUp(n) {
+  if (done1.has(n)) return; const m = /^(slv|side)-(camo|dye|stripe)$/.exec(n);
+  try {
+    if (m) {
+      const base = GP[m[1] === 'slv' ? 'part-sleeve-short' : 'side-top-tee'], top = GP['top-' + m[2]]; if (!base || !top) return; done1.add(n);
+      const B = pixels(base), T = pixels(top), W = B.v.width, w = T.v.width, p = B.d.data, q = T.d.data;
+      for (let y = 0; y < W; y++) for (let X = 0; X < W; X++) { const o = (y * W + X) * 4; if (!p[o + 3]) continue; const u = Math.round((.31 + .38 * X / W) * w), z = Math.round((.27 + .55 * y / W) * w), a = (z * w + u) * 4, s = Math.min(1.15, p[o] / 205); for (let j = 0; j < 3; j++) p[o + j] = q[a + j] * s; }
+      return keep(n, B);
+    }
+    if (!GP[n]) return; done1.add(n);
+    if (FADE[n]) { if (n === 'part-arm-lower') { GP[n + '-full'] = GP[n]; done1.add(n + '-full'); } const B = pixels(GP[n]), W = B.v.width, p = B.d.data; for (let y = 0; y < W; y++) { const f = FADE[n](y / W * 512); if (f < 1) for (let X = 0; X < W; X++) p[(y * W + X) * 4 + 3] *= f; } return keep(n, B); }
+    if (/^front-/.test(n)) {
+      const { v, x } = pixels(GP[n]), k = v.width / 512, [a, b, t, c, d] = TONGUE[n.slice(6)], up = y => y - (y - t) / .75; GP[n + '-full'] = GP[n]; done1.add(n + '-full');
+      x.scale(k, k); x.globalCompositeOperation = 'destination-out'; x.beginPath(); x.moveTo(0, 0); x.lineTo(0, b); x.lineTo(a, b); x.bezierCurveTo(a + 8, up(b), c - 8, up(d), c, d); x.lineTo(512, d); x.lineTo(512, 0); x.fill();
+      return keep(n, { v, x, d: x.getImageData(0, 0, v.width, v.height) });
+    }
+    if (/^face-/.test(n)) { const B = pixels(GP[n]), p = B.d.data; for (let o = Math.round(B.v.height * .6) * B.v.width * 4; o < p.length; o += 4) { const a = Math.min(p[o], p[o + 1], p[o + 2]), z = Math.max(p[o], p[o + 1], p[o + 2]); if (a > 150 && z - a < 70) p[o + 3] = 0; } return keep(n, B); }   // pale scraps left between his curls
+    if (/^top-/.test(n) && n !== 'top-hood') {
+      const B = pixels(GP[n]), W = B.v.width, p = B.d.data, s = p.slice(), R0 = 66, R1 = 143;
+      for (let y = 0; y < W; y++) { const f = 1 + .37 * (1 - soft(y / W * 512, 112, 215)); if (f < 1.002) break;
+        for (let X = 0; X < W; X++) { const u = (X + .5) / W * 512 - 256, a = Math.abs(u); if (a >= R1) continue; const b = a < R0 * f ? a / f : R0 + (a - R0 * f) * (R1 - R0) / (R1 - R0 * f), g = (256 + Math.sign(u) * b) / 512 * W - .5, l = Math.max(0, Math.floor(g)), t = g - l, o = (y * W + X) * 4, i = (y * W + l) * 4, A = s[i + 3] * (1 - t), D = s[i + 7] * t, Q = A + D; for (let j = 0; j < 3; j++) p[o + j] = Q ? (s[i + j] * A + s[i + 4 + j] * D) / Q : 0; p[o + 3] = Q; } }
+      keep(n, B);
+    }
+  } catch {}
+}
 function piece(n, c) {                            // the address of a piece, colored if asked; empty until it is ready
+  touchUp(n);
   if (!GP[n]) return ''; if (!c) return GP[n].src; const key = n + c; if (key in TINT) return TINT[key]; TINT[key] = '';
-  const i = GP[n], v = document.createElement('canvas'); v.width = i.naturalWidth; v.height = i.naturalHeight; const x = v.getContext('2d'), k = [1, 3, 5].map(q => parseInt(c.slice(q, q + 2), 16) / 226), shoe = n.startsWith('feet'), only = n === 'extra-medal' ? 1 : n === 'top-raglan' ? 2 : 0, W = v.width;
-  try { x.drawImage(i, 0, 0); const d = x.getImageData(0, 0, v.width, v.height), p = d.data; for (let q = 0; q < p.length; q += 4) { const X = q / 4 % W / W * 512, Y = (q / 4 / W | 0) / W * 512; if (only === 1 ? Math.max(p[q], p[q + 1], p[q + 2]) - Math.min(p[q], p[q + 1], p[q + 2]) > 26 : only === 2 && Math.abs(X - 256) < Math.min(122, 56 + (Y - 70) * .45)) continue;   // the gold stays gold, and a baseball tee keeps its white body
-    const w = shoe ? Math.max(0, Math.min(1, (p[q + 1] - 238) / 10)) : 0; for (let j = 0; j < 3; j++) p[q + j] = p[q + j] * (w + (1 - w) * k[j]); } x.putImageData(d, 0, 0); v.toBlob(b => { TINT[key] = URL.createObjectURL(b); clearTimeout(redo); redo = setTimeout(() => render(true), 60); }); } catch {}
+  const i = GP[n], v = document.createElement('canvas'); v.width = i.naturalWidth; v.height = i.naturalHeight; const x = v.getContext('2d'), k = [1, 3, 5].map(q => parseInt(c.slice(q, q + 2), 16) / 226), shoe = /^(feet|front)-/.test(n), toe = n.startsWith('front-sneakers'), only = n === 'extra-medal' ? 1 : n === 'top-raglan' ? 2 : 0, W = v.width;
+  try { x.drawImage(i, 0, 0); const d = x.getImageData(0, 0, v.width, v.height), p = d.data; for (let q = 0; q < p.length; q += 4) { const X = q / 4 % W / W * 512, Y = (q / 4 / W | 0) / W * 512; if (toe && Y > (Math.abs(X - 261) < 101 ? 349 + 37 * ((X - 261) / 101) ** 2 : X < 148 ? 300 : 380)) continue;   // the canvas sneaker keeps its white rubber
+    if (only === 1 ? Math.max(p[q], p[q + 1], p[q + 2]) - Math.min(p[q], p[q + 1], p[q + 2]) > 26 : only === 2 && Math.abs(X - 256) < (Y > 235 ? 200 : Math.min(124, 70 + (Y - 70) * .4))) continue;   // the gold stays gold, and a baseball tee keeps its white body
+    const w = shoe && p[q + 3] > 200 ? Math.max(0, Math.min(1, (p[q + 1] - 238) / 10)) : 0; for (let j = 0; j < 3; j++) p[q + j] = p[q + j] * (w + (1 - w) * k[j]); } x.putImageData(d, 0, 0); v.toBlob(b => { TINT[key] = URL.createObjectURL(b); clearTimeout(redo); redo = setTimeout(() => render(true), 60); }); } catch {}
   return '';
 }
 /* which pictures he needs right now, or null */
 function outfit(c) {
   const it = s => WE.find(w => w[0] === c.on[s]), T = it('top'), P = it('leg'), F = it('feet'), H = it('head'), g = e => { const [n, t] = look1(e, c); return piece(n, t); };
   const cut = T[5], tc = col(c, T[4]), pc = { khakis: '#c9ab78', jeans: '#4f79ad', ballpants: '#f4f2ee' }[P[0]] || col(c, P[4]), long = cut === 'crew' || cut === 'hood', pants = P[5] === 'long', sc = cut === 'raglan' ? c.c : cut === 'stripe' ? '#ffffff' : cut === 'dye' ? '#35a9e0' : tc;
-  const o = { pc, face: piece('face-' + c.k), au: piece('part-arm-upper'), al: piece('part-arm-lower'), ll: piece('part-leg-lower'), top: g(T), leg: piece(pants ? 'part-pants-upper' : 'part-short-leg', pc), foot: g(F), hat: H ? g(H) : 1,
-    slv: cut === 'tank' ? 1 : piece(long ? 'part-sleeve-upper' : 'part-sleeve-short', sc), sl: long ? piece('part-sleeve-lower', sc) : 1, pl: pants ? piece('part-pants-lower', pc) : 1 };
+  const o = { pc, face: piece('face-' + c.k), au: piece('part-arm-upper'), al: piece('part-arm-lower'), ll: pants ? piece('part-sleeve-upper', pc) : piece('part-leg-lower'), top: g(T), leg: piece(pants ? 'part-pants-upper' : 'part-short-leg', pc), foot: piece(...toeOf(look1(F, c))), rim: piece(...(([n, t]) => [n + '-full', t])(toeOf(look1(F, c)))), hat: H ? g(H) : 1,
+    slv: cut === 'tank' ? 1 : PRINTS.includes(cut) ? piece('slv-' + cut) : piece(long ? 'part-sleeve-upper' : 'part-sleeve-short', sc), sl: long ? piece('part-sleeve-lower', sc) : 1, pl: pants ? piece('part-pants-lower', pc) : 1 };
   for (const w of WE) if (w[3] === 'extra' && w[0] !== 'eyeblack' && wears(c, w[0])) o['x' + w[0]] = g(w);
   if (!Object.values(o).every(Boolean)) return null;
-  return Object.assign(o, { long, pants, cut, hatId: H && (HATS[H[0]] || 'cap') });
+  return Object.assign(o, { long, pants, cut, tn: look1(T, c)[0], hatId: H && (HATS[H[0]] || 'cap') });
 }
 /* where each hat sits on the 512 wide face: left, top, width, and how much hair to hide above */
-const HAT = { cap: [62, -98, 388, 165], back: [66, -92, 380, 150], beanie: [62, -112, 388, 170], band: [78, 2, 356, 0], bucket: [24, -146, 464, 150], helmet: [52, -72, 408, 170], cowboy: [-18, -190, 548, 130], viking: [6, -160, 500, 150], crown: [96, -132, 320, 0] };
+const HAT = { cap: [62, -98, 388, 165], back: [66, -92, 380, 150], beanie: [62, -112, 388, 170], band: [78, 2, 356, 0], bucket: [24, -146, 464, 150], helmet: [52, -72, 408, 170], cowboy: [-18, -190, 548, 130], viking: [6, -160, 500, 150], crown: [92, -112, 328, 0] };
 const chains=c=>{const X=id=>wears(c,id);return `${X('chain')?c.cross?L('M-9-3q9 22 18 0','#d5dae1',3)+L('M0 7v15M-5 12h10','#5d646e',6)+L('M0 7v15M-5 12h10','#e6eaf0',3.6):L('M-9-3q9 22 18 0','#e0a100',3.5)+O(0,10,4,'#e0a100',1):''}${X('medal')?L('M-8-4 0 24 8-4',c.c,4)+O(0,27,7,'#ffd21f',1)+O(0,27,3.5,'#e0a100',1):''}`};
 /* the athlete: joints worked out each frame, limb thickness from finished workouts */
 function rig(el=$('#av')){av=el;const g=av,c=C,m=muscle(c.w),mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const i in a)e.setAttribute(i,a[i]);g.append(e);return e},ln=(s,w)=>mk('path',{fill:'none',stroke:s,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'});
@@ -1015,21 +1054,23 @@ function rig(el=$('#av')){av=el;const g=av,c=C,m=muscle(c.w),mk=(t,a)=>{const e=
  pose(0)}
 /* a limb picture: x = its middle, top and bot = where the joints are, all in 512ths */
 const LIMB = { au: [256, 92, 418, 134], al: [256, 95, 410, 136], fore: [256, 95, 352, 136], ll: [256, 98, 440, 134], leg: [256, 104, 440, 208], slv: [256, 150, 400, 261], sl: [256, 116, 446, 139], pl: [256, 90, 445, 158] };
+const FAINT = '#d98a50';   // his skin inside a wide collar
 function rigPix(g, c, m, o, mk) {
   g.replaceChildren(g.firstChild); const im = (href, p = g) => { const e = document.createElementNS(NS, 'image'); e.setAttribute('href', href); e.setAttribute('width', 512); e.setAttribute('height', 512); p.append(e); return e; }, two = h => [0, 1].map(() => im(h));
-  const S = 20 + 9 * m, bar = mk('g', {}), fb = two(o.foot), ls = two(o.ll), lt = two(o.leg), ft = two(o.foot), au = two(o.au), slv = o.slv === 1 ? null : two(o.slv), body = mk('g', {}), X = id => wears(c, id), k = .15, hat = o.hat !== 1;
+  const S = 20 + 9 * m, bar = mk('g', {}), fb = two(o.rim), ls = two(o.ll), lt = two(o.leg), ft = two(o.foot), au = two(o.au), slv = o.slv === 1 ? null : two(o.slv), body = mk('g', {}), X = id => wears(c, id), k = .15, hat = o.hat !== 1;
   const sx = 2 * S / 286, sy = .192, cy = 3 - 470 * k;   // shirt: 286 wide between the shoulder seams, 65 to 445 tall
-  const clip = o.long ? `M${o.cut === 'hood' ? '138 15H374' : '185 40H327'}L402 100Q375 170 374 250L388 440L380 470H132L124 440L138 250Q137 170 110 100z` : 'M185 40H327L402 100Q380 170 379 225L392 470H120L133 225Q132 170 110 100z';
+  const clip = o.long ? `M${o.cut === 'hood' ? '138 15H374' : '185 40H327'}L402 100Q375 170 374 250L388 440L380 470H132L124 440L138 250Q137 170 110 100z` : 'M165 40H347L366 82Q382 120 373 225L392 470H120L139 225Q130 120 146 82z';
+  const tn = o.cut === 'hood' ? 'hood' : /top-(\w+)/.exec(o.tn)[1];
   const [hx, hy, hw, hair] = HAT[o.hatId] || [0, 0, 0, 0], pic = (n, x, y, w, t = '') => o['x' + n] ? `<image href="${o['x' + n]}" x="${x}" y="${y}" width="${w}" height="${w}" ${t}/>` : '';
   const phones = (box, h, y = 0) => o.xphones ? `<svg x="-54" y="${y - 74}" width="620" height="${h}" viewBox="${box}" preserveAspectRatio="none"><image href="${o.xphones}" width="512" height="512"/></svg>` : '';   // the band goes over his hair or hat, the ear cups sit behind his cheeks
-  body.innerHTML = `<path d="M${-S * .62} 48H${S * .62}L${S * .5} 72L0 79L${-S * .5} 72z" fill="${mix(o.pc, -.13)}"/><path d="M0 66V79" stroke="#0006" stroke-width="1.2"/><clipPath id="tp-${c.k}"><path d="${clip}"/></clipPath><g transform="translate(${-256 * sx} -20) scale(${sx} ${sy})"><image href="${o.top}" width="512" height="512" clip-path="url(#tp-${c.k})"/></g>${o.cut === 'num' ? `<text x="${S * .5}" y="27" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="15" fill="#fff">1</text>` : ''}${pic('belt', -S * 1.14, 49 - S * .72, S * 2.28, `preserveAspectRatio="none" style="height:${S * 1.44}px"`)}${pic('medal', -19, -9, 38)}`
+  body.innerHTML = `<linearGradient id="pv-${c.k}" x1="0" y1="0" x2="0" y2="1"><stop offset=".86" stop-color="${mix(o.pc, -.13)}"/><stop offset="1" stop-color="${mix(o.pc, -.13)}" stop-opacity=".9"/></linearGradient><path d="M${-S * .62} 48H${S * .62}L${S * .5} 72L0 79L${-S * .5} 72z" fill="url(#pv-${c.k})"/><path d="M0 66V76" stroke="#0005" stroke-width="1"/><clipPath id="tp-${c.k}"><path d="${clip}"/></clipPath><g transform="translate(${-256 * sx} -20) scale(${sx} ${sy})"><image href="${o.top}" width="512" height="512" clip-path="url(#tp-${c.k})"/></g>${pic('belt', -S * 1.14, 49 - S * .72, S * 2.28, `preserveAspectRatio="none" style="height:${S * 1.44}px"`)}<ellipse cy="-7" rx="${Math.min(13, 76 * sx)}" ry="${(DEMO.COLLAR[tn] - 62) * sy}" fill="${FAINT}"/>`
     + `<g class="hd">${hair ? `<clipPath id="hr-${c.k}"><path d="M0 ${hair}H512V512H0z"/></clipPath>` : ''}<g transform="translate(${-256 * k} ${cy}) scale(${k})">${phones('0 226 512 286', 313, 247)}<image href="${o.face}" width="512" height="512" ${hair ? `clip-path="url(#hr-${c.k})"` : ''}/>${hat ? `<image href="${o.hat}" x="${hx}" y="${hy}" width="${hw}" height="${hw}"/>` : ''}${X('eyeblack') && GP.eyeblack ? [[168, 34], [288, 258]].map(([x, v]) => `<svg x="${x}" y="306" width="56" height="23" viewBox="${v} 212 220 90"><image href="${GP.eyeblack.src}" width="512" height="512"/></svg>`).join('') : ''}${pic('shades', 116, 128, 280)}${phones('0 0 512 226', 247)}</g></g>`
-    + `${pic('chain', c.cross ? -14 : -13, -7, c.cross ? 28 : 26)}${X('eyeblack') && !GP.eyeblack ? `<g transform="translate(0 6)">${gear('eyeblack')}</g>` : ''}`;
+    + `<clipPath id="cf-${c.k}"><path d="${DEMO.collar(tn, 13.6 / sx)}"/></clipPath><g transform="translate(${-256 * sx} -20) scale(${sx} ${sy})"><image href="${o.top}" width="512" height="512" clip-path="url(#cf-${c.k})"/></g><clipPath id="nk-${c.k}"><path d="M-10.6-30H10.6V-6L30 0V90H-30V0L-10.6-6z"/></clipPath>${o.cut === 'num' ? `<text x="${S * .5}" y="27" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="15" fill="#fff">1</text>` : ''}<g clip-path="url(#nk-${c.k})">${pic('medal', -21, -11, 42)}${c.cross ? pic('chain', -17.5, -9, 35, 'preserveAspectRatio="none" style="height:31px"') : pic('chain', -14.5, -9.5, 29, 'preserveAspectRatio="none" style="height:25px"')}</g>${c.k === 'lenny' ? `<g class="hd"><g transform="translate(${-256 * k} ${cy}) scale(${k})"><clipPath id="hh-${c.k}"><path d="${DEMO.HAIR}"/></clipPath><image href="${o.face}" width="512" height="512" clip-path="url(#hh-${c.k})"/></g></g>` : ''}${X('eyeblack') && !GP.eyeblack ? `<g transform="translate(0 6)">${gear('eyeblack')}</g>` : ''}`;
   const mid = mk('g', {}), cut2 = mk('defs', {}), af = two(o.al), fist = two(o.al), sl = o.long ? two(o.sl) : null, hold = o.xgloves ? two(o.xgloves) : null, wb = o.xwrist ? two(o.xwrist) : null, pl = o.pants ? two(o.pl) : null, cape = o.xcape ? im(o.xcape) : null;
   cut2.innerHTML = `<clipPath id="fa-${c.k}"><path d="M0 0H512V366H0z"/></clipPath><clipPath id="fi-${c.k}"><path d="M0 338H512V512H0z"/></clipPath>`; af.forEach(e => e.setAttribute('clip-path', `url(#fa-${c.k})`)); fist.forEach(e => e.setAttribute('clip-path', `url(#fi-${c.k})`));   // the forearm can shorten without squashing the fist
-  if (pl) pl.forEach(e => lt[0].before(e)); if (cape) bar.before(cape); if (GP['hold-dumbbell']) for (const i of [0, 1]) im(piece('hold-dumbbell'), mid).setAttribute('visibility', 'hidden');
+  if (pl) pl.forEach(e => ft[0].before(e)); if (cape) bar.before(cape); if (GP['hold-dumbbell']) for (const i of [0, 1]) im(piece('hold-dumbbell'), mid).setAttribute('visibility', 'hidden');
   if (GP['hold-bar'] && GP['hold-plate']) { const n = [0, 1, 2].filter(j => j <= m * 3), pl = [piece('hold-plate', '#3a3d44'), piece('hold-plate', c.c)]; if (pl[0] && pl[1]) { bar.dataset.p = 1; bar.innerHTML = `<image href="${GP['hold-bar'].src}" width="512" height="512" transform="translate(200 0) scale(.42) translate(-256 -256.500)"/>` + [[122, 1], [278, -1]].map(([x, s]) => '<g class="end">' + n.map(j => `<image href="${pl[j % 2]}" width="512" height="512" transform="translate(${x + s * j * 8} 0) scale(${.118 - j * .014}) translate(-256 -256)"/>`).join('') + '</g>').join(''); } }
-  R = { m, h: c.h, S, pix: 1, bar, mid, cape: null, xcape: cape, lt, ls, ft, fb, au, slv, sl, pl, af, fist, body, head: body.querySelector('.hd'), ends: [...bar.querySelectorAll('.end')], wt: mk('g', {}), box: piece('hold-glove', '#ffd21f') ? two(piece('hold-glove', '#ffd21f')) : null, gl: hold, wr: wb }; pose(0);
+  R = { m, h: c.h, S, pix: 1, bar, mid, cape: null, xcape: cape, lt, ls, ft, fb, au, slv, sl, pl, af, fist, body, head: [...body.querySelectorAll('.hd')], ends: [...bar.querySelectorAll('.end')], wt: mk('g', {}), box: piece('hold-glove', '#ffd21f') ? two(piece('hold-glove', '#ffd21f')) : null, gl: hold, wr: wb }; pose(0);
 }
 /* put a limb picture on two joints; wide = how thick, short = how much of the way down it reaches */
 function limb(e, key, a, b, wide, short = 1) { const [cx, t, q] = LIMB[key], len = Math.hypot(b[0] - a[0], b[1] - a[1]) * short, sy = len / (q - t); e.setAttribute('transform', `translate(${a[0]} ${a[1]}) rotate(${Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI - 90}) scale(${wide} ${sy}) translate(${-cx} ${-t})`); }
@@ -1119,16 +1160,16 @@ function pose(t) {
   av.setAttribute('transform', `translate(200 294) scale(${R.h}) translate(-200 -294)`);
   const sh = av.firstChild; if (sh.tagName === 'ellipse') { const q = 1 - .3 * (K.air || 0); set(sh, `translate(${(T.x - 200) * .6} 0)`); sh.setAttribute('rx', 40 * q); sh.setAttribute('opacity', q); }
   const top = `translate(${T.x} ${T.y}) rotate(${T.r}) scale(${T.wide * (1 + .012 * T.breath)} ${T.fold}) translate(0 ${-SPINE - .5 * T.breath})`; set(R.body, top);
-  if (R.head) set(R.head, `translate(0 ${-4 + T.nod}) rotate(${T.head}) scale(${1 / T.wide} ${1 / T.fold}) translate(0 4)`);   // the head keeps its shape when the trunk folds or turns
+  R.head?.forEach(e => set(e, `translate(0 ${-4 + T.nod}) rotate(${T.head}) scale(${1 / T.wide} ${1 / T.fold}) translate(0 4)`));   // the head keeps its shape when the trunk folds or turns
   const neck = onTrunk(T, 0, SPINE), y = neck[1];
   R.cape?.setAttribute('d', `M${200 - R.S * .7} ${y}Q${188 - R.S + Math.sin(t * 3) * 5} ${y + 60} ${176 - R.S * .6 + Math.sin(t * 3) * 7} ${y + 100}Q200 ${y + 112} ${224 + R.S * .6 + Math.sin(t * 3) * 7} ${y + 100}Q${212 + R.S + Math.sin(t * 3) * 5} ${y + 60} ${200 + R.S * .7} ${y}z`);
   if (R.xcape) set(R.xcape, `translate(${neck[0]} ${y - 14}) rotate(${T.r + Math.sin(t * 3) * 2 + (move === 'run' ? T.r * 2 : 0)}) scale(${.0052 * R.S + .09} ${.3 - .03 * (K.air || 0)}) translate(-256 -110)`);
   legs.forEach((l, i) => {
     const s = i ? 1 : -1, w = .1 * (1 + .3 * m) * (1 + .08 * (l.near || 0)), [fx, fy] = l.foot, f = .086;
     if (R.pix) {
-      limb(R.ls[i], 'll', l.knee, [fx, fy - 3], w); limb(R.lt[i], 'leg', [l.hip[0] + s, l.hip[1] - 1], [l.knee[0], l.knee[1] + 2], w, 1.04); if (R.pl) limb(R.pl[i], 'pl', l.knee, [fx, fy - 1], w * 1.1);
-      set(R.ft[i], `translate(${fx} ${fy - 3}) rotate(${l.turn}) translate(0 11) scale(${s * f * (move === 'run' ? .8 : .94)} ${f}) translate(-138 -370)`);
-      set(R.fb[i], R.ft[i].getAttribute('transform')); R.fb[i].setAttribute('visibility', l.behind ? 'visible' : 'hidden'); R.ft[i].setAttribute('visibility', l.behind ? 'hidden' : 'visible');   // a foot kicked up behind him goes behind his leg
+      limb(R.ls[i], 'll', l.knee, [fx, fy - 3], w); limb(R.lt[i], 'leg', [l.hip[0] + s, l.hip[1] - 1], [l.knee[0], l.knee[1] + 2], w, 1.04); if (R.pl) limb(R.pl[i], 'pl', l.knee, [fx, fy - 1], w * 1.24);
+      set(R.ft[i], `translate(${fx} ${fy - 3}) rotate(${l.turn}) translate(0 11) scale(${s * .066} .066) translate(-253 -452)`);
+      set(R.fb[i], R.ft[i].getAttribute('transform')); R.ft[i].setAttribute('visibility', l.behind ? 'hidden' : 'visible');   // a foot kicked up behind him goes behind his leg
     } else { R.lt[i].setAttribute('d', `M${l.hip}L${l.knee}`); R.ls[i].setAttribute('d', `M${l.knee}L${fx} ${fy}`); R.ft[i].setAttribute('d', `M${fx} ${fy + 4}h${s * 8}`); }
   });
   arms.forEach((A, i) => {
@@ -1136,6 +1177,7 @@ function pose(t) {
     if (R.pix) {
       const w = .088 * (1 + .35 * m), wrist = 5.4 * (1 + .35 * m), d = Math.hypot(h[0] - e[0], h[1] - e[1]), k = Math.max(0, d - wrist) / (d || 1), turned = `rotate(${to * 180 / Math.PI - 90}) scale(${s * w * big} ${w * big})`;
       limb(R.au[i], 'au', a, e, .088 * (1 + .5 * m)); if (R.sl) limb(R.slv[i], 'au', a, e, .094 * (1 + .45 * m), 1.05); else if (R.slv) limb(R.slv[i], 'slv', a, e, .066 * (1 + .4 * m), .5);
+      whole(R.af[i], !R.sl && Math.abs(e[0] - T.x) < R.S * .9);
       limb(R.af[i], 'fore', e, [e[0] + (h[0] - e[0]) * k, e[1] + (h[1] - e[1]) * k], s * w); set(R.fist[i], `translate(${h}) ${turned} translate(-256 -410)`);
       if (R.sl) limb(R.sl[i], 'sl', e, h, .102 * (1 + .38 * m), .84);
       const at = (g, x, y, w) => set(g, `translate(${x} ${y}) rotate(${to * 180 / Math.PI + 90}) scale(${s * w} ${w}) translate(-256 -256)`);
@@ -1147,6 +1189,10 @@ function pose(t) {
   });
   tools(K, y);
 }
+/* shoes seen from the front come in two layers: the whole shoe behind his leg, and the same shoe with its opening cut out in front, so the ankle goes down into it */
+const toeOf = ([n, t]) => [n.replace('feet-', 'front-'), t];
+/* an elbow in front of his shirt keeps its round end; anywhere else it melts into the upper arm */
+function whole(e, on) { if (e.full === on || !GP['part-arm-lower-full']) return; e.full = on; e.setAttribute('href', GP['part-arm-lower' + (on ? '-full' : '')].src); }
 /* whatever he holds goes where his hands went */
 function tools(K, y) {
   const m = R.m, hand = K.arms.map(A => A.h), P = 8 + 9 * m, D = R.mid?.childNodes || [], bells = move === 'curl' || move === 'press', set = (e, v) => e.setAttribute('transform', v); let w = '', back = '';
@@ -1219,14 +1265,16 @@ const shelf = (k, fresh) => { const c = data(k); return `<svg class="won" viewBo
    demo() gives the empty frame, or '' when the move or a picture is missing and the old picture should show instead. */
 let demos = [], demoRaf = 0; const seen = new IntersectionObserver(es => es.forEach(e => { e.target.see = e.isIntersecting; }));
 const demo = (k, id, name) => !DEMO.get(id) || !PLANS[k] || (geared && ![...DEMO.NAMES, 'part-arm-upper', 'part-arm-lower', 'part-sleeve-short', 'part-leg-lower', 'part-short-leg', 'top-tee', 'face-' + k, 'hold-dumbbell', 'baseball', 'hold-bat-metal'].every(n => GP[n])) ? '' : `<svg class="demo" data-demo="${id}" data-k="${k}" viewBox="0 0 400 400" role="img" aria-label="${name}"></svg>`;
+const FRONT = ['camo', 'dye', 'stripe', 'star', 'bolt', 'flame', 'raglan', 'num'];
+const dressed = w => (n, t) => n === 'top-tee' && FRONT.includes(w.cut) ? piece(...w.real) : PRINTS.includes(w.cut) && /^(side-top-tee|part-sleeve-short)$/.test(n) ? piece((n[0] === 's' ? 'side-' : 'slv-') + w.cut) : w.cut === 'raglan' && n === 'part-sleeve-short' ? piece(n, w.arm) : piece(n, t);
 function worn(k) {   // the shirt, shorts and shoes he has on, colored for the exercise pictures, or null while that is still going on
-  const c = data(k), it = s => WE.find(w => w[0] === c.on[s]), P = it('leg'), top = col(c, it('top')[4]), leg = { khakis: '#c9ab78', jeans: '#4f79ad', ballpants: '#f4f2ee' }[P[0]] || col(c, P[4]), shoe = look1(it('feet'), c);
-  return [piece('side-top-tee', top), piece('part-sleeve-short', top), piece('side-hips', leg), piece('side-thigh-shorts', leg), piece('top-tee', top), piece('part-short-leg', leg), piece(...shoe)].every(Boolean) ? { top, leg, shoe } : null;
+  const c = data(k), it = s => WE.find(w => w[0] === c.on[s]), P = it('leg'), top = col(c, it('top')[4]), leg = { khakis: '#c9ab78', jeans: '#4f79ad', ballpants: '#f4f2ee' }[P[0]] || col(c, P[4]), shoe = look1(it('feet'), c), toe = toeOf(shoe), rim = [toe[0] + '-full', toe[1]];
+  return [piece('side-top-tee', top), piece('part-sleeve-short', top), piece('side-hips', leg), piece('side-thigh-shorts', leg), piece('top-tee', top), piece('part-short-leg', leg), piece(...shoe), piece(...toe), piece(...rim)].every(Boolean) && (!PRINTS.includes(it('top')[5]) || (piece('slv-' + it('top')[5]) && piece('side-' + it('top')[5]))) && (!FRONT.includes(it('top')[5]) || piece(...look1(it('top'), c))) && (it('top')[5] !== 'raglan' || piece('part-sleeve-short', c.c)) ? { top, leg, shoe, toe, rim, cut: it('top')[5], real: look1(it('top'), c), arm: c.c } : null;
 }
 function moveDemos() {
   if (geared) for (const g of document.querySelectorAll('.demo:empty')) {
     const id = g.dataset.demo, w = worn(g.dataset.k); if (!w) continue;   // still being colored: render() comes back here
-    g.r = DEMO.build(g, id, g.dataset.k, piece, w); g.see = true; DEMO.draw(g.r, id, calm.matches ? DEMO.get(id).end * .4 : performance.now() / 1000 % DEMO.get(id).end); seen.observe(g); demos.push(g);
+    g.r = DEMO.build(g, id, g.dataset.k, dressed(w), w); g.see = true; DEMO.draw(g.r, id, calm.matches ? DEMO.get(id).end * .4 : performance.now() / 1000 % DEMO.get(id).end); seen.observe(g); demos.push(g);
   }
   demos = demos.filter(g => g.isConnected || (seen.unobserve(g), false)); if (demos.length && !demoRaf && !calm.matches) demoRaf = requestAnimationFrame(demoLoop);
 }
