@@ -217,7 +217,7 @@ const firebaseConfig = {
   messagingSenderId: "918568066537",
   appId: "1:918568066537:web:3d9dd889fbb62d05103f78"
 };
-const BUILD = 'ff3cd01516';
+const BUILD = '0c9a72952b';
 const FIREBASE_VERSION = '13.5.1';
 
 /* ---------- DRILLS: name, type, coach's cue. Picture = images/<id>.png ---------- */
@@ -384,10 +384,19 @@ const PLANS = {
         ['curve-sprint', 4, '20 yards, 2 each way', { rest: 90 }], ['run-intervals', 6, '20 sec run, 40 sec walk', { timer: [20, 40, 6] }],
         ['shuttle-10', 4, '10 sec hard, 50 sec easy', { timer: [10, 50, 4], opt: 1 }]
       ] },
-      Q: { t: 'Quick full-body workout', minutes: 'About 12 minutes', d: [
+      Q: { t: 'Quick full-body workout', s: 'Full body', minutes: 'About 15 minutes', d: [
         ['warmup-strength', 1, '2 minutes', { list: ['Jumping jacks, 1 min', "World's greatest stretch, 2 per side", 'Arm circles, 10 each way'] }],
         ['goblet-squat', 2, '10 reps', { lb: 30, per: 'one dumbbell', step: 'db', rest: 30 }], ['bent-over-row', 2, '10 reps', { lb: 25, per: 'per hand', step: 'db', rest: 30 }],
-        ['push-up', 2, '12 reps', { load: 'Hands on the floor', rest: 30 }], ['hamstring-bridge', 2, '8 per leg', { load: 'Heel on bench', rest: 30 }], ['dead-bug', 2, '10 per side', { load: 'Bodyweight', rest: 30 }]
+        ['push-up', 2, '12 reps', { load: 'Hands on the floor', rest: 30 }], ['hamstring-bridge', 2, '8 per leg', { load: 'Heel on bench', rest: 30 }], ['dead-bug', 2, '10 per side', { load: 'Bodyweight', rest: 30 }],
+        ['band-rotation', 1, '12 per arm, each way', { load: 'Arm care, easy effort. Yellow band' }],
+        ['prone-ytw', 1, '6 of each letter', { load: 'Arm care, easy effort. No weight' }]
+      ] },
+      K: { t: 'Quick core workout', s: 'Core', minutes: 'About 15 minutes', d: [
+        ['warmup-strength', 1, '2 minutes', { list: ['Jumping jacks, 1 min', 'Cat-cow, 8', 'Glute bridges, 10'] }],
+        ['core-finisher', 3, 'about 3 minutes', { name: 'Core circuit', img: 'hollow-hold', load: 'Use one 15 lb dumbbell for the twists. V-ups: lie flat, then lift your legs and chest together and reach for your toes. If your low back lifts or hurts, bend your knees', steps: [['Hollow hold', 35], ['V-ups', 30], ['Russian twists, 15 lb', 35], ['Mountain climbers', 30], ['Rest', 30]] }],
+        ['side-plank', 2, '30 sec per side', { name: 'Side plank hip dips', load: 'Lower your hip almost to the floor, then lift it back up', timer: [30, 10, 4] }],
+        ['band-rotation', 1, '12 per arm, each way', { load: 'Arm care, easy effort. Yellow band' }],
+        ['prone-ytw', 1, '6 of each letter', { load: 'Arm care, easy effort. No weight' }]
       ] },
       V: { t: 'Vacation workout', trip: 1, minutes: '30 min', note: 'You need dumbbells, a bench and some open space. No matching dumbbell? Go lighter, then tap the weight and enter what you used.', d: [
         ['warmup-strength', 1, '5 minutes', { list: ["Light jog or jumping jacks, 60 sec", "Bodyweight squats, 15", "Alternating reverse lunges, 10 total", "Arm circles, 10 forward and 10 back", "High knees, 30 sec", "Lateral shuffles, 30 sec", "Inchworms, 5"] }],
@@ -398,7 +407,7 @@ const PLANS = {
         ['reverse-lunge', 3, '10 total', { lb: 30, per: 'per hand', step: 'db' }],
         ['plank', 3, '30 sec', { load: 'Bodyweight', hold: 30, rest: 60, next: 'Next: back to goblet squats' }],
         ['conditioning-circuit', 3, 'about 2 minutes', { load: 'Carry 35 lb per hand', steps: [['Shuttle runs', 30], ['Squat jumps', 15], ['Mountain climbers', 30], ['Farmer carry', 30], ['Rest', 35]] }],
-        ['core-finisher', 1, '6 moves, 30 sec each', { img: 'hollow-hold', load: 'Hollow hold: lie on your back, press your low back down, and hold your arms and legs just off the floor. Bend your knees if your back lifts', steps: [['Hollow hold', 30], ['Side plank, left', 30], ['Side plank, right', 30], ['Russian twists', 30], ['Crunches', 30], ['Stretch and recover', 30]] }]
+        ['core-finisher', 1, '6 moves, up to 40 sec each', { img: 'hollow-hold', load: 'Hollow hold: press your low back down and hold your arms and legs just off the floor. V-ups: lift your legs and chest together. Bend your knees if your back lifts', steps: [['Hollow hold', 40], ['Side plank hip dips, left', 35], ['Side plank hip dips, right', 35], ['Russian twists with a dumbbell', 40], ['V-ups', 35], ['Stretch and recover', 30]] }]
       ] }
     }
   },
@@ -432,10 +441,15 @@ const PLANS = {
         ['run-climbers', 1, '200 m run, then 20 mountain climbers'],
         ['easy-run', 1, '400 m easy', { log: 'Total time' }]
       ] },
-      Q: { t: 'Quick full-body workout', minutes: 'About 12 minutes', d: [
+      Q: { t: 'Quick full-body workout', s: 'Full body', minutes: 'About 12 minutes', d: [
         ['warmup-strength', 1, '2 minutes', { list: ['Jumping jacks, 1 min', "World's greatest stretch, 2 per side", 'Arm circles, 10 each way'] }],
         ['goblet-squat', 2, '10 reps', { lb: 10, per: 'one dumbbell', step: 'db', max: 15, rest: 30 }], ['bent-over-row', 2, '10 reps', { lb: 10, per: 'per hand', step: 'db', max: 15, rest: 30 }],
         ['push-up', 2, '8 reps', { load: 'Hands on bench if needed', rest: 30 }], ['bench-hamstring-curl', 2, '8 reps', { load: 'Bodyweight', rest: 30 }], ['dead-bug', 2, '8 per side', { load: 'Bodyweight', rest: 30 }]
+      ] },
+      K: { t: 'Quick core workout', s: 'Core', minutes: 'About 12 minutes', d: [
+        ['warmup-strength', 1, '2 minutes', { list: ['Jumping jacks, 1 min', 'Cat-cow, 8', 'Glute bridges, 10'] }],
+        ['dead-bug', 2, '8 per side', { load: 'Bodyweight', rest: 30 }], ['side-plank', 2, '20 sec per side', { timer: [20, 15, 4] }],
+        ['shoulder-tap', 2, '8 per side', { load: 'Bodyweight', rest: 30 }], ['glute-bridge', 2, '12 reps', { load: 'Fabric hip band or none', rest: 30 }], ['plank', 2, '30 sec', { timer: [30, 20, 2] }]
       ] },
       V: { t: 'Vacation workout', trip: 1, minutes: '30 min', note: 'You need dumbbells, a bench and some open space. No matching dumbbell? Go lighter, then tap the weight and enter what you used.', d: [
         ['warmup-strength', 1, '5 minutes', { list: ["Light jog or jumping jacks, 60 sec", "Bodyweight squats, 15", "Alternating reverse lunges, 10 total", "Arm circles, 10 forward and 10 back", "High knees, 30 sec", "Lateral shuffles, 30 sec", "Inchworms, 5"] }],
@@ -480,10 +494,15 @@ const PLANS = {
         ['run-push-ups', 1, '100 m run, then 10 push-ups'],
         ['easy-run', 1, '200 m easy', { log: 'Total time' }]
       ] },
-      Q: { t: 'Quick full-body workout', minutes: 'About 12 minutes', d: [
+      Q: { t: 'Quick full-body workout', s: 'Full body', minutes: 'About 12 minutes', d: [
         ['warmup-strength', 1, '2 minutes', { list: ['Jumping jacks, 1 min', "World's greatest stretch, 2 per side", 'Arm circles, 10 each way'] }],
         ['bodyweight-squat', 2, '10 reps', { load: 'Bodyweight', rest: 30 }], ['push-up', 2, '8 reps', { load: 'Hands on bench', rest: 30 }],
         ['bench-hamstring-curl', 2, '8 reps', { load: 'Bodyweight', rest: 30 }], ['dead-bug', 2, '8 per side', { load: 'Bodyweight', rest: 30 }]
+      ] },
+      K: { t: 'Quick core workout', s: 'Core', minutes: 'About 12 minutes', d: [
+        ['warmup-strength', 1, '2 minutes', { list: ['Jumping jacks, 1 min', 'Cat-cow, 8', 'Glute bridges, 10'] }],
+        ['dead-bug', 2, '8 per side', { load: 'Bodyweight', rest: 30 }], ['side-plank', 2, '15 sec per side', { timer: [15, 15, 4] }],
+        ['shoulder-tap', 2, '6 per side', { load: 'Bodyweight', rest: 30 }], ['glute-bridge', 2, '10 reps', { load: 'Fabric hip band or none', rest: 30 }], ['plank', 2, '20 sec', { timer: [20, 20, 2] }]
       ] },
       V: { t: 'Vacation workout', trip: 1, minutes: '25 min', note: 'You need dumbbells, a bench and some open space. No matching dumbbell? Go lighter, then tap the weight and enter what you used.', d: [
         ['warmup-strength', 1, '5 minutes', { list: ["Light jog or jumping jacks, 60 sec", "Bodyweight squats, 10", "Alternating reverse lunges, 8 total", "Arm circles, 10 forward and 10 back", "High knees, 30 sec", "Lateral shuffles, 30 sec", "Inchworms, 3"] }],
@@ -601,7 +620,7 @@ const add = o => Object.values(o || {}).reduce((t, n) => t + (+n || 0), 0);
 const paid = o => Object.fromEntries(Object.entries(o || {}).map(([i, n]) => [i, Math.min(+n || 0, WE.find(w => w[0] === i)?.[2] ?? n)]));
 function earned(k) {
   const wk = {}; let n = 0;
-  for (const [d, s] of Object.entries(sessions(k))) if (s.fin) { n += s.day === 'Q' ? QUICK.pay : 1; if (!isFull(s)) continue; const m = monday(d); wk[m] = (wk[m] || 0) + 1; }
+  for (const [d, s] of Object.entries(sessions(k))) if (s.fin) { n += isQuick(s.day) ? QUICK.pay : 1; if (!isFull(s)) continue; const m = monday(d); wk[m] = (wk[m] || 0) + 1; }
   return Math.round(n * PAY) + add(actBucks(k)) + Object.values(wk).filter(x => x >= 3).length * WEEK + level(k).i * UP + Object.keys(records(k).wins).length * BEST + prizes(k).reduce((t, p) => t + p.bucks, 0) + team().weeks * TEAM.bucks
     + Object.values(kidData(k).requests || {}).reduce((t, r) => t + (r.kind === 'bucks' && r.status === 'approved' ? +r.bucks || 0 : 0), 0);   // dollars he traded in
 }
@@ -1052,6 +1071,7 @@ const LONG = { 30: '30 min', 45: '45 min', 60: '1 hour', 90: '1.5 hours', 120: '
 const ACT_DAYS = 7, ACT = { long: 45, full: .5, short: .25, week: 2 };   // days back he can log; minutes for full pay; pay at or over that; pay under it; paid activities a week
 /* the short workout for practice days: part of a normal workout's pay, a few a week, and it never counts toward the weekly bonus */
 const QUICK = { pay: .5, week: 2 };
+const isQuick = D => D === 'Q' || D === 'K';   // Q = full body, K = core only; they share the weekly limit
 const FRAC = { .25: 'a quarter', .5: 'half', .75: 'three quarters', 1: 'all' };
 const acts = k => Object.entries(kidData(k).requests || {}).filter(([, a]) => a.kind === 'activity' && ACTS[a.what]).map(([id, a]) => ({ ...a, id, k })).sort((a, b) => a.on < b.on ? 1 : -1);
 const actName = a => a.what === 'other' && a.text ? a.text : ACTS[a.what][0];
@@ -1064,7 +1084,7 @@ function actBucks(k) {
   for (const [a, part] of list) { const m = monday(a.on); wk[m] = (wk[m] || 0) + 1; out[a.id] = wk[m] <= ACT.week ? Math.round(GYM.PAY * part) : 0; }
   return out;
 }
-const isFull = s => !!s.fin && !s.act && s.day !== 'Q';   // a whole workout, the kind that counts toward three a week
+const isFull = s => !!s.fin && !s.act && !isQuick(s.day);   // a whole workout, the kind that counts toward three a week
 const schedule = k => String(settings().days?.[k] ?? '1,3,6').split(',').filter(Boolean).map(Number);
 const doneCount = s => Object.keys(s.done || {}).length;
 const rawXp = s => Math.round(.8 * s.base * Math.min(1, doneCount(s) / s.n)) + (s.fin ? Math.round(.2 * s.base) : 0);
@@ -1074,7 +1094,7 @@ function bank(k) {
   for (const w of Object.values(weeks)) {
     for (const [list, cap] of [[w.main, 3], [w.extra, 1]]) {
       list.sort((a, b) => rawXp(b[1]) - rawXp(a[1]) || (a[0] < b[0] ? -1 : 1));
-      let n = 0, q = 0; for (const [, s, key] of list) { const ok = n < cap && !(s.day === 'Q' && q >= QUICK.week); if (ok) { n++; if (s.day === 'Q') q++; } pay[key] = ok ? rawXp(s) : 0; w.total += pay[key]; }
+      let n = 0, q = 0; for (const [, s, key] of list) { const ok = n < cap && !(isQuick(s.day) && q >= QUICK.week); if (ok) { n++; if (isQuick(s.day)) q++; } pay[key] = ok ? rawXp(s) : 0; w.total += pay[key]; }
     }
     w.fin = w.main.filter(x => isFull(x[1])).length;
     if (w.fin >= 3) w.total += P.bonus;
@@ -1174,16 +1194,16 @@ function parts(k, D, list) {
 }
 const roundOf = (p, s) => Math.min(p.rounds, Math.min(...p.ex.map(d => s?.sets?.[d.id] || 0)) + 1);
 const FEEL = { way: 'Way too easy', easy: 'Too easy', ok: 'Just right', hard: 'Too hard', max: 'Way too hard' };
-const dayList = k => [...(k === 'lenny' ? (kidData(k).team ? ['R1', 'R2', 'D'] : ['A', 'B', 'C', 'D']) : PLANS[k].order), 'Q', 'V'];   // V = vacation, picked by hand and never suggested
-const quickOut = (k, on = today()) => Object.entries(sessions(k)).filter(([d, s]) => s.day === 'Q' && d !== on && monday(d) === monday(on)).length >= QUICK.week;   // he has used up this week's quick ones
-const baseOf = (k, D) => isExtra(k, D) ? PLANS[k].days[D].base : D === 'Q' ? PLANS[k].base * QUICK.pay : PLANS[k].base;
+const dayList = k => [...(k === 'lenny' ? (kidData(k).team ? ['R1', 'R2', 'D'] : ['A', 'B', 'C', 'D']) : PLANS[k].order), 'Q', 'K', 'V'];   // V = vacation, picked by hand and never suggested
+const quickOut = (k, on = today()) => Object.entries(sessions(k)).filter(([d, s]) => isQuick(s.day) && d !== on && monday(d) === monday(on)).length >= QUICK.week;   // he has used up this week's quick ones
+const baseOf = (k, D) => isExtra(k, D) ? PLANS[k].days[D].base : isQuick(D) ? PLANS[k].base * QUICK.pay : PLANS[k].base;
 const isExtra = (k, D) => !!PLANS[k].days[D].extra && !kidData(k).team;
 /* the button for a workout: its day, then what it is about */
-const dayChip = (k, D) => { const n = PLANS[k].days[D].s; return n ? `<span>${dayName(D)}</span><b>${n}</b>` : `<b>${dayName(D)}</b>`; };
-const dayName = D => ({ R1: 'Run 1', R2: 'Run 2', V: 'Vacation', Q: 'Quick' })[D] || 'Day ' + D;
+const dayChip = (k, D) => { const n = PLANS[k].days[D].s; return n ? `<span>${isQuick(D) ? 'Quick' : dayName(D)}</span><b>${n}</b>` : `<b>${dayName(D)}</b>`; };
+const dayName = D => ({ R1: 'Run 1', R2: 'Run 2', V: 'Vacation', Q: 'Quick', K: 'Quick core' })[D] || 'Day ' + D;
 /* The same workout can't be done three times in a row. Vacation is left out, because it may be the only one that works on a trip. */
 function thirdInRow(k, D, on = today()) {
-  if (D === 'Q') return quickOut(k, on);
+  if (isQuick(D)) return quickOut(k, on);
   if (D === 'V') return false;
   const by = {}; for (const [d, p] of Object.entries(kidData(k).plan || {})) if (d >= today() && d < on) by[d] = p;
   for (const [d, s] of Object.entries(sessions(k))) if (d < on && s.fin) by[d] = s.day;
@@ -1193,7 +1213,7 @@ function suggest(k) {
   const plan = kidData(k).plan?.[today()]; if (dayList(k).includes(plan) && !thirdInRow(k, plan)) return plan;
   const list = dayList(k), past = Object.entries(sessions(k)).filter(x => x[0] < today()).sort().map(x => x[1]);
   if (k === 'lenny' && !kidData(k).team && new Date().getDay() === 5 && !Object.entries(sessions(k)).some(([d, s]) => s.day === 'D' && monday(d) === monday(today())) && !thirdInRow(k, 'D')) return 'D';
-  const main = list.filter(D => !'QV'.includes(D) && !isExtra(k, D)), last = past.findLast(s => main.includes(s.day));
+  const main = list.filter(D => !'QKV'.includes(D) && !isExtra(k, D)), last = past.findLast(s => main.includes(s.day));
   return last ? main[(main.indexOf(last.day) + 1) % main.length] : main[0];
 }
 const lastEntry = (k, id, field) => Object.entries(sessions(k)).filter(([d, s]) => d < today() && s[field]?.[id] != null).sort().at(-1);
@@ -1369,10 +1389,10 @@ function workout(k, D, list, s) {
   if (!can(k)) return `<p class="note">${s ? `This is ${P.nick}'s workout today.` : `${P.nick} hasn't started today.`} You can look, but only ${P.nick} can change it.</p>${shown(k, D, list, s, each)}`;
   const open = showAll();
   const paid = isExtra(k, D) ? 1 : b.week.main.filter(x => x[2] !== today()).length < 3;
-  return `<div class="days">${dayList(k).map(x => `<button class="line" id="day-${x}" data-a="day" data-d="${x}" aria-pressed="${x === D}" ${(s?.fin && x !== D) || (x !== D && thirdInRow(k, x)) ? 'disabled' : ''}>${V.arm === 'day-' + x ? 'Tap again to switch' : dayChip(k, x)}</button>`).join('')}</div>${V.arm?.startsWith('day-') ? '<p class="sm" style="margin-top:8px">Switching clears the drills you checked off today.</p>' : ''}${!s?.fin && dayList(k).some(x => x !== D && x !== 'Q' && thirdInRow(k, x)) ? `<p class="sm mut" style="margin-top:8px">You did ${dayName(dayList(k).find(x => x !== 'Q' && thirdInRow(k, x)))} two times in a row, so pick a different one today.</p>` : ''}${!s?.fin && D !== 'Q' && quickOut(k) ? `<p class="sm mut" style="margin-top:8px">You did ${plural(QUICK.week, 'quick workout')} this week, so pick a full one.</p>` : ''}
-  <div class="row sp" style="margin-top:14px;flex-wrap:nowrap"><h2>${esc(day.t)}</h2>${s?.fin ? '' : soundBtn()}</div><p class="mut">${day.minutes || P.minutes}${k === 'lenny' && !day.team && !day.extra && !day.trip && D !== 'Q' ? `. Week ${wk} of 4${wk === 4 ? ', the lighter week' : ''}` : ''}</p>
+  return `<div class="days">${dayList(k).map(x => `<button class="line" id="day-${x}" data-a="day" data-d="${x}" aria-pressed="${x === D}" ${(s?.fin && x !== D) || (x !== D && thirdInRow(k, x)) ? 'disabled' : ''}>${V.arm === 'day-' + x ? 'Tap again to switch' : dayChip(k, x)}</button>`).join('')}</div>${V.arm?.startsWith('day-') ? '<p class="sm" style="margin-top:8px">Switching clears the drills you checked off today.</p>' : ''}${!s?.fin && dayList(k).some(x => x !== D && !isQuick(x) && thirdInRow(k, x)) ? `<p class="sm mut" style="margin-top:8px">You did ${dayName(dayList(k).find(x => !isQuick(x) && thirdInRow(k, x)))} two times in a row, so pick a different one today.</p>` : ''}${!s?.fin && !isQuick(D) && quickOut(k) ? `<p class="sm mut" style="margin-top:8px">You did ${plural(QUICK.week, 'quick workout')} this week, so pick a full one.</p>` : ''}
+  <div class="row sp" style="margin-top:14px;flex-wrap:nowrap"><h2>${esc(day.t)}</h2>${s?.fin ? '' : soundBtn()}</div><p class="mut">${day.minutes || P.minutes}${k === 'lenny' && !day.team && !day.extra && !day.trip && !isQuick(D) ? `. Week ${wk} of 4${wk === 4 ? ', the lighter week' : ''}` : ''}</p>
   ${paid ? '' : '<p class="note" style="margin-top:12px">You already have three workouts this week. This one counts for your level, but it earns no more XP.</p>'}
-  ${D === 'Q' ? `<p class="note" style="margin-top:12px">For days with a practice, a game or a hike. It pays ${FRAC[QUICK.pay]} of a workout, up to ${QUICK.week} a week. The weekly bonus takes three full workouts.</p>` : ''}${day.note ? `<p class="note" style="margin-top:12px">${esc(day.note)}</p>` : ''}
+  ${isQuick(D) ? `<p class="note" style="margin-top:12px">For days with a practice, a game or a hike. It pays ${FRAC[QUICK.pay]} of a workout, up to ${QUICK.week} a week. The weekly bonus takes three full workouts.</p>` : ''}${day.note ? `<p class="note" style="margin-top:12px">${esc(day.note)}</p>` : ''}
   ${s?.fin ? '' : `<button class="btn startb" id="startb" data-a="focus" data-i="go">${s ? 'Keep going' : 'Start workout'}</button>`}
   <button class="line allb" id="allb" data-a="alllist" aria-expanded="${open}">${open ? 'Hide the exercises' : `See all ${plural(list.length, 'exercise')}`}</button>
   ${open ? body(k, D, list, s, each) : ''}
@@ -1495,12 +1515,12 @@ const coming = k => Object.entries(kidData(k).plan || {}).filter(([d, D]) => d >
 function calTab(k) {
   const kd = kidData(k), from = addDays(monday(today()), -7), t = today(), on = V.pickDay && V.pickDay >= from ? V.pickDay : t, days = schedule(k), all = sessions(k), up = coming(k);
   const cell = d => { const s = all[d], act = acts(k).find(a => a.on === d && a.status === 'approved'), fin = s?.fin || act, ice = kd.freeze?.[d], D = s?.fin ? s.day : act ? null : d >= t ? kd.plan?.[d] : null, tr = days.includes(day0(d).getDay());
-    return `<button id="cd-${d}" data-a="pickday" data-d="${d}" class="${fin ? 'f' : ''} ${ice && !fin ? 'ice' : ''} ${tr ? 'tr' : ''}" aria-pressed="${d === on}" aria-label="${nice(d)}${d === t ? ', today' : ''}, ${s?.fin ? 'finished ' + dayName(s.day) + (act ? ' and ' + esc(actName(act)) : '') : act ? esc(actName(act)) : ice ? 'streak freeze' : D ? 'planned ' + dayName(D) : tr ? 'training day' : 'rest day'}"><span>${d === t ? 'Today' : day0(d).getDate() === 1 || d === from ? day0(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : day0(d).getDate()}</span><b>${ice && !fin ? FLAKE : act && !s?.fin ? `<small>${ACTS[act.what][1]}</small>` : D === 'V' ? 'Vac' : D === 'Q' ? '<small>Quick</small>' : D || ''}</b></button>`; };
+    return `<button id="cd-${d}" data-a="pickday" data-d="${d}" class="${fin ? 'f' : ''} ${ice && !fin ? 'ice' : ''} ${tr ? 'tr' : ''}" aria-pressed="${d === on}" aria-label="${nice(d)}${d === t ? ', today' : ''}, ${s?.fin ? 'finished ' + dayName(s.day) + (act ? ' and ' + esc(actName(act)) : '') : act ? esc(actName(act)) : ice ? 'streak freeze' : D ? 'planned ' + dayName(D) : tr ? 'training day' : 'rest day'}"><span>${d === t ? 'Today' : day0(d).getDate() === 1 || d === from ? day0(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : day0(d).getDate()}</span><b>${ice && !fin ? FLAKE : act && !s?.fin ? `<small>${ACTS[act.what][1]}</small>` : D === 'V' ? 'Vac' : isQuick(D) ? `<small>${D === 'K' ? 'Core' : 'Quick'}</small>` : D || ''}</b></button>`; };
   const s = all[on], D = kd.plan?.[on], ask = freezeAsk(k, on), tr = days.includes(day0(on).getDay()), ok = can(k), A1 = actOn(k, on);
   const freeze = kd.freeze?.[on] ? '<p>This day has a streak freeze. Missing it won\'t break the streak.</p>' : ask ? '<p>Streak freeze asked for. Waiting for a parent.</p>' : ok && tr && !s?.fin && on >= addDays(t, -7) && on <= addDays(t, 21) ? `<button class="line" id="askfreeze" data-a="askfreeze" data-d="${on}">Ask for a streak freeze</button>` : '';
   return `<div class="calwrap"><h2>${up.length ? plural(up.length, 'workout') + ' planned' : 'Plan your workouts'}</h2><p class="mut">Tap a day, then pick a workout. Days with a thick edge are training days.</p>
   <div class="cal5">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => `<i>${x}</i>`).join('')}${Array.from({ length: 35 }, (_, i) => cell(addDays(from, i))).join('')}</div>
-  <section class="dayplan"><h2>${on === t ? 'Today' : nice(on)}</h2>${A1 ? actLine(A1, `<b class="sm">${ACT_SAYS[A1.status]}</b>`) : ''}${s?.fin ? `<p>${dayName(s.day)} is done.</p>` : on < t ? A1 && !s ? '' : `<p>${s ? 'Started but not finished.' : 'No workout.'}</p>` : ok ? `<div class="days">${dayList(k).map(x => `<button class="line" id="pl-${x}" data-a="plan" data-d="${on}" data-v="${x}" aria-pressed="${D === x}" ${D !== x && thirdInRow(k, x, on) ? `disabled title="${x === 'Q' ? 'Only ' + QUICK.week + ' a week' : 'That would be three in a row'}"` : ''}>${dayChip(k, x)}</button>`).join('')}</div>${D && PLANS[k].days[D] ? `<p>${esc(PLANS[k].days[D].t)}</p>` : ''}` : `<p>${D ? dayName(D) + ' is planned.' : 'Nothing planned.'}</p>`}${ok && !A1 && on <= t && on > addDays(t, -ACT_DAYS) ? `<button class="line" id="logact2" data-a="logact" data-d="${on}">Log an activity</button>` : ''}${A1?.status === 'approved' ? '' : freeze}</section>
+  <section class="dayplan"><h2>${on === t ? 'Today' : nice(on)}</h2>${A1 ? actLine(A1, `<b class="sm">${ACT_SAYS[A1.status]}</b>`) : ''}${s?.fin ? `<p>${dayName(s.day)} is done.</p>` : on < t ? A1 && !s ? '' : `<p>${s ? 'Started but not finished.' : 'No workout.'}</p>` : ok ? `<div class="days">${dayList(k).map(x => `<button class="line" id="pl-${x}" data-a="plan" data-d="${on}" data-v="${x}" aria-pressed="${D === x}" ${D !== x && thirdInRow(k, x, on) ? `disabled title="${isQuick(x) ? 'Only ' + QUICK.week + ' a week' : 'That would be three in a row'}"` : ''}>${dayChip(k, x)}</button>`).join('')}</div>${D && PLANS[k].days[D] ? `<p>${esc(PLANS[k].days[D].t)}</p>` : ''}` : `<p>${D ? dayName(D) + ' is planned.' : 'Nothing planned.'}</p>`}${ok && !A1 && on <= t && on > addDays(t, -ACT_DAYS) ? `<button class="line" id="logact2" data-a="logact" data-d="${on}">Log an activity</button>` : ''}${A1?.status === 'approved' ? '' : freeze}</section>
   ${ok ? `<section><h2>Phone reminders</h2><p class="mut">Adds your planned workouts to your phone's calendar, with an alert 30 minutes before. Do it again if your plan changes.</p><form id="icsform"><label>Workout time<input id="ictime" type="time" value="${store.get('trainapp:time') || '16:00'}" required></label><button class="btn" ${up.length ? '' : 'disabled'}>Add to my calendar</button></form>${up.length ? '' : '<p class="sm mut" style="margin-top:8px">Plan a workout first.</p>'}</section>` : ''}</div>`;
 }
 function icsFile(k, time) {
@@ -1537,7 +1557,7 @@ function parents() {
 const asks = () => KIDS.flatMap(k => comments(k).filter(([id, c]) => c.kind && c.kind !== 'hurt' && (!c.st || V.did[id] || (c.st === 'y' && c.build && !c.sent))).map(([id, c]) => ({ k, id, c }))).sort((a, b) => a.c.ts - b.c.ts);
 const actsNew = () => KIDS.flatMap(acts).filter(a => a.status === 'pending').sort((a, b) => a.ts - b.ts);
 const notes = () => KIDS.flatMap(k => comments(k).filter(([, c]) => !c.kind && !c.seen).map(([id, c]) => ({ k, id, ...c }))).sort((a, b) => a.ts - b.ts);
-const everyDay = k => [...PLANS[k].order, ...(k === 'lenny' ? ['D', 'R1', 'R2'] : []), 'Q', 'V'];
+const everyDay = k => [...PLANS[k].order, ...(k === 'lenny' ? ['D', 'R1', 'R2'] : []), 'Q', 'K', 'V'];
 const ratings = () => KIDS.flatMap(k => everyDay(k).flatMap(D => drills(k, D, '9999').flatMap(d => d.hist.map(x => ({ ...x, name: d.name, last: x === d.hist.at(-1) })))));
 const waiting = () => ratings().filter(x => x.waits && x.last && !x.off);
 const planOf = (k, D, id) => { const e = PLANS[k].days[D]?.d.find(x => x[0] === id); return e && { ...(e[3] || {}), reps: e[2] }; };
@@ -1748,7 +1768,7 @@ const go = (kid, o = {}) => { V = { ...V, day: null, cash: null, conv: null, arm
 const A = {
   home: () => { stopTimer(); go(null); }, parents: () => { if (mode === 'local' || role === 'parent') go('parents'); }, lock: () => go(null), kid: e => { wake(); go(e.k); }, tab: e => { V.tab = e.t; V.cash = null; V.conv = null; render(); }, ptab: e => { V.ptab = e.t; render(); scrollTo(0, 0); },
   day: e => {
-    const k = V.kid, s = sessions(k)[today()]; if (thirdInRow(k, e.d)) return toast(e.d === 'Q' ? 'You used your quick workouts for this week.' : 'That would be three in a row. Pick another one.'); if (!s || !can(k)) { V.day = e.d; return render(); }
+    const k = V.kid, s = sessions(k)[today()]; if (thirdInRow(k, e.d)) return toast(isQuick(e.d) ? 'You used your quick workouts for this week.' : 'That would be three in a row. Pick another one.'); if (!s || !can(k)) { V.day = e.d; return render(); }
     if (s.fin || s.day === e.d) return;
     const swap = () => { stopTimer(); V.day = e.d; put(sPath(k), null); };       // nothing is locked in until a workout is finished
     Object.values(s.sets || {}).some(n => n > 0) || Object.keys(s.note || {}).length ? armed('day-' + e.d, swap) : swap();
@@ -1834,7 +1854,7 @@ const A = {
     const w = waiting().filter(x => x.k === k && x.date === today()); if (w.length) tell(`${PLANS[k].nick} finished ${dayName(s.day)}. ${plural(w.length, 'weight change')} for you to review: ${w.map(x => `${x.name}, ${x.from} to ${x.to}`).join('; ')}`);
     const fresh = prizes(k).filter(p => !had2.has(p.id)), xp = b.pay[today()] || 0, up = (n, t) => `<p class="up"><b data-up="${n}">${num(n)}</b> ${t}</p>`;
     pop(`<h2>${l.i > before ? `New level: ${l.name}` : 'Workout done'}</h2><div class="stage"><svg viewBox="100 42 200 264" aria-hidden="true"><g id="hero"></g></svg></div>
-      <div class="ups">${xp ? up(xp, 'XP today') : ''}${up(GYM.earned(k) - had, 'Builder Bucks')}</div>${xp ? '' : '<p>This one counts toward your next level.</p>'}${b.week.fin === 3 && s.day !== 'Q' && s.kind !== 'extra' ? `<p>That includes the ${PLANS[k].bonus} XP bonus for three workouts this week.</p>` : ''}${st > 1 ? `<p>${plural(st, 'training day')} in a row.</p>` : ''}
+      <div class="ups">${xp ? up(xp, 'XP today') : ''}${up(GYM.earned(k) - had, 'Builder Bucks')}</div>${xp ? '' : '<p>This one counts toward your next level.</p>'}${b.week.fin === 3 && !isQuick(s.day) && s.kind !== 'extra' ? `<p>That includes the ${PLANS[k].bonus} XP bonus for three workouts this week.</p>` : ''}${st > 1 ? `<p>${plural(st, 'training day')} in a row.</p>` : ''}
       ${(records(k).wins[today()] || []).map(w => `<p class="pr1"><b>New record!</b> ${esc(w.name)}: ${w.v} ${w.unit}, was ${w.old}</p>`).join('')}${t1.weeks > t0.weeks ? `<p class="pr1"><b>Team week done!</b> ${TEAM.bucks} bucks for each of you</p>` : ''}${prize ? `<p class="pr1"><b>Brothers' challenge won!</b> ${t1.goal} workouts together. Tap the family reward bar on the home screen to vote for your reward.</p>` : ''}
       ${fresh.length ? fresh.map(p => `<p class="pr1"><b>${/^b\d/.test(p.id) ? 'Streak reward' : 'New trophy'}!</b> ${p.name}: ${worth(p)}.</p>`).join('') + GYM.shelf(k, fresh.map(p => p.id)) : ''}
       <button class="btn" id="seegym" data-a="seegym">See my gym</button>`);
