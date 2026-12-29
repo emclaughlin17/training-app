@@ -218,7 +218,7 @@ const firebaseConfig = {
   messagingSenderId: "918568066537",
   appId: "1:918568066537:web:3d9dd889fbb62d05103f78"
 };
-const BUILD = '3ed318a455';
+const BUILD = '35bbdecf2a';
 const FIREBASE_VERSION = '13.5.1';
 
 /* ---------- DRILLS: name, type, coach's cue. Picture = images/<id>.png ---------- */
@@ -1393,7 +1393,7 @@ function actBucks(k) {
 const isFull = s => !!s.fin && !s.act && !isQuick(s.day);   // a whole workout, the kind that counts toward three a week
 const schedule = k => String(settings().days?.[k] ?? '1,3,6').split(',').filter(Boolean).map(Number);
 const doneCount = s => Object.keys(s.done || {}).length;
-const rawXp = s => Math.round(.8 * s.base * Math.min(1, (doneCount(s) - Object.keys(s.r || {}).reduce((t, id) => t + (s.done?.[id] && !s.hurt?.[id] ? fewer(s, id) : 0), 0)) / s.n)) + (s.fin ? Math.round(.2 * s.base) : 0);
+const rawXp = s => Math.round(.8 * s.base * Math.min(1, doneCount(s) / s.n)) + (s.fin ? Math.round(.2 * s.base) : 0);
 function bank(k) {
   const P = PLANS[k], weeks = {}, pay = {}; let earned = 0;
   for (const [d, s, key] of credits(k)) { const w = weeks[monday(d)] ??= { main: [], extra: [], total: 0, fin: 0 }; if (s.act) continue; w[s.kind === 'extra' ? 'extra' : 'main'].push([d, s, key]); }
@@ -1452,7 +1452,7 @@ const more = (o, add) => {                       // the same drill with a few mo
 };
 const amount = (o, add) => { const x = more(o, add); return x.steps ? Math.max(...x.steps.filter(z => z[0] !== 'Rest').map(z => z[1])) + ' sec a move' : AMOUNT.exec(x.reps)[0]; };
 const wt = (s, d, j) => { const z = s?.w?.[d.id] || {}; for (let i = j; i >= 0; i--) if (z['x' + i] != null) return z['x' + i]; return s?.lb?.[d.id] ?? d.lb; };   // what he typed, else his last set, else the plan
-/* Reps he really did, set by set. A set he didn't change counts as the plan. Each entry keeps that day's plan (p) and number of sets (n), so later plan changes never move his pay. */
+/* Reps he really did, set by set. A set he didn't change counts as the plan. Each entry keeps that day's plan (p) and number of sets (n), so later plan changes never rewrite it. Pay is the same whatever he enters. */
 const canReps = d => { const m = AMOUNT.exec(d.reps); return !!m && m[3] !== 'sec' && d.cat !== 'mob' && !d.steps && !d.timer; };
 const planReps = d => { const m = AMOUNT.exec(d.reps); return { lo: +m[1], hi: +(m[2] || m[1]), per: m[3] === 'reps' || m[3] === 'total' ? '' : ' ' + m[3] }; };
 const rp = (s, d, j) => s?.r?.[d.id]?.['x' + j] ?? null;
@@ -2080,7 +2080,7 @@ let E = null;
 function sheet(k, d, j, reps) {
   const s = sessions(k)[today()], P = reps && planReps(d), most = P && P.hi + Math.max(5, Math.ceil(P.hi / 2)), by = reps ? [-5, -1, 1, 5] : [-5, -2.5, 2.5, 5];
   E = { k, d, j, reps, most, plan: reps ? P.lo : d.lb }; $('#shT').textContent = d.name;
-  $('#shS').textContent = `${PLANS[k].days[V.day].trip ? 'Round' : 'Set'} ${j + 1}. ` + (reps ? `The plan is ${P.hi > P.lo ? P.lo + ' to ' + P.hi : P.lo} reps${P.per}. Put in what you really did. Fewer reps earn a little less XP. Extra reps earn the same.` : `The plan is ${d.lb} lb ${d.per}.`);
+  $('#shS').textContent = `${PLANS[k].days[V.day].trip ? 'Round' : 'Set'} ${j + 1}. ` + (reps ? `The plan is ${P.hi > P.lo ? P.lo + ' to ' + P.hi : P.lo} reps${P.per}. Put in what you really did. You earn the same XP either way.` : `The plan is ${d.lb} lb ${d.per}.`);
   $('#sh').querySelectorAll('[data-b]').forEach((b, i) => { b.dataset.b = by[i]; b.textContent = (by[i] > 0 ? '+' : '') + by[i]; });
   $('#shU').textContent = reps ? 'reps' : 'lb'; $('#shV').inputMode = reps ? 'numeric' : 'decimal'; $('#shV').setAttribute('aria-label', reps ? 'Reps you did' : 'Weight in pounds'); $('#shO').textContent = reps ? 'Save reps' : 'Save weight';
   $('#shV').value = reps ? rp(s, d, j) ?? P.lo : wt(s, d, j); $('#shM').textContent = ''; $('#sh').className = k; $('#sh').showModal();
