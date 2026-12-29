@@ -192,6 +192,10 @@ body.bar main{padding-bottom:230px}
 @media(max-width:359px){.tl{flex-direction:column;gap:0}}
 
 #mch[hidden]{display:none}.allb{display:block;margin-top:12px;width:100%;max-width:760px}.fin:empty{display:none}
+
+.acts{margin-top:36px}.acts>.line,.dayplan>#logact2{margin-top:12px}#actform h3{margin-top:20px}#actform .chips{margin-top:8px}#actform .chips button{min-height:46px}#actform label{display:grid;gap:6px;margin-top:20px;font-weight:700}#actform input{width:100%}#actform .btn{width:100%;min-height:54px;font-size:18px;margin-top:8px}.cal5 small{font-size:13px;letter-spacing:0}
+#pop #actform .votes button{min-height:46px;font-size:16px;box-shadow:inset 0 0 0 2px #fff9}#pop #actform .votes [aria-pressed=true]{box-shadow:none}#pop #actform .votes button:disabled{opacity:.5}#pop #actform~.btn{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}#pop #actform .err{color:inherit;font-weight:700}
+#pop #acttext{background:#fff;color:#111;font-weight:400}
 </style>
 </head>
 <body>
@@ -213,7 +217,7 @@ const firebaseConfig = {
   messagingSenderId: "918568066537",
   appId: "1:918568066537:web:3d9dd889fbb62d05103f78"
 };
-const BUILD = '5c8f8e6d6f';
+const BUILD = 'ff3cd01516';
 const FIREBASE_VERSION = '13.5.1';
 
 /* ---------- DRILLS: name, type, coach's cue. Picture = images/<id>.png ---------- */
@@ -380,6 +384,11 @@ const PLANS = {
         ['curve-sprint', 4, '20 yards, 2 each way', { rest: 90 }], ['run-intervals', 6, '20 sec run, 40 sec walk', { timer: [20, 40, 6] }],
         ['shuttle-10', 4, '10 sec hard, 50 sec easy', { timer: [10, 50, 4], opt: 1 }]
       ] },
+      Q: { t: 'Quick full-body workout', minutes: 'About 12 minutes', d: [
+        ['warmup-strength', 1, '2 minutes', { list: ['Jumping jacks, 1 min', "World's greatest stretch, 2 per side", 'Arm circles, 10 each way'] }],
+        ['goblet-squat', 2, '10 reps', { lb: 30, per: 'one dumbbell', step: 'db', rest: 30 }], ['bent-over-row', 2, '10 reps', { lb: 25, per: 'per hand', step: 'db', rest: 30 }],
+        ['push-up', 2, '12 reps', { load: 'Hands on the floor', rest: 30 }], ['hamstring-bridge', 2, '8 per leg', { load: 'Heel on bench', rest: 30 }], ['dead-bug', 2, '10 per side', { load: 'Bodyweight', rest: 30 }]
+      ] },
       V: { t: 'Vacation workout', trip: 1, minutes: '30 min', note: 'You need dumbbells, a bench and some open space. No matching dumbbell? Go lighter, then tap the weight and enter what you used.', d: [
         ['warmup-strength', 1, '5 minutes', { list: ["Light jog or jumping jacks, 60 sec", "Bodyweight squats, 15", "Alternating reverse lunges, 10 total", "Arm circles, 10 forward and 10 back", "High knees, 30 sec", "Lateral shuffles, 30 sec", "Inchworms, 5"] }],
         ['goblet-squat', 3, '12 reps', { lb: 35, per: 'one dumbbell', step: 'db' }],
@@ -423,6 +432,11 @@ const PLANS = {
         ['run-climbers', 1, '200 m run, then 20 mountain climbers'],
         ['easy-run', 1, '400 m easy', { log: 'Total time' }]
       ] },
+      Q: { t: 'Quick full-body workout', minutes: 'About 12 minutes', d: [
+        ['warmup-strength', 1, '2 minutes', { list: ['Jumping jacks, 1 min', "World's greatest stretch, 2 per side", 'Arm circles, 10 each way'] }],
+        ['goblet-squat', 2, '10 reps', { lb: 10, per: 'one dumbbell', step: 'db', max: 15, rest: 30 }], ['bent-over-row', 2, '10 reps', { lb: 10, per: 'per hand', step: 'db', max: 15, rest: 30 }],
+        ['push-up', 2, '8 reps', { load: 'Hands on bench if needed', rest: 30 }], ['bench-hamstring-curl', 2, '8 reps', { load: 'Bodyweight', rest: 30 }], ['dead-bug', 2, '8 per side', { load: 'Bodyweight', rest: 30 }]
+      ] },
       V: { t: 'Vacation workout', trip: 1, minutes: '30 min', note: 'You need dumbbells, a bench and some open space. No matching dumbbell? Go lighter, then tap the weight and enter what you used.', d: [
         ['warmup-strength', 1, '5 minutes', { list: ["Light jog or jumping jacks, 60 sec", "Bodyweight squats, 15", "Alternating reverse lunges, 10 total", "Arm circles, 10 forward and 10 back", "High knees, 30 sec", "Lateral shuffles, 30 sec", "Inchworms, 5"] }],
         ['goblet-squat', 3, '12 reps', { lb: 10, per: 'one dumbbell', step: 'db', max: 15 }],
@@ -465,6 +479,11 @@ const PLANS = {
         ['run-lunges', 2, '100 m run, then 10 lunges', { rest: 30 }],
         ['run-push-ups', 1, '100 m run, then 10 push-ups'],
         ['easy-run', 1, '200 m easy', { log: 'Total time' }]
+      ] },
+      Q: { t: 'Quick full-body workout', minutes: 'About 12 minutes', d: [
+        ['warmup-strength', 1, '2 minutes', { list: ['Jumping jacks, 1 min', "World's greatest stretch, 2 per side", 'Arm circles, 10 each way'] }],
+        ['bodyweight-squat', 2, '10 reps', { load: 'Bodyweight', rest: 30 }], ['push-up', 2, '8 reps', { load: 'Hands on bench', rest: 30 }],
+        ['bench-hamstring-curl', 2, '8 reps', { load: 'Bodyweight', rest: 30 }], ['dead-bug', 2, '8 per side', { load: 'Bodyweight', rest: 30 }]
       ] },
       V: { t: 'Vacation workout', trip: 1, minutes: '25 min', note: 'You need dumbbells, a bench and some open space. No matching dumbbell? Go lighter, then tap the weight and enter what you used.', d: [
         ['warmup-strength', 1, '5 minutes', { list: ["Light jog or jumping jacks, 60 sec", "Bodyweight squats, 10", "Alternating reverse lunges, 8 total", "Arm circles, 10 forward and 10 back", "High knees, 30 sec", "Lateral shuffles, 30 sec", "Inchworms, 3"] }],
@@ -550,10 +569,11 @@ mob:m=>O(-9,-44,4.5,m,1)+L('M-7-37 4-27H15M-7-37l-6 12H4M-6-35l16-1',m,4.5),spee
 bros:m=>[[-11,-36],[11,-36],[0,-42]].map(([x,y])=>O(x,y,5,m,1)+`<path d="M${x-6.5} ${y+17}v-5q0-6 6.500-6t6.500 6v5z" fill="${m}" stroke="#0003"/>`).join(''),
 month:m=>L('M-6-37q0-13 6-13t6 13',m,4.5)+O(0,-31,10.5,m,.95),pr20:m=>`<path d="M0-55 13-42H6v3H-6v-3h-7zM0-40 13-27H6v5H-6v-5h-7z" fill="${m}" stroke="#0003"/>`,
 season:m=>`<path d="M-13-54h26v13a13 13 0 0 1-26 0z" fill="${m}"/><path d="M-13-50h-7c0 8 3 12 9 12M13-50h7c0 8-3 12-9 12" fill="none" stroke="${m}" stroke-width="3.5"/><text y="-38" text-anchor="middle" font-size="15" fill="#1b1b1e">12</text><path d="M-2.500-29h5v7h-5z" fill="${m}"/>`,
+prac:m=>O(0,-38,14,m,1)+L('M-8-48q6 10 0 20M8-48q-6 10 0 20','#0006',2.5),hike:m=>`<path d="M-20-23-6-51 2-37 7-45 20-23z" fill="${m}"/><path d="M-6-51-11-41l5 3 5-4z" fill="#fff" opacity=".8"/>`,
 owner:m=>`<path d="M0-52 17-37h-4v15h-26v-15h-4z" fill="${m}"/><path d="M-4-22v-9h8v9z" fill="#0005"/>`};
 const metal=b=>b>=500?'#ffc61a':b>=250?'#d3d9e2':'#d58a4e';
 const mname=b=>b>=500?'gold':b>=250?'silver':'bronze';
-const SHELF=[[0,5],[5,9],[9,13]];
+const SHELF=[[0,5],[5,10],[10,15]];
 function caseArt(c,fresh=[]){
  const F='font-family="Barlow Condensed,sans-serif" font-weight="700"',cups=c.cups,tap=(id,at,got,name,art)=>`<g data-a="cup" data-i="${id}" class="spot${fresh.includes(id)?' new':''}" transform="translate(${at})"><title>${name}${got?'':', not won yet'}</title><rect x="-22" y="-56" width="44" height="72" fill="transparent"/><g ${got?'':'opacity=".34"'}>${art}</g></g>`;
  const wood='#7a4d2a',lit=mix(wood,.18),dark='#2a1a10',shelf=y=>GP.case?'':`<path d="M14 ${y}h372v8H14z" fill="${lit}"/><path d="M14 ${y+8}h372v7H14z" fill="#0005"/>`;
@@ -581,8 +601,8 @@ const add = o => Object.values(o || {}).reduce((t, n) => t + (+n || 0), 0);
 const paid = o => Object.fromEntries(Object.entries(o || {}).map(([i, n]) => [i, Math.min(+n || 0, WE.find(w => w[0] === i)?.[2] ?? n)]));
 function earned(k) {
   const wk = {}; let n = 0;
-  for (const [d, s] of Object.entries(sessions(k))) if (s.fin) { n++; const m = monday(d); wk[m] = (wk[m] || 0) + 1; }
-  return n * PAY + Object.values(wk).filter(x => x >= 3).length * WEEK + level(k).i * UP + Object.keys(records(k).wins).length * BEST + prizes(k).reduce((t, p) => t + p.bucks, 0) + team().weeks * TEAM.bucks
+  for (const [d, s] of Object.entries(sessions(k))) if (s.fin) { n += s.day === 'Q' ? QUICK.pay : 1; if (!isFull(s)) continue; const m = monday(d); wk[m] = (wk[m] || 0) + 1; }
+  return Math.round(n * PAY) + add(actBucks(k)) + Object.values(wk).filter(x => x >= 3).length * WEEK + level(k).i * UP + Object.keys(records(k).wins).length * BEST + prizes(k).reduce((t, p) => t + p.bucks, 0) + team().weeks * TEAM.bucks
     + Object.values(kidData(k).requests || {}).reduce((t, r) => t + (r.kind === 'bucks' && r.status === 'approved' ? +r.bucks || 0 : 0), 0);   // dollars he traded in
 }
 function data(k) {
@@ -642,7 +662,7 @@ const GEAR = ['face-lenny', 'face-oz', 'face-pj', ...['arm-upper', 'arm-lower', 
   ...['tee', 'long', 'sweat', 'hood', 'tank', 'raglan', 'stripe', 'camo', 'star', 'bolt', 'dye', 'flame', 'jersey'].map(n => 'top-' + n), ...['shorts', 'sweats', 'khakis', 'jeans', 'ballpants'].map(n => 'leg-' + n),
   ...['trainers', 'sneakers', 'boots', 'lifters', 'runners', 'cleats', 'hightops'].map(n => 'feet-' + n), ...['cap', 'back', 'beanie', 'band', 'bucket', 'helmet', 'cowboy', 'viking', 'crown'].map(n => 'head-' + n),
   ...['belt', 'cape', 'chain', 'cross', 'gloves', 'medal', 'phones', 'shades', 'wrist'].map(n => 'extra-' + n)].map(n => 'gear/' + n)
-  .concat(['case', 'case-small', 'coin', 'eyeblack', 'medal-bronze', 'medal-silver', 'medal-gold', 'hold-dumbbell', 'hold-bar', 'hold-plate', 'hold-glove', ...['first', 'week', 'round', 'road', 'pr', 'clean', 'mob', 'speed', 'bros', 'month', 'pr20', 'season', 'owner'].map(n => 'trophy-' + n)].map(n => 'extras/' + n), ['scene-lenny', 'scene-oz', 'scene-pj', 'clouds', 'glow', 'net', 'baseball', 'home-plate', 'hold-bat-wood', 'hold-bat-metal', 'hold-football'].map(n => 'home/' + n));
+  .concat(['case', 'case-small', 'coin', 'eyeblack', 'medal-bronze', 'medal-silver', 'medal-gold', 'hold-dumbbell', 'hold-bar', 'hold-plate', 'hold-glove', ...['first', 'week', 'round', 'road', 'pr', 'clean', 'mob', 'speed', 'bros', 'month', 'pr20', 'season', 'owner', 'prac', 'hike'].map(n => 'trophy-' + n)].map(n => 'extras/' + n), ['scene-lenny', 'scene-oz', 'scene-pj', 'clouds', 'glow', 'net', 'baseball', 'home-plate', 'hold-bat-wood', 'hold-bat-metal', 'hold-football'].map(n => 'home/' + n));
 /* the picture for a piece of clothing, and the color to give it (0 = it has its own colors) */
 const LOOKS = { crew: 'sweat', hood: 'hood', tank: 'tank', raglan: 'raglan', num: 'jersey' }, SHOE = { boots: 'boots', red: 'lifters', blueshoe: 'runners', neon: 'runners', orange: 'cleats', teamshoe: 'hightops', goldshoe: 'hightops', redshoe: 'sneakers', greenshoe: 'sneakers' };
 const HATS = { back: 'back', band: 'band', teamband: 'band', beanie: 'beanie', teambeanie: 'beanie', blackbeanie: 'beanie', navybeanie: 'beanie', bucket: 'bucket', helmet: 'helmet', cowboy: 'cowboy', viking: 'viking', crown: 'crown' };
@@ -864,7 +884,7 @@ function html(k) {
   return `<div class="gym"><div class="room"><svg id="rm" viewBox="0 0 400 600" role="img" aria-label="${c.n}'s home gym with ${plural(c.own.length, 'item')}">${room()}</svg><svg id="tcase" viewBox="0 0 400 372" role="group" aria-label="${c.n}'s trophy case, ${c.won.length} won">${caseArt(c)}</svg></div>
   <div><div class="bucks">${coin()}<b>${num(c.b)}</b><span>Builder Bucks${ok ? '' : `. Only ${c.n} can shop here.`}</span></div>
   <div class="chips">${MOVES.map(([m, t, q]) => `<button class="line" id="gm-${m}" data-a="gmove" data-m="${m}" aria-pressed="${m === move}" ${able(m) ? '' : `disabled title="Needs the ${EQ.find(e => e[0] === q)[1].toLowerCase()}"`}>${t}</button>`).join('')}</div>
-  <h2>${ok ? 'Build the gym' : c.n + "'s stuff"}</h2>${ok ? '<p class="mut">Each finished workout earns 250 bucks. The third in a week adds 250, a new level adds 500, and a workout with a new record adds 100. A team week adds 300 for each of you.</p>' : ''}
+  <h2>${ok ? 'Build the gym' : c.n + "'s stuff"}</h2>${ok ? '<p class="mut">Each finished workout earns 250 bucks, and a quick one earns 125. The third full one in a week adds 250, a new level adds 500, and a workout with a new record adds 100. A team week adds 300 for each of you.</p>' : ''}
   <div class="chips">${[['gym', 'Gym'], ['wear', 'Clothing']].map(([t, n]) => `<button class="line" id="gt-${t}" data-a="gtab" data-t="${t}" aria-pressed="${t === tab}">${n}</button>`).join('')}</div>
   <div class="chips zn">${chips.map(([z, n], i) => `<button class="line" id="gz-${i}" data-a="gzone" data-z="${z}" aria-pressed="${z === (tab === 'gym' ? zone : slot)}">${n}</button>`).join('')}</div>
   <div class="shop">${tab === 'gym' ? gearOf(k).filter(e => e[3] === zone).map(gear1).join('') : (l => l.map((e, i) => (slot !== 'extra' && (!i || (l[i - 1][2] <= 60 && e[2] > 60)) ? `<h3 class="grp">${i ? 'Cool stuff' : 'Basics'}</h3>` : '') + wear1(e)).join(''))(WE.filter(e => e[3] === slot).sort((a, b) => a[2] - b[2]))}</div>
@@ -909,7 +929,7 @@ const scene = k => {
   return `<span class="scene" style="background-image:url(images/home/scene-${k}.webp)"></span><svg class="air" viewBox="0 0 1400 1400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="drift">${I('clouds', 0, 245, 1400, 250)}${I('clouds', 1400, 245, 1400, 250)}</g>${
     k === 'lenny' ? glow(808, '') + glow(1232, 'g2') + `<g class="fly"><g class="spin">${I('baseball', -32, -32, 64, 64)}</g></g>` : k === 'oz' ? glow(1232, '') + `<g class="fly fb"><g class="spin">${I('hold-football', -56, -56, 112, 112)}</g></g>` : `<g class="mesh">${I('net', 0, 283, 1400, 520)}</g>`}</svg>`;
 };
-return { html, still, scene, cheer, shelf, mount, acts, earned, info: { EQ, WE, gearOf } };
+return { PAY, html, still, scene, cheer, shelf, mount, acts, earned, info: { EQ, WE, gearOf } };
 })();
 
 /* ---------- HELPERS ---------- */
@@ -1024,36 +1044,57 @@ function teamSet(t = {}) {
 const settings = () => ({ rate: 100, minXp: 500, start: '2027-01-04', ...(S.settings || {}), team: teamSet(S.settings?.team) });
 const kidData = k => S.kids?.[k] || {};
 const sessions = k => kidData(k).sessions || {};
+/* Hikes, practices and games. A boy logs one as a request, and once a parent approves it, it counts for his level, streak and the team goals.
+   Workouts earn money. Activities only earn Builder Bucks and trophies, so nothing here ever adds XP. */
+const ACTS = { hike: ['Hike', 'Hike'], base: ['Baseball practice', 'Prac'], foot: ['Football practice', 'Prac'], game: ['Game', 'Game'], bike: ['Bike ride', 'Bike'], swim: ['Swim', 'Swim'], run: ['Run', 'Run'], other: ['Something else', 'Act'] };
+const LONG = { 30: '30 min', 45: '45 min', 60: '1 hour', 90: '1.5 hours', 120: '2 hours', 180: '3 hours or more' };
+/* Builder Bucks for an activity, as a part of what a workout earns. Change the numbers here and the app's wording follows. */
+const ACT_DAYS = 7, ACT = { long: 45, full: .5, short: .25, week: 2 };   // days back he can log; minutes for full pay; pay at or over that; pay under it; paid activities a week
+/* the short workout for practice days: part of a normal workout's pay, a few a week, and it never counts toward the weekly bonus */
+const QUICK = { pay: .5, week: 2 };
+const FRAC = { .25: 'a quarter', .5: 'half', .75: 'three quarters', 1: 'all' };
+const acts = k => Object.entries(kidData(k).requests || {}).filter(([, a]) => a.kind === 'activity' && ACTS[a.what]).map(([id, a]) => ({ ...a, id, k })).sort((a, b) => a.on < b.on ? 1 : -1);
+const actName = a => a.what === 'other' && a.text ? a.text : ACTS[a.what][0];
+const actOn = (k, d) => acts(k).find(a => a.on === d && a.status !== 'declined');
+/* every finished or started workout and approved activity as [date, session, key] */
+const credits = k => [...Object.entries(sessions(k)).map(([d, s]) => [d, s, d]), ...acts(k).filter(a => a.status === 'approved').map(a => [a.on, { act: a, kind: 'act', base: 0, n: 1, done: {}, fin: a.ts }, a.id])];
+/* the Builder Bucks each approved activity earned: the longest ones in a week are paid first */
+function actBucks(k) {
+  const out = {}, wk = {}, list = acts(k).filter(a => a.status === 'approved').map(a => [a, a.min >= ACT.long ? ACT.full : ACT.short]).sort((a, b) => b[1] - a[1] || (a[0].on < b[0].on ? -1 : 1));
+  for (const [a, part] of list) { const m = monday(a.on); wk[m] = (wk[m] || 0) + 1; out[a.id] = wk[m] <= ACT.week ? Math.round(GYM.PAY * part) : 0; }
+  return out;
+}
+const isFull = s => !!s.fin && !s.act && s.day !== 'Q';   // a whole workout, the kind that counts toward three a week
 const schedule = k => String(settings().days?.[k] ?? '1,3,6').split(',').filter(Boolean).map(Number);
 const doneCount = s => Object.keys(s.done || {}).length;
 const rawXp = s => Math.round(.8 * s.base * Math.min(1, doneCount(s) / s.n)) + (s.fin ? Math.round(.2 * s.base) : 0);
 function bank(k) {
   const P = PLANS[k], weeks = {}, pay = {}; let earned = 0;
-  for (const [d, s] of Object.entries(sessions(k))) { const w = weeks[monday(d)] ??= { main: [], extra: [], total: 0, fin: 0 }; w[s.kind === 'extra' ? 'extra' : 'main'].push([d, s]); }
+  for (const [d, s, key] of credits(k)) { const w = weeks[monday(d)] ??= { main: [], extra: [], total: 0, fin: 0 }; if (s.act) continue; w[s.kind === 'extra' ? 'extra' : 'main'].push([d, s, key]); }
   for (const w of Object.values(weeks)) {
     for (const [list, cap] of [[w.main, 3], [w.extra, 1]]) {
       list.sort((a, b) => rawXp(b[1]) - rawXp(a[1]) || (a[0] < b[0] ? -1 : 1));
-      list.forEach(([d, s], i) => { pay[d] = i < cap ? rawXp(s) : 0; w.total += pay[d]; });
+      let n = 0, q = 0; for (const [, s, key] of list) { const ok = n < cap && !(s.day === 'Q' && q >= QUICK.week); if (ok) { n++; if (s.day === 'Q') q++; } pay[key] = ok ? rawXp(s) : 0; w.total += pay[key]; }
     }
-    w.fin = w.main.filter(x => x[1].fin).length;
+    w.fin = w.main.filter(x => isFull(x[1])).length;
     if (w.fin >= 3) w.total += P.bonus;
     earned += w.total;
   }
   earned += prizes(k).reduce((t, p) => t + p.xp, 0);
   const gifts = Object.values(kidData(k).gifts || {}).reduce((t, g) => t + (g.xp || 0), 0);
   const req = Object.values(kidData(k).requests || {});
-  const sum = st => req.filter(r => r.status === st).reduce((t, r) => t + r.xp, 0);
+  const sum = st => req.filter(r => r.status === st).reduce((t, r) => t + (r.xp || 0), 0);
   const balance = Math.max(0, earned + gifts - sum('approved'));
   return { pay, balance, free: Math.max(0, balance - sum('pending')), week: weeks[monday(today())] || { total: 0, fin: 0, main: [] }, paidOut: req.filter(r => r.status === 'approved').reduce((t, r) => t + (r.usd || 0), 0) };
 }
 function level(k) {
-  const n = Object.values(sessions(k)).filter(s => s.fin).length;
+  const n = credits(k).filter(x => x[1].fin).length;
   let i = LEVELS.findLastIndex(l => n >= l[1]); const next = LEVELS[i + 1];
   return { n, i, name: LEVELS[i][0], next, part: next ? (n - LEVELS[i][1]) / (next[1] - LEVELS[i][1]) : 1 };
 }
 function streak(k) {
   const days = schedule(k), t = today(); if (!days.length) return 0;
-  const left = new Set(Object.entries(sessions(k)).filter(x => x[1].fin && x[0] <= t).map(x => x[0]));
+  const left = new Set(credits(k).filter(x => x[1].fin && x[0] <= t).map(x => x[0]));
   if (!left.size) return 0;
   const first = [...left].sort()[0], list = [];
   for (let d = t; d >= addDays(first, -7) && list.length < 900; d = addDays(d, -1)) if (days.includes(day0(d).getDay())) list.push(d);
@@ -1133,13 +1174,16 @@ function parts(k, D, list) {
 }
 const roundOf = (p, s) => Math.min(p.rounds, Math.min(...p.ex.map(d => s?.sets?.[d.id] || 0)) + 1);
 const FEEL = { way: 'Way too easy', easy: 'Too easy', ok: 'Just right', hard: 'Too hard', max: 'Way too hard' };
-const dayList = k => [...(k === 'lenny' ? (kidData(k).team ? ['R1', 'R2', 'D'] : ['A', 'B', 'C', 'D']) : PLANS[k].order), 'V'];   // V = vacation, picked by hand and never suggested
+const dayList = k => [...(k === 'lenny' ? (kidData(k).team ? ['R1', 'R2', 'D'] : ['A', 'B', 'C', 'D']) : PLANS[k].order), 'Q', 'V'];   // V = vacation, picked by hand and never suggested
+const quickOut = (k, on = today()) => Object.entries(sessions(k)).filter(([d, s]) => s.day === 'Q' && d !== on && monday(d) === monday(on)).length >= QUICK.week;   // he has used up this week's quick ones
+const baseOf = (k, D) => isExtra(k, D) ? PLANS[k].days[D].base : D === 'Q' ? PLANS[k].base * QUICK.pay : PLANS[k].base;
 const isExtra = (k, D) => !!PLANS[k].days[D].extra && !kidData(k).team;
 /* the button for a workout: its day, then what it is about */
 const dayChip = (k, D) => { const n = PLANS[k].days[D].s; return n ? `<span>${dayName(D)}</span><b>${n}</b>` : `<b>${dayName(D)}</b>`; };
-const dayName = D => ({ R1: 'Run 1', R2: 'Run 2', V: 'Vacation' })[D] || 'Day ' + D;
+const dayName = D => ({ R1: 'Run 1', R2: 'Run 2', V: 'Vacation', Q: 'Quick' })[D] || 'Day ' + D;
 /* The same workout can't be done three times in a row. Vacation is left out, because it may be the only one that works on a trip. */
 function thirdInRow(k, D, on = today()) {
+  if (D === 'Q') return quickOut(k, on);
   if (D === 'V') return false;
   const by = {}; for (const [d, p] of Object.entries(kidData(k).plan || {})) if (d >= today() && d < on) by[d] = p;
   for (const [d, s] of Object.entries(sessions(k))) if (d < on && s.fin) by[d] = s.day;
@@ -1149,7 +1193,7 @@ function suggest(k) {
   const plan = kidData(k).plan?.[today()]; if (dayList(k).includes(plan) && !thirdInRow(k, plan)) return plan;
   const list = dayList(k), past = Object.entries(sessions(k)).filter(x => x[0] < today()).sort().map(x => x[1]);
   if (k === 'lenny' && !kidData(k).team && new Date().getDay() === 5 && !Object.entries(sessions(k)).some(([d, s]) => s.day === 'D' && monday(d) === monday(today())) && !thirdInRow(k, 'D')) return 'D';
-  const main = list.filter(D => D !== 'V' && !isExtra(k, D)), last = past.findLast(s => main.includes(s.day));
+  const main = list.filter(D => !'QV'.includes(D) && !isExtra(k, D)), last = past.findLast(s => main.includes(s.day));
   return last ? main[(main.indexOf(last.day) + 1) % main.length] : main[0];
 }
 const lastEntry = (k, id, field) => Object.entries(sessions(k)).filter(([d, s]) => d < today() && s[field]?.[id] != null).sort().at(-1);
@@ -1182,7 +1226,8 @@ const chart = (r, big) => {
 /* ---------- TROPHIES: also worked out from saved workouts. Each lists the days that count, and the day that reaches the goal wins it. ---------- */
 function trophies(k) {
   const all = Object.entries(sessions(k)).filter(x => x[1].fin && x[0] <= today() && PLANS[k].days[x[1].day]).sort((a, b) => a[0] < b[0] ? -1 : 1), days = all.map(x => x[0]), wk = {}, seen = new Set();
-  const full = days.filter(d => (wk[monday(d)] = (wk[monday(d)] || 0) + 1) === 3), each = f => all.flatMap(([d, s]) => PLANS[k].days[s.day].d.filter((x, i) => s.done?.[x[0]] && !s.hurt?.[x[0]] && f(x, s, i)).map(() => d));
+  const full = all.filter(x => isFull(x[1])).map(x => x[0]).filter(d => (wk[monday(d)] = (wk[monday(d)] || 0) + 1) === 3), each = f => all.flatMap(([d, s]) => PLANS[k].days[s.day].d.filter((x, i) => s.done?.[x[0]] && !s.hurt?.[x[0]] && f(x, s, i)).map(() => d));
+  const did = f => acts(k).filter(a => a.status === 'approved' && f(a.what)).map(a => a.on).sort();
   const recs = Object.entries(records(k).wins).flatMap(([d, w]) => w.map(() => d)).sort();
   return [
     ['first', 'First Rep', 'Finish your first workout', 1, days, 25, 100],
@@ -1197,7 +1242,9 @@ function trophies(k) {
     ['month', 'Iron Month', 'Finish 4 full weeks', 4, full, 100, 500],
     ['pr20', 'Record Smasher', 'Set 20 personal records', 20, recs, 100, 750],
     ['season', 'Iron Season', 'Finish 12 full weeks', 12, full, 200, 1000],
-    ['owner', 'Gym Owner', 'Buy 10 things for your gym', 10, Object.keys(kidData(k).gym?.own || {}).map(() => ''), 0, 500]
+    ['owner', 'Gym Owner', 'Buy 10 things for your gym', 10, Object.keys(kidData(k).gym?.own || {}).map(() => ''), 0, 500],
+    ['prac', 'Team Player', 'Log 10 practices or games', 10, did(w => ['base', 'foot', 'game'].includes(w)), 0, 300],
+    ['hike', 'Trail Blazer', 'Log 5 hikes', 5, did(w => w === 'hike'), 0, 300]
   ].map(([id, name, how, goal, at, xp, bucks]) => ({ id, name, how, goal, n: Math.min(goal, at.length), won: at.length >= goal, on: at[goal - 1], xp, bucks }));
 }
 const prizes = k => [...trophies(k).filter(t => t.won), ...BADGES.filter(n => kidData(k).badges?.['b' + n]).map(n => ({ id: 'b' + n, name: `${n} training days in a row`, on: kidData(k).badges['b' + n], xp: STREAKS[n][0], bucks: STREAKS[n][1] }))];
@@ -1208,8 +1255,8 @@ const worth = p => [p.xp && num(p.xp) + ' XP', num(p.bucks) + ' bucks'].filter(B
 const TEAM = { need: 8, cap: 3, bucks: 300 };
 function team() {
   const wk = {}, won = []; let all = 0;
-  for (const d of [...new Set(KIDS.flatMap(k => Object.keys(sessions(k))))].sort()) for (const k of KIDS) {
-    const s = sessions(k)[d], m = monday(d), w = wk[m] ??= { n: 0 }; if (!s?.fin || d > today() || !PLANS[k].days[s.day] || (w[k] || 0) >= TEAM.cap) continue;
+  for (const [d, s, k] of KIDS.flatMap(k => credits(k).map(([d, s]) => [d, s, k])).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)) {
+    const m = monday(d), w = wk[m] ??= { n: 0 }; if (!s.fin || d > today() || !(s.act || PLANS[k].days[s.day]) || (w[k] || 0) >= TEAM.cap) continue;
     w[k] = (w[k] || 0) + 1; all++; if (++w.n === TEAM.need) won.push(d);
   }
   const { goal, menu, used, pick } = settings().team, n = Math.max(0, all - used);
@@ -1225,13 +1272,13 @@ const teamStrip = () => `<button class="team" id="team-open" data-a="teamopen" a
 /* ---------- MONEY OVER TIME ---------- */
 function ledger(k) {
   const b = bank(k), kd = kidData(k), out = [], wk = {};
-  for (const [d, s] of Object.entries(sessions(k)).sort((a, c) => a[0] < c[0] ? -1 : 1)) {
-    if (b.pay[d]) out.push({ d, t: 'Workout, ' + dayName(s.day), xp: b.pay[d] });
-    if (s.fin && s.kind !== 'extra') { const m = monday(d); wk[m] = (wk[m] || 0) + 1; if (wk[m] === 3) out.push({ d, t: '3 workouts in a week', xp: PLANS[k].bonus }); }
+  for (const [d, s, key] of credits(k).sort((a, c) => a[0] < c[0] ? -1 : 1)) {
+    if (b.pay[key]) out.push({ d, t: 'Workout, ' + dayName(s.day), xp: b.pay[key] });
+    if (isFull(s) && s.kind !== 'extra') { const m = monday(d); wk[m] = (wk[m] || 0) + 1; if (wk[m] === 3) out.push({ d, t: '3 workouts in a week', xp: PLANS[k].bonus }); }
   }
   for (const p of prizes(k)) if (p.xp) out.push({ d: p.on, t: p.name, xp: p.xp });
   for (const g of Object.values(kd.gifts || {})) out.push({ d: g.date, t: g.note || 'Bonus from a parent', xp: g.xp || 0 });
-  for (const r of Object.values(kd.requests || {})) if (r.status === 'approved') out.push({ d: r.date, t: r.label, xp: -r.xp, out: 1 });
+  for (const r of Object.values(kd.requests || {})) if (r.status === 'approved' && r.kind !== 'activity') out.push({ d: r.date, t: r.label, xp: -r.xp, out: 1 });
   return out.sort((a, c) => a.d < c.d ? -1 : a.d > c.d ? 1 : c.xp - a.xp);
 }
 let MC = null;   // the money chart on screen, so a finger can read any day on it
@@ -1317,19 +1364,39 @@ function kidScreen(k) {
 const soundBtn = () => `<button class="line sm snd" id="tm" data-a="tmute">Sound ${store.get('trainapp:mute') ? 'off' : 'on'}</button>`;
 const showAll = () => V.all ?? !!store.get('trainapp:all');   // the full list stays folded until he opens it; each device remembers
 function workout(k, D, list, s) {
-  const P = PLANS[k], day = P.days[D], base = isExtra(k, D) ? day.base : P.base, each = Math.round(.8 * base / list.length), b = bank(k);
+  const P = PLANS[k], day = P.days[D], base = baseOf(k, D), each = Math.round(.8 * base / list.length), b = bank(k);
   const must = list.filter(d => !d.opt && !s?.done?.[d.id]).length, wk = blockWeek();
   if (!can(k)) return `<p class="note">${s ? `This is ${P.nick}'s workout today.` : `${P.nick} hasn't started today.`} You can look, but only ${P.nick} can change it.</p>${shown(k, D, list, s, each)}`;
   const open = showAll();
-  const paid = isExtra(k, D) ? 1 : b.week.main.filter(x => x[0] !== today()).length < 3;
-  return `<div class="days">${dayList(k).map(x => `<button class="line" id="day-${x}" data-a="day" data-d="${x}" aria-pressed="${x === D}" ${(s?.fin && x !== D) || (x !== D && thirdInRow(k, x)) ? 'disabled' : ''}>${V.arm === 'day-' + x ? 'Tap again to switch' : dayChip(k, x)}</button>`).join('')}</div>${V.arm?.startsWith('day-') ? '<p class="sm" style="margin-top:8px">Switching clears the drills you checked off today.</p>' : ''}${!s?.fin && dayList(k).some(x => x !== D && thirdInRow(k, x)) ? `<p class="sm mut" style="margin-top:8px">You did ${dayName(dayList(k).find(x => thirdInRow(k, x)))} two times in a row, so pick a different one today.</p>` : ''}
-  <div class="row sp" style="margin-top:14px;flex-wrap:nowrap"><h2>${esc(day.t)}</h2>${s?.fin ? '' : soundBtn()}</div><p class="mut">${day.minutes || P.minutes}${k === 'lenny' && !day.team && !day.extra && !day.trip ? `. Week ${wk} of 4${wk === 4 ? ', the lighter week' : ''}` : ''}</p>
+  const paid = isExtra(k, D) ? 1 : b.week.main.filter(x => x[2] !== today()).length < 3;
+  return `<div class="days">${dayList(k).map(x => `<button class="line" id="day-${x}" data-a="day" data-d="${x}" aria-pressed="${x === D}" ${(s?.fin && x !== D) || (x !== D && thirdInRow(k, x)) ? 'disabled' : ''}>${V.arm === 'day-' + x ? 'Tap again to switch' : dayChip(k, x)}</button>`).join('')}</div>${V.arm?.startsWith('day-') ? '<p class="sm" style="margin-top:8px">Switching clears the drills you checked off today.</p>' : ''}${!s?.fin && dayList(k).some(x => x !== D && x !== 'Q' && thirdInRow(k, x)) ? `<p class="sm mut" style="margin-top:8px">You did ${dayName(dayList(k).find(x => x !== 'Q' && thirdInRow(k, x)))} two times in a row, so pick a different one today.</p>` : ''}${!s?.fin && D !== 'Q' && quickOut(k) ? `<p class="sm mut" style="margin-top:8px">You did ${plural(QUICK.week, 'quick workout')} this week, so pick a full one.</p>` : ''}
+  <div class="row sp" style="margin-top:14px;flex-wrap:nowrap"><h2>${esc(day.t)}</h2>${s?.fin ? '' : soundBtn()}</div><p class="mut">${day.minutes || P.minutes}${k === 'lenny' && !day.team && !day.extra && !day.trip && D !== 'Q' ? `. Week ${wk} of 4${wk === 4 ? ', the lighter week' : ''}` : ''}</p>
   ${paid ? '' : '<p class="note" style="margin-top:12px">You already have three workouts this week. This one counts for your level, but it earns no more XP.</p>'}
-  ${day.note ? `<p class="note" style="margin-top:12px">${esc(day.note)}</p>` : ''}
+  ${D === 'Q' ? `<p class="note" style="margin-top:12px">For days with a practice, a game or a hike. It pays ${FRAC[QUICK.pay]} of a workout, up to ${QUICK.week} a week. The weekly bonus takes three full workouts.</p>` : ''}${day.note ? `<p class="note" style="margin-top:12px">${esc(day.note)}</p>` : ''}
   ${s?.fin ? '' : `<button class="btn startb" id="startb" data-a="focus" data-i="go">${s ? 'Keep going' : 'Start workout'}</button>`}
   <button class="line allb" id="allb" data-a="alllist" aria-expanded="${open}">${open ? 'Hide the exercises' : `See all ${plural(list.length, 'exercise')}`}</button>
   ${open ? body(k, D, list, s, each) : ''}
-  <div class="fin">${s?.fin ? `<h2>Workout done</h2><p>${num(b.pay[today()])} XP earned today. Rest up and come back next training day.</p>` : `${must && !open ? '' : `<div class="row"><button class="btn" id="finish" data-a="finish" ${s && !must ? '' : 'disabled'}>Finish workout</button><span>${must ? plural(must, 'drill') + ' to go' : `Adds ${Math.round(.2 * base)} XP`}</span></div>`}${s ? `<p style="margin-top:14px"><button class="line sm" id="clear" data-a="clear">${V.arm === 'clear' ? 'Tap again to clear today' : "Clear today's workout"}</button></p>` : ''}`}</div>${askBox(k, D, list)}`;
+  <div class="fin">${s?.fin ? `<h2>Workout done</h2><p>${num(b.pay[today()])} XP earned today. Rest up and come back next training day.</p>` : `${must && !open ? '' : `<div class="row"><button class="btn" id="finish" data-a="finish" ${s && !must ? '' : 'disabled'}>Finish workout</button><span>${must ? plural(must, 'drill') + ' to go' : `Adds ${Math.round(.2 * base)} XP`}</span></div>`}${s ? `<p style="margin-top:14px"><button class="line sm" id="clear" data-a="clear">${V.arm === 'clear' ? 'Tap again to clear today' : "Clear today's workout"}</button></p>` : ''}`}</div>${actBox(k)}${askBox(k, D, list)}`;
+}
+const ACT_SAYS = { pending: 'Waiting for a parent', approved: 'Approved', declined: 'Not this time' };
+const actLine = (a, right) => `<div class="it"><span><b>${esc(actName(a))}</b><br><span class="sm mut">${nice(a.on)}, ${LONG[a.min] || ''}</span></span>${right}</div>`;
+function actBox(k) {
+  const list = acts(k).filter(a => a.on >= addDays(today(), -14)).slice(0, 4), b = actBucks(k);
+  return `<section class="acts"><h2>Hike, practice or game?</h2><p class="mut">Workouts earn money. Activities earn Builder Bucks and trophies.</p><button class="line" id="logact" data-a="logact">Log an activity</button>${list.map(a => actLine(a, `<b class="sm">${ACT_SAYS[a.status]}${a.status !== 'approved' ? '' : b[a.id] ? `, ${b[a.id]} bucks` : ''}</b>`)).join('')}</section>`;
+}
+/* the form lives in the pop-up; taps change it in place so a typed note is never lost */
+function actForm(k, on) {
+  const t = today(), days = Array.from({ length: ACT_DAYS }, (_, i) => addDays(t, -i)), first = days.includes(on) && !actOn(k, on) ? on : days.find(d => !actOn(k, d)); V.act = { on: first };
+  const row = (f, list) => `<div class="chips votes" role="group" aria-labelledby="af-${f}">${list.map(([v, n, off]) => `<button type="button" class="line" data-a="actset" data-f="${f}" data-v="${v}" id="af-${f}-${v}" aria-pressed="${String(V.act[f]) === String(v)}" ${off ? 'disabled' : ''}>${n}</button>`).join('')}</div>`;
+  return `<h2>Log an activity</h2><form id="actform"><h3 id="af-what">What did you do?</h3>${row('what', Object.entries(ACTS).map(([v, a]) => [v, a[0]]))}
+    <h3 id="af-on">When?</h3>${row('on', days.map((d, i) => [d, i ? i === 1 ? 'Yesterday' : day0(d).toLocaleDateString('en-US', { weekday: 'long' }) : 'Today', !!actOn(k, d)]))}${days.some(d => actOn(k, d)) ? '<p class="sm mut">Grayed-out days already have an activity. One a day counts.</p>' : ''}
+    <h3 id="af-min">How long?</h3>${row('min', Object.entries(LONG))}<p class="sm mut">${ACT.long} minutes or more earns ${Math.round(GYM.PAY * ACT.full)} bucks. Less earns ${Math.round(GYM.PAY * ACT.short)}. Up to ${ACT.week} a week earn bucks, and all of them count for your level and streak.</p>
+    <label id="actlab">Add a note if you want<input id="acttext" maxlength="60" autocomplete="off"></label><p class="err" id="acterr" role="alert"></p><button class="btn" id="actsend">Send to your parents</button></form>`;
+}
+/* the Builder Bucks approving it would add, worked out by trying it */
+function actWorth(a) {
+  const r = S.kids[a.k].requests[a.id], was = r.status, sum = () => Object.values(actBucks(a.k)).reduce((t, n) => t + n, 0);
+  r.status = 'pending'; const x = sum(); r.status = 'approved'; const y = sum(); r.status = was; return y - x;
 }
 const ABOUT = { workout: 'The workout', app: 'The app' };
 const comments = k => Object.entries(kidData(k).comments || {}).sort((a, b) => b[1].ts - a[1].ts);
@@ -1409,10 +1476,10 @@ const SWAP = 100;   // Builder Bucks for $1
 function bankTab(k) {
   const b = bank(k), P = PLANS[k], set = settings(), max = Math.floor(b.free / set.rate), min = Math.max(1, Math.ceil(set.minXp / set.rate));
   V.cash = Math.min(max, Math.max(min, V.cash ?? max)); V.conv = Math.min(max, Math.max(1, V.conv ?? 1));
-  const reqs = Object.entries(kidData(k).requests || {}).sort((a, c) => c[1].ts - a[1].ts), rewards = Object.entries(set.rewards || {});
+  const reqs = Object.entries(kidData(k).requests || {}).filter(x => x[1].kind !== 'activity').sort((a, c) => c[1].ts - a[1].ts), rewards = Object.entries(set.rewards || {});
   const L = moneyChart(k);
   return `<div class="two"><div><p class="money">${usd(b.balance / set.rate)}</p><p style="font-size:20px">${num(b.balance)} XP saved. ${num(set.rate)} XP is $1.</p>
-  <h3 style="margin-top:26px">This week</h3><div class="meter"><i style="width:${Math.min(100, 100 * b.week.total / P.max)}%"></i></div><p>${num(b.week.total)} of ${num(P.max)} XP. ${b.week.fin >= 3 ? `The ${P.bonus} XP bonus is yours.` : `Finish ${plural(3 - b.week.fin, 'more workout')} for a ${P.bonus} XP bonus.`}</p></div>
+  <h3 style="margin-top:26px">This week</h3><div class="meter"><i style="width:${Math.min(100, 100 * b.week.total / P.max)}%"></i></div><p>${num(b.week.total)} of ${num(P.max)} XP. ${b.week.fin >= 3 ? `The ${P.bonus} XP bonus is yours.` : `Finish ${3 - b.week.fin} more full workout${b.week.fin === 2 ? '' : 's'} for a ${P.bonus} XP bonus.`}</p></div>
   ${can(k) ? `<div><h2>Cash out</h2>${max >= min ? `<div class="step"><button class="line" id="cash-dn" data-a="cash" data-v="-1" aria-label="One dollar less" ${V.cash <= min ? 'disabled' : ''}>&minus;</button><output>$${V.cash}</output><button class="line" id="cash-up" data-a="cash" data-v="1" aria-label="One dollar more" ${V.cash >= max ? 'disabled' : ''}>+</button></div>
   <button class="btn" id="cash-go" data-a="request">Request cash-out</button><p class="sm mut" style="margin-top:8px">A parent approves it before any XP leaves your bank.</p>` : `<p>You can cash out at ${num(min * set.rate)} XP. ${num(Math.max(0, min * set.rate - b.free))} XP to go.</p>`}
   <h2 style="margin-top:28px">Get Builder Bucks</h2><p>$1 is ${SWAP} Builder Bucks for your gym.</p>${max >= 1 ? `<div class="step"><button class="line" id="conv-dn" data-a="conv" data-v="-1" aria-label="One dollar less" ${V.conv <= 1 ? 'disabled' : ''}>&minus;</button><output>$${V.conv}</output><button class="line" id="conv-up" data-a="conv" data-v="1" aria-label="One dollar more" ${V.conv >= max ? 'disabled' : ''}>+</button></div>
@@ -1427,13 +1494,13 @@ const freezeAsk = (k, d) => comments(k).find(([, c]) => c.kind === 'freeze' && c
 const coming = k => Object.entries(kidData(k).plan || {}).filter(([d, D]) => d >= today() && dayList(k).includes(D) && !sessions(k)[d]?.fin).sort();
 function calTab(k) {
   const kd = kidData(k), from = addDays(monday(today()), -7), t = today(), on = V.pickDay && V.pickDay >= from ? V.pickDay : t, days = schedule(k), all = sessions(k), up = coming(k);
-  const cell = d => { const s = all[d], fin = s?.fin, ice = kd.freeze?.[d], D = fin ? s.day : d >= t ? kd.plan?.[d] : null, tr = days.includes(day0(d).getDay());
-    return `<button id="cd-${d}" data-a="pickday" data-d="${d}" class="${fin ? 'f' : ''} ${ice && !fin ? 'ice' : ''} ${tr ? 'tr' : ''}" aria-pressed="${d === on}" aria-label="${nice(d)}${d === t ? ', today' : ''}, ${fin ? 'finished ' + dayName(s.day) : ice ? 'streak freeze' : D ? 'planned ' + dayName(D) : tr ? 'training day' : 'rest day'}"><span>${d === t ? 'Today' : day0(d).getDate() === 1 || d === from ? day0(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : day0(d).getDate()}</span><b>${ice && !fin ? FLAKE : D === 'V' ? 'Vac' : D || ''}</b></button>`; };
-  const s = all[on], D = kd.plan?.[on], ask = freezeAsk(k, on), tr = days.includes(day0(on).getDay()), ok = can(k);
+  const cell = d => { const s = all[d], act = acts(k).find(a => a.on === d && a.status === 'approved'), fin = s?.fin || act, ice = kd.freeze?.[d], D = s?.fin ? s.day : act ? null : d >= t ? kd.plan?.[d] : null, tr = days.includes(day0(d).getDay());
+    return `<button id="cd-${d}" data-a="pickday" data-d="${d}" class="${fin ? 'f' : ''} ${ice && !fin ? 'ice' : ''} ${tr ? 'tr' : ''}" aria-pressed="${d === on}" aria-label="${nice(d)}${d === t ? ', today' : ''}, ${s?.fin ? 'finished ' + dayName(s.day) + (act ? ' and ' + esc(actName(act)) : '') : act ? esc(actName(act)) : ice ? 'streak freeze' : D ? 'planned ' + dayName(D) : tr ? 'training day' : 'rest day'}"><span>${d === t ? 'Today' : day0(d).getDate() === 1 || d === from ? day0(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : day0(d).getDate()}</span><b>${ice && !fin ? FLAKE : act && !s?.fin ? `<small>${ACTS[act.what][1]}</small>` : D === 'V' ? 'Vac' : D === 'Q' ? '<small>Quick</small>' : D || ''}</b></button>`; };
+  const s = all[on], D = kd.plan?.[on], ask = freezeAsk(k, on), tr = days.includes(day0(on).getDay()), ok = can(k), A1 = actOn(k, on);
   const freeze = kd.freeze?.[on] ? '<p>This day has a streak freeze. Missing it won\'t break the streak.</p>' : ask ? '<p>Streak freeze asked for. Waiting for a parent.</p>' : ok && tr && !s?.fin && on >= addDays(t, -7) && on <= addDays(t, 21) ? `<button class="line" id="askfreeze" data-a="askfreeze" data-d="${on}">Ask for a streak freeze</button>` : '';
   return `<div class="calwrap"><h2>${up.length ? plural(up.length, 'workout') + ' planned' : 'Plan your workouts'}</h2><p class="mut">Tap a day, then pick a workout. Days with a thick edge are training days.</p>
   <div class="cal5">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => `<i>${x}</i>`).join('')}${Array.from({ length: 35 }, (_, i) => cell(addDays(from, i))).join('')}</div>
-  <section class="dayplan"><h2>${on === t ? 'Today' : nice(on)}</h2>${s?.fin ? `<p>${dayName(s.day)} is done.</p>` : on < t ? `<p>${s ? 'Started but not finished.' : 'No workout.'}</p>` : ok ? `<div class="days">${dayList(k).map(x => `<button class="line" id="pl-${x}" data-a="plan" data-d="${on}" data-v="${x}" aria-pressed="${D === x}" ${D !== x && thirdInRow(k, x, on) ? 'disabled title="That would be three in a row"' : ''}>${dayChip(k, x)}</button>`).join('')}</div>${D && PLANS[k].days[D] ? `<p>${esc(PLANS[k].days[D].t)}</p>` : ''}` : `<p>${D ? dayName(D) + ' is planned.' : 'Nothing planned.'}</p>`}${freeze}</section>
+  <section class="dayplan"><h2>${on === t ? 'Today' : nice(on)}</h2>${A1 ? actLine(A1, `<b class="sm">${ACT_SAYS[A1.status]}</b>`) : ''}${s?.fin ? `<p>${dayName(s.day)} is done.</p>` : on < t ? A1 && !s ? '' : `<p>${s ? 'Started but not finished.' : 'No workout.'}</p>` : ok ? `<div class="days">${dayList(k).map(x => `<button class="line" id="pl-${x}" data-a="plan" data-d="${on}" data-v="${x}" aria-pressed="${D === x}" ${D !== x && thirdInRow(k, x, on) ? `disabled title="${x === 'Q' ? 'Only ' + QUICK.week + ' a week' : 'That would be three in a row'}"` : ''}>${dayChip(k, x)}</button>`).join('')}</div>${D && PLANS[k].days[D] ? `<p>${esc(PLANS[k].days[D].t)}</p>` : ''}` : `<p>${D ? dayName(D) + ' is planned.' : 'Nothing planned.'}</p>`}${ok && !A1 && on <= t && on > addDays(t, -ACT_DAYS) ? `<button class="line" id="logact2" data-a="logact" data-d="${on}">Log an activity</button>` : ''}${A1?.status === 'approved' ? '' : freeze}</section>
   ${ok ? `<section><h2>Phone reminders</h2><p class="mut">Adds your planned workouts to your phone's calendar, with an alert 30 minutes before. Do it again if your plan changes.</p><form id="icsform"><label>Workout time<input id="ictime" type="time" value="${store.get('trainapp:time') || '16:00'}" required></label><button class="btn" ${up.length ? '' : 'disabled'}>Add to my calendar</button></form>${up.length ? '' : '<p class="sm mut" style="margin-top:8px">Plan a workout first.</p>'}</section>` : ''}</div>`;
 }
 function icsFile(k, time) {
@@ -1462,14 +1529,15 @@ function parents() {
     <label>PIN<input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8"></label>${pin ? '' : '<label>PIN again<input id="pin2" type="password" inputmode="numeric" autocomplete="off" maxlength="8"></label>'}
     <p class="err" role="alert">${esc(V.msg)}</p><button class="btn">${pin ? 'Open' : 'Save PIN'}</button>
     ${pin && mode === 'cloud' ? '<button type="button" class="line" id="forgot" data-a="forgot">Forgot PIN</button>' : ''}</form>`}</div>`;
-  const left = asks().filter(x => !x.c.st).length + waiting().length + notes().length + KIDS.flatMap(aches).filter(a => !a.seen).length + (team().done ? 1 : 0), tabs = [['rev', left ? `Review (${left})` : 'Review'], ['home', 'Overview'], ['loads', 'Weights'], ['set', 'Settings']];
+  const left = actsNew().length + asks().filter(x => !x.c.st).length + waiting().length + notes().length + KIDS.flatMap(aches).filter(a => !a.seen).length + (team().done ? 1 : 0), tabs = [['rev', left ? `Review (${left})` : 'Review'], ['home', 'Overview'], ['loads', 'Weights'], ['set', 'Settings']];
   return `<div><header class="top"><div class="wrap"><h1>Parents</h1><div class="row"><span class="sm net">${status()}</span><button id="back" data-a="lock">Lock</button></div></div><div class="wrap tabs" style="display:flex">${tabs.map(([t, n]) => `<button role="tab" id="pt-${t}" data-a="ptab" data-t="${t}" aria-selected="${V.ptab === t}" style="box-shadow:none">${n}</button>`).join('')}</div></header>
   <main class="wrap">${net === 'blocked' ? '<p class="note"><b>Firebase refused to sync.</b> Publish the security rules that came with the app, then <button class="line" id="retry" data-a="retry">Try again</button></p>' : ''}${mode === 'local' ? '<p class="note">This copy saves on this device only. Sign in on the hosted app to sync all devices.</p>' : ''}${V.ptab === 'rev' ? review() : V.ptab === 'home' ? overview() : V.ptab === 'loads' ? loads() : settingsTab()}</main></div>`;
 }
 /* ---------- REVIEW: what the boys asked for, and what their ratings changed ---------- */
 const asks = () => KIDS.flatMap(k => comments(k).filter(([id, c]) => c.kind && c.kind !== 'hurt' && (!c.st || V.did[id] || (c.st === 'y' && c.build && !c.sent))).map(([id, c]) => ({ k, id, c }))).sort((a, b) => a.c.ts - b.c.ts);
+const actsNew = () => KIDS.flatMap(acts).filter(a => a.status === 'pending').sort((a, b) => a.ts - b.ts);
 const notes = () => KIDS.flatMap(k => comments(k).filter(([, c]) => !c.kind && !c.seen).map(([id, c]) => ({ k, id, ...c }))).sort((a, b) => a.ts - b.ts);
-const everyDay = k => [...PLANS[k].order, ...(k === 'lenny' ? ['D', 'R1', 'R2'] : []), 'V'];
+const everyDay = k => [...PLANS[k].order, ...(k === 'lenny' ? ['D', 'R1', 'R2'] : []), 'Q', 'V'];
 const ratings = () => KIDS.flatMap(k => everyDay(k).flatMap(D => drills(k, D, '9999').flatMap(d => d.hist.map(x => ({ ...x, name: d.name, last: x === d.hist.at(-1) })))));
 const waiting = () => ratings().filter(x => x.waits && x.last && !x.off);
 const planOf = (k, D, id) => { const e = PLANS[k].days[D]?.d.find(x => x[0] === id); return e && { ...(e[3] || {}), reps: e[2] }; };
@@ -1484,12 +1552,13 @@ function askPlan({ k, id, c }) {
 const nick = k => `<span class="who ${k}">${PLANS[k].nick}</span>`;
 function review() {
   const all = asks(), need = all.filter(x => x.c.kind !== 'app'), idea = all.filter(x => x.c.kind === 'app'), wait = waiting(), auto = ratings().filter(x => !x.waits).sort((a, b) => a.date < b.date ? 1 : -1).slice(0, 20), on = settings().auto !== false;
-  const list = all.filter(x => x.c.st === 'y' && x.c.build && !x.c.sent), open = a => a.filter(x => !x.c.st).length, n1 = open(need) + wait.length, n2 = open(idea), old = notes(), cash = KIDS.flatMap(k => Object.values(kidData(k).requests || {})).filter(r => r.status === 'pending').length;
+  const list = all.filter(x => x.c.st === 'y' && x.c.build && !x.c.sent), open = a => a.filter(x => !x.c.st).length, n1 = open(need) + wait.length, n2 = open(idea), old = notes(), cash = KIDS.flatMap(k => Object.values(kidData(k).requests || {})).filter(r => r.status === 'pending' && r.kind !== 'activity').length;
   const decide = ({ k, id, c }, build) => c.st ? `<div class="dec"><b>${c.st === 'n' ? 'Declined' : c.build ? 'On the build list' : 'Approved'}</b>${V.did[id] || c.build ? `<button class="line" id="un-${id}" data-a="unask" data-k="${k}" data-c="${id}">Undo</button>` : ''}</div>` : `<div class="yn"><button class="yes" id="y-${id}" data-a="ansask" data-k="${k}" data-c="${id}" data-v="y">${build ? 'Add to the build list' : 'Approve'}</button><button class="line" id="n-${id}" data-a="ansask" data-k="${k}" data-c="${id}" data-v="n">No</button></div>`;
   const card = x => { const p = x.c.st ? null : askPlan(x); return `<article>${nick(x.k)}<h3>${x.c.kind === 'app' ? 'App idea' : esc(kindName(x.c)).replace(', ', ': ')}</h3><p class="mut">${x.c.text ? 'He wrote: ' + esc(x.c.text) : ''} <span class="sm">${nice(x.c.date)}${x.c.day && !['app', 'freeze'].includes(x.c.kind) ? ', ' + dayName(x.c.day) : ''}</span></p>${p ? `<div class="chg"><span>${p.now} now. Change to</span><div><button class="line" id="d-${x.id}" data-a="adj" data-c="${x.id}" data-v="${Math.max(p.val.lb && p.v === p.val.lb ? 1 : -20, p.v - p.step)}" aria-label="Lower">&minus;</button><b>${p.to}</b><button class="line" id="u-${x.id}" data-a="adj" data-c="${x.id}" data-v="${p.v + p.step}" aria-label="Higher">+</button></div></div>${p.over ? `<p class="err">${p.over}</p>` : ''}` : ''}${x.c.kind === 'freeze' ? '<p>If he misses this day, his streak holds.</p>' : ''}${decide(x, !p && x.c.kind !== 'freeze')}</article>`; };
   const hurt = KIDS.flatMap(aches).filter(a => !a.seen);
-  const T1 = team();
-  return `<div class="rv">${T1.done ? `<section><h2>Brothers' challenge won</h2><article><h3>${T1.prize ? esc(T1.prize) : T1.split ? 'It\'s a tie. You pick' : 'The boys are voting'}</h3><p>The boys finished ${T1.goal} workouts together. Extra workouts already count toward the next one.</p><p>${KIDS.map(k => `${PLANS[k].nick}: ${T1.votes[k] ? esc(T1.votes[k]) : 'no vote yet'}`).join('<br>')}</p>${T1.prize ? `<button class="yes" id="nextteam" data-a="nextteam">${V.arm === 'nextteam' ? 'Tap again to start the next one' : 'We did it. Start the next one'}</button>` : `<p class="mut">${T1.split ? 'Break the tie:' : 'You can wait for their votes, or pick now:'}</p><div class="chips">${(T1.split ? T1.menu.filter(r => Object.values(T1.votes).includes(r)) : T1.menu).map(r => `<button class="line" id="tp-${T1.menu.indexOf(r)}" data-a="teampick" data-i="${T1.menu.indexOf(r)}">${esc(r)}</button>`).join('')}</div>`}</article></section>` : ''}${hurt.length ? `<section><h2>Something hurts <span>${hurt.length}</span></h2><p class="mut">He stopped the exercise and kept his XP. Until you tap OK, the app tells him to check with you before doing it again.</p>${hurt.map(a => `<article>${nick(a.k)}<h3>${esc(a.spot)}: ${BAD[a.bad]?.toLowerCase() || ''}</h3><p>${esc(drillName(a.drill))}, ${dayName(a.day)}, ${nice(a.date)}</p><button class="yes" id="ha-${a.id}" data-a="seen" data-k="${a.k}" data-c="${a.id}">OK to train again</button></article>`).join('')}</section>` : ''}<section><h2>Needs your OK <span>${n1 ? n1 + ' left' : 'all done'}</span></h2><p class="mut">Changes to weights and exercises, and streak freezes. An approved change starts with his next workout.</p>${cash ? `<p class="note" style="margin-top:12px">${plural(cash, 'cash-out or reward request')} waiting. <button class="line" id="tocash" data-a="ptab" data-t="home">Open</button></p>` : ''}
+  const T1 = team(), newActs = actsNew();
+  const actCard = a => { const x = actWorth(a); return `<article>${nick(a.k)}<h3>${esc(actName(a))}, ${LONG[a.min] || ''}</h3><p class="mut">${nice(a.on)}${a.text && a.what !== 'other' ? '. He wrote: ' + esc(a.text) : ''}</p><p>${x ? `Earns ${num(x)} Builder Bucks, no money.` : `Earns no bucks, because ${ACT.week} activities already did that week.`} It counts for his level, streak and team goals.</p><div class="yn"><button class="yes" id="ay-${a.id}" data-a="decide" data-k="${a.k}" data-r="${a.id}" data-v="approved">Approve</button><button class="line" id="an-${a.id}" data-a="decide" data-k="${a.k}" data-r="${a.id}" data-v="declined">No</button></div></article>`; };
+  return `<div class="rv">${newActs.length ? `<section><h2>Hikes, practices and games <span>${newActs.length}</span></h2>${newActs.map(actCard).join('')}</section>` : ''}${T1.done ? `<section><h2>Brothers' challenge won</h2><article><h3>${T1.prize ? esc(T1.prize) : T1.split ? 'It\'s a tie. You pick' : 'The boys are voting'}</h3><p>The boys finished ${T1.goal} workouts together. Extra workouts already count toward the next one.</p><p>${KIDS.map(k => `${PLANS[k].nick}: ${T1.votes[k] ? esc(T1.votes[k]) : 'no vote yet'}`).join('<br>')}</p>${T1.prize ? `<button class="yes" id="nextteam" data-a="nextteam">${V.arm === 'nextteam' ? 'Tap again to start the next one' : 'We did it. Start the next one'}</button>` : `<p class="mut">${T1.split ? 'Break the tie:' : 'You can wait for their votes, or pick now:'}</p><div class="chips">${(T1.split ? T1.menu.filter(r => Object.values(T1.votes).includes(r)) : T1.menu).map(r => `<button class="line" id="tp-${T1.menu.indexOf(r)}" data-a="teampick" data-i="${T1.menu.indexOf(r)}">${esc(r)}</button>`).join('')}</div>`}</article></section>` : ''}${hurt.length ? `<section><h2>Something hurts <span>${hurt.length}</span></h2><p class="mut">He stopped the exercise and kept his XP. Until you tap OK, the app tells him to check with you before doing it again.</p>${hurt.map(a => `<article>${nick(a.k)}<h3>${esc(a.spot)}: ${BAD[a.bad]?.toLowerCase() || ''}</h3><p>${esc(drillName(a.drill))}, ${dayName(a.day)}, ${nice(a.date)}</p><button class="yes" id="ha-${a.id}" data-a="seen" data-k="${a.k}" data-c="${a.id}">OK to train again</button></article>`).join('')}</section>` : ''}<section><h2>Needs your OK <span>${n1 ? n1 + ' left' : 'all done'}</span></h2><p class="mut">Changes to weights and exercises, and streak freezes. An approved change starts with his next workout.</p>${cash ? `<p class="note" style="margin-top:12px">${plural(cash, 'cash-out or reward request')} waiting. <button class="line" id="tocash" data-a="ptab" data-t="home">Open</button></p>` : ''}
   ${wait.map(x => `<article>${nick(x.k)}<h3>${esc(x.name)}</h3><p>${x.from} to <b>${x.to}</b></p><p class="mut">${esc(x.why)} on ${nice(x.date)}, ${dayName(x.D)}.${x.over ? ' This is over his weight limit.' : ''}</p><div class="yn"><button class="yes" id="wy-${x.eid}" data-a="okstep" data-k="${x.k}" data-e="${x.eid}">Approve</button><button class="line" id="wn-${x.eid}" data-a="nostep" data-k="${x.k}" data-e="${x.eid}">No</button></div></article>`).join('')}${need.map(card).join('')}</section>
   ${old.length ? `<section><h2>Comments</h2>${old.map(c => `<div class="it ${c.k}"><span><b>${PLANS[c.k].nick}, about ${(ABOUT[c.about] || 'something').toLowerCase()}</b><br>${esc(c.text)}<br><span class="sm mut">${nice(c.date)}${c.day ? ', ' + dayName(c.day) : ''}</span></span><button class="line" id="seen-${c.id}" data-a="seen" data-k="${c.k}" data-c="${c.id}">Mark as read</button></div>`).join('')}</section>` : ''}
   <section><h2>App ideas <span>${n2 ? n2 + ' left' : 'all done'}</span></h2><p class="mut">These need building, so nothing changes until Claude makes them.</p>${idea.map(card).join('')}
@@ -1499,17 +1568,17 @@ function review() {
   <div class="rules"><h3>How automatic changes work</h3><ul><li><b>Too easy with clean reps:</b> one small step up, such as the next dumbbell, 2 more reps or 5 more seconds.</li><li><b>Too hard or sloppy:</b> one step down.</li><li><b>Way too easy or way too hard:</b> two steps instead of one, but a weight never goes up more than one step at a time.</li><li><b>Just right:</b> stays the same.</li><li><b>Always waits for you:</b> barbell lifts, lifts that need a parent, PJ's weights, and anything over a boy's weight limit.</li><li><b>Never changes by itself:</b> sprints, jumps, runs and mobility.</li></ul></div></section></div>`;
 }
 function overview() {
-  const pend = KIDS.flatMap(k => Object.entries(kidData(k).requests || {}).filter(x => x[1].status === 'pending').map(([id, r]) => ({ k, id, ...r }))).sort((a, b) => a.ts - b.ts);
+  const pend = KIDS.flatMap(k => Object.entries(kidData(k).requests || {}).filter(x => x[1].status === 'pending' && x[1].kind !== 'activity').map(([id, r]) => ({ k, id, ...r }))).sort((a, b) => a.ts - b.ts);
   return `<section><h2>Requests</h2>${pend.map(r => `<div class="it ${r.k}"><span><b>${PLANS[r.k].nick}: ${esc(r.label)}</b><br><span class="sm mut">${nice(r.date)}, ${num(r.xp)} XP</span></span><span class="row"><button class="btn" id="ok-${r.id}" data-a="decide" data-k="${r.k}" data-r="${r.id}" data-v="approved">Approve</button><button class="line" id="no-${r.id}" data-a="decide" data-k="${r.k}" data-r="${r.id}" data-v="declined">Decline</button></span></div>`).join('') || '<p class="mut">No requests waiting.</p>'}${pend.length ? '<p class="sm mut">Approving takes the XP out of the bank. You hand over the cash or reward yourself. Builder Bucks go into his gym on their own.</p>' : ''}</section>
-  <div class="two">${KIDS.map(k => { const b = bank(k), l = level(k), s = Object.entries(sessions(k)).sort().reverse().slice(0, 6);
+  <div class="two">${KIDS.map(k => { const b = bank(k), l = level(k), s = credits(k).sort((a, c) => a[0] < c[0] ? 1 : -1).slice(0, 6);
     return `<section class="${k}"><div class="boyhead"><h2>${PLANS[k].nick}</h2><b>${l.name}</b></div>
     <div class="it"><span>This week</span><b>${b.week.fin > 3 ? b.week.fin : b.week.fin + ' of 3'} workouts, ${num(b.week.total)} XP</b></div><div class="it"><span>Streak</span><b>${plural(streak(k), 'training day')}</b></div>
     <div class="it"><span>Balance</span><b>${num(b.balance)} XP, ${usd(b.balance / settings().rate)}</b></div><div class="it"><span>Paid out so far</span><b>${usd(b.paidOut)}</b></div>
-    <h3 style="margin-top:18px">Recent workouts</h3>${s.map(([d, x]) => `<div class="it"><span><b>${nice(d)}, ${dayName(x.day)}</b><br><span class="sm mut">${x.fin ? 'Finished' + (x.start ? ` in ${Math.max(1, Math.round((x.fin - x.start) / 6e4))} min` : '') : 'Not finished'}, ${doneCount(x)} of ${x.n} drills, ${num(b.pay[d])} XP${Object.entries(x.note || {}).map(([i, t]) => `<br>${esc(DRILLS[i]?.[0] || i)}: ${esc(t)}`).join('')}${['way', 'easy', 'hard', 'max'].map(v => { const l = Object.entries(x.feel || {}).filter(f => f[1] === v).map(f => DRILLS[f[0]]?.[0] || f[0]); return l.length ? `<br><b>${FEEL[v]}:</b> ${esc(l.join(', '))}` : ''; }).join('')}</span></span><button class="line sm" id="rm-${k}-${d}" data-a="remove" data-k="${k}" data-d="${d}">${V.arm === 'rm-' + k + d ? 'Tap again to remove' : 'Remove'}</button></div>`).join('') || '<p class="mut">No workouts yet.</p>'}
+    <h3 style="margin-top:18px">Recent workouts</h3>${s.map(([d, x, key]) => x.act ? `<div class="it"><span><b>${nice(d)}, ${esc(actName(x.act))}</b><br><span class="sm mut">${LONG[x.act.min] || ''}, ${num(actBucks(k)[key])} Builder Bucks${x.act.text && x.act.what !== 'other' ? '<br>' + esc(x.act.text) : ''}</span></span><button class="line sm" id="rm-${key}" data-a="rmact" data-k="${k}" data-r="${key}">${V.arm === 'rm-' + key ? 'Tap again to remove' : 'Remove'}</button></div>` : `<div class="it"><span><b>${nice(d)}, ${dayName(x.day)}</b><br><span class="sm mut">${x.fin ? 'Finished' + (x.start ? ` in ${Math.max(1, Math.round((x.fin - x.start) / 6e4))} min` : '') : 'Not finished'}, ${doneCount(x)} of ${x.n} drills, ${num(b.pay[d])} XP${Object.entries(x.note || {}).map(([i, t]) => `<br>${esc(DRILLS[i]?.[0] || i)}: ${esc(t)}`).join('')}${['way', 'easy', 'hard', 'max'].map(v => { const l = Object.entries(x.feel || {}).filter(f => f[1] === v).map(f => DRILLS[f[0]]?.[0] || f[0]); return l.length ? `<br><b>${FEEL[v]}:</b> ${esc(l.join(', '))}` : ''; }).join('')}</span></span><button class="line sm" id="rm-${k}-${d}" data-a="remove" data-k="${k}" data-d="${d}">${V.arm === 'rm-' + k + d ? 'Tap again to remove' : 'Remove'}</button></div>`).join('') || '<p class="mut">No workouts yet.</p>'}
     <form class="grid2" data-gift="${k}"><label>Bonus XP<input id="gx-${k}" inputmode="numeric" maxlength="5"></label><label>For<input id="gn-${k}" maxlength="60"></label><button class="btn">Give</button></form></section>`; }).join('')}</div>`;
 }
 function loads() {
-  return `<p style="margin-bottom:18px;max-width:64ch">These are the weights for each boy's next workout. Change one here and it replaces any automatic step.</p><div class="two">${KIDS.map(k => `<section class="${k}"><div class="boyhead"><h2>${PLANS[k].nick}</h2></div>${[...PLANS[k].order, 'V'].map(D => { const list = drills(k, D, '9999').filter(d => d.lb); return list.length ? `<h3 style="margin:16px 0 4px">${dayName(D)}</h3>${list.map(d => {
+  return `<p style="margin-bottom:18px;max-width:64ch">These are the weights for each boy's next workout. Change one here and it replaces any automatic step.</p><div class="two">${KIDS.map(k => `<section class="${k}"><div class="boyhead"><h2>${PLANS[k].nick}</h2></div>${[...PLANS[k].order, 'Q', 'V'].map(D => { const list = drills(k, D, '9999').filter(d => d.lb); return list.length ? `<h3 style="margin:16px 0 4px">${dayName(D)}</h3>${list.map(d => {
     const key = D + '-' + d.id, last = Object.entries(sessions(k)).filter(([, s]) => s.fin && s.day === D && s.lb?.[d.id]).sort().at(-1)?.[1], used = last && Array.from({ length: last.sets?.[d.id] || d.sets }, (_, j) => wt(last, d, j));
     return `<div class="it"><span><b>${esc(d.name)}</b><br><span class="sm mut">${last ? `Last: ${new Set(used).size > 1 ? used.join(', ') : used[0]} lb, ${last.clean?.[d.id] === 1 ? 'all clean' : last.clean?.[d.id] === 0 ? 'got sloppy' : 'not rated'}${last.feel?.[d.id] ? ', ' + FEEL[last.feel[d.id]].toLowerCase() : ''}` : 'Not done yet'}</span></span><span class="row" style="flex-wrap:nowrap"><button class="line" id="ld-${key}" data-a="load" data-k="${k}" data-key="${key}" data-n="${d.add}" data-v="${nextLoad(d, d.lb, 0)}" aria-label="Lower ${esc(d.name)}">&minus;</button><b style="min-width:62px;text-align:center">${d.lb} lb</b><button class="line" id="lu-${key}" data-a="load" data-k="${k}" data-key="${key}" data-n="${d.add}" data-v="${nextLoad(d, d.lb, 1)}" aria-label="Raise ${esc(d.name)}">+</button></span></div>`; }).join('')}` : ''; }).join('')}</section>`).join('')}</div>`;
 }
@@ -1629,7 +1698,7 @@ function pop(html) { const p = $('#pop'); document.body.append($('#fx')); p.clas
 const sPath = k => `kids/${k}/sessions/${today()}`;
 function ensure(k, quiet) {
   const s = sessions(k)[today()]; if (s) return s;
-  const D = V.day; const n = { day: D, kind: isExtra(k, D) ? 'extra' : 'main', base: isExtra(k, D) ? PLANS[k].days[D].base : PLANS[k].base, n: drills(k, D).length, start: Date.now() };
+  const D = V.day; const n = { day: D, kind: isExtra(k, D) ? 'extra' : 'main', base: baseOf(k, D), n: drills(k, D).length, start: Date.now() };
   put(sPath(k), n, quiet); return n;
 }
 function setSets(k, d, n) {
@@ -1679,7 +1748,7 @@ const go = (kid, o = {}) => { V = { ...V, day: null, cash: null, conv: null, arm
 const A = {
   home: () => { stopTimer(); go(null); }, parents: () => { if (mode === 'local' || role === 'parent') go('parents'); }, lock: () => go(null), kid: e => { wake(); go(e.k); }, tab: e => { V.tab = e.t; V.cash = null; V.conv = null; render(); }, ptab: e => { V.ptab = e.t; render(); scrollTo(0, 0); },
   day: e => {
-    const k = V.kid, s = sessions(k)[today()]; if (thirdInRow(k, e.d)) return toast('That would be three in a row. Pick another one.'); if (!s || !can(k)) { V.day = e.d; return render(); }
+    const k = V.kid, s = sessions(k)[today()]; if (thirdInRow(k, e.d)) return toast(e.d === 'Q' ? 'You used your quick workouts for this week.' : 'That would be three in a row. Pick another one.'); if (!s || !can(k)) { V.day = e.d; return render(); }
     if (s.fin || s.day === e.d) return;
     const swap = () => { stopTimer(); V.day = e.d; put(sPath(k), null); };       // nothing is locked in until a workout is finished
     Object.values(s.sets || {}).some(n => n > 0) || Object.keys(s.note || {}).length ? armed('day-' + e.d, swap) : swap();
@@ -1765,7 +1834,7 @@ const A = {
     const w = waiting().filter(x => x.k === k && x.date === today()); if (w.length) tell(`${PLANS[k].nick} finished ${dayName(s.day)}. ${plural(w.length, 'weight change')} for you to review: ${w.map(x => `${x.name}, ${x.from} to ${x.to}`).join('; ')}`);
     const fresh = prizes(k).filter(p => !had2.has(p.id)), xp = b.pay[today()] || 0, up = (n, t) => `<p class="up"><b data-up="${n}">${num(n)}</b> ${t}</p>`;
     pop(`<h2>${l.i > before ? `New level: ${l.name}` : 'Workout done'}</h2><div class="stage"><svg viewBox="100 42 200 264" aria-hidden="true"><g id="hero"></g></svg></div>
-      <div class="ups">${xp ? up(xp, 'XP today') : ''}${up(GYM.earned(k) - had, 'Builder Bucks')}</div>${xp ? '' : '<p>This one counts toward your next level.</p>'}${b.week.fin === 3 && s.kind !== 'extra' ? `<p>That includes the ${PLANS[k].bonus} XP bonus for three workouts this week.</p>` : ''}${st > 1 ? `<p>${plural(st, 'training day')} in a row.</p>` : ''}
+      <div class="ups">${xp ? up(xp, 'XP today') : ''}${up(GYM.earned(k) - had, 'Builder Bucks')}</div>${xp ? '' : '<p>This one counts toward your next level.</p>'}${b.week.fin === 3 && s.day !== 'Q' && s.kind !== 'extra' ? `<p>That includes the ${PLANS[k].bonus} XP bonus for three workouts this week.</p>` : ''}${st > 1 ? `<p>${plural(st, 'training day')} in a row.</p>` : ''}
       ${(records(k).wins[today()] || []).map(w => `<p class="pr1"><b>New record!</b> ${esc(w.name)}: ${w.v} ${w.unit}, was ${w.old}</p>`).join('')}${t1.weeks > t0.weeks ? `<p class="pr1"><b>Team week done!</b> ${TEAM.bucks} bucks for each of you</p>` : ''}${prize ? `<p class="pr1"><b>Brothers' challenge won!</b> ${t1.goal} workouts together. Tap the family reward bar on the home screen to vote for your reward.</p>` : ''}
       ${fresh.length ? fresh.map(p => `<p class="pr1"><b>${/^b\d/.test(p.id) ? 'Streak reward' : 'New trophy'}!</b> ${p.name}: ${worth(p)}.</p>`).join('') + GYM.shelf(k, fresh.map(p => p.id)) : ''}
       <button class="btn" id="seegym" data-a="seegym">See my gym</button>`);
@@ -1788,7 +1857,12 @@ const A = {
   tobucks: () => { const n = V.conv, x = n * settings().rate; if (n > 0 && x <= bank(V.kid).free) { V.conv = null; ask(V.kid, { kind: 'bucks', xp: x, usd: 0, bucks: n * SWAP, label: `$${n} into ${num(n * SWAP)} Builder Bucks` }); } },
   request: () => { const x = V.cash * settings().rate; if (x <= bank(V.kid).free && V.cash > 0) ask(V.kid, { kind: 'cash', xp: x, usd: V.cash, label: '$' + V.cash + ' cash-out' }); },
   reward: e => { const r = settings().rewards?.[e.r]; if (r && r.xp <= bank(V.kid).free) ask(V.kid, { kind: 'reward', xp: r.xp, usd: 0, label: r.name }); },
-  decide: e => { put(`kids/${e.k}/requests/${e.r}/status`, e.v); toast(e.v === 'approved' ? 'Approved' : 'Declined, XP stays in the bank'); },
+  logact: e => { if (!can(V.kid)) return; const on = e.d; pop(actForm(V.kid, on)); if (!V.act.on) { $('#actsend').disabled = true; $('#acterr').textContent = 'You logged something every day this week. Check back tomorrow.'; } },
+  actset: e => { V.act[e.f] = e.v; for (const b of document.querySelectorAll(`#actform [data-f=${e.f}]`)) b.setAttribute('aria-pressed', b.dataset.v === e.v); if (e.f === 'what') $('#actlab').firstChild.textContent = e.v === 'other' ? 'What was it?' : 'Add a note if you want'; $('#acterr').textContent = ''; },
+  rmact: e => armed('rm-' + e.r, () => put(`kids/${e.k}/requests/${e.r}/status`, 'declined')),
+  decide: e => { const act = kidData(e.k).requests?.[e.r]?.kind === 'activity'; put(`kids/${e.k}/requests/${e.r}/status`, e.v);
+    if (act) return toast(e.v === 'approved' ? 'Approved' : 'Not counted');   // a streak reward pays money, so it waits for his next workout
+    toast(e.v === 'approved' ? 'Approved' : 'Declined, XP stays in the bank'); },
   remove: e => armed('rm-' + e.k + e.d, () => put(`kids/${e.k}/sessions/${e.d}`, null)),
   load: e => setTune(e.k, e.key, { lb: +e.v, add: +e.n }),
   rmreward: e => put('settings/rewards/' + e.r, null),
@@ -1844,6 +1918,12 @@ document.addEventListener('submit', async e => {
     put(`kids/${k}/comments/${uid()}`, { kind: 'hurt', drill: d.id, spot, bad, text: BAD[bad], day: s.day, ts: Date.now(), date: today() });
     tell(`${PLANS[k].nick} says something hurts. ${spot}: ${BAD[bad].toLowerCase()}. Exercise: ${d.name}. He was told to stop it.`);
     pop(bad === 3 || spot === SPOTS[0] ? '<h2>Stop the workout</h2><p style="font-size:20px">Go tell a parent right now. The rest of the workout can wait.</p>' : '<h2>Good call</h2><p style="font-size:20px">Stop this exercise and tell a parent before you go on. You still get the XP for it.</p>');
+  } else if (f.id === 'actform') {
+    const k = V.kid, a = V.act, text = $('#acttext').value.trim(), miss = !a.what ? 'Pick what you did.' : !a.min ? 'Pick how long it took.' : a.what === 'other' && !text ? 'Write what it was.' : '';
+    if (miss) return $('#acterr').textContent = miss; if (!a.on || !can(k) || actOn(k, a.on)) return;
+    const x = { kind: 'activity', what: a.what, on: a.on, min: +a.min, ...(text ? { text } : {}), xp: 0, usd: 0 }; x.label = `${actName(x)}, ${LONG[a.min]}`;
+    put(`kids/${k}/requests/${uid()}`, { ...x, status: 'pending', ts: Date.now(), date: today() }); $('#pop').close(); V.act = null;
+    tell(`${PLANS[k].nick} logged an activity: ${x.label}, ${nice(x.on)}. Approve it in Parents > Review.`); toast('Sent to your parents'); render();
   } else if (f.id === 'commentform') {
     const k = f.dataset.k, t = $('#ctext').value.trim(), kind = V.kind || 'up', drill = $('#qx')?.value; if (!can(k)) return; if (!t && (kind === 'app' || kind === 'swap')) return toast('Write what you want first');
     $('#ctext').value = ''; document.activeElement?.blur(); put(`kids/${k}/comments/${uid()}`, { kind, ...(kind === 'app' ? {} : { drill }), text: t, day: sessions(k)[today()]?.day || V.day, ts: Date.now(), date: today() }); tell(`${PLANS[k].nick} asked for a change. ${KIND[kind]}${drill ? ': ' + drillName(drill) : ''}${t ? '. He wrote: ' + t : ''}`); toast('Sent. A parent will see it.');
