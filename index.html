@@ -250,6 +250,15 @@ body:not(.bar) .nx{position:sticky;bottom:0;z-index:3;margin:0 -16px;padding:8px
 @media(max-width:760px){.fhead{flex-wrap:nowrap;margin-bottom:10px}.fhead b{flex:none}.fhead .dots{flex:1 1 0;order:1;gap:3px;min-width:0}.fhead .snd{order:2}.focus{display:flex;flex-direction:column;min-height:calc(100dvh - 72px - env(safe-area-inset-top))}.focus .nx{margin-top:auto!important}}
 @media(max-height:500px){.fband{display:none}}
 @media(min-width:761px) and (max-width:899px){.gym .room,.gym>div{display:contents}.gym{display:flex;flex-direction:column;gap:0}.gym #rm,.gym #tcase{width:min(100%,560px);margin:0 auto 18px}.gym #tcase{order:1;margin-top:34px}}
+
+/* standard controls: red deletes, whole-row checks, a money slider, undo */
+.line.del{color:light-dark(#b0122a,#ff8f9c);box-shadow:inset 0 0 0 1.5px currentColor}
+.tick{position:relative}.tick .ck{position:static}.tick .ck::after{inset:0}.tick .play{position:relative;z-index:1}.tick .ck:not(:disabled):active{scale:none}.tick:has(.ck:not(:disabled):active){background:light-dark(#0001,#fff1)}
+#toast:has(button){display:flex;align-items:center;gap:14px;padding:6px 8px 6px 18px;text-align:left}#toast button{flex:none;min-height:44px;padding:0 14px;border-radius:6px;background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.slide{-webkit-appearance:none;appearance:none;display:block;width:min(100%,420px);height:44px;margin:0;padding:0;border:0;background:none;box-shadow:none;touch-action:pan-y;cursor:pointer}
+.slide::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--c) var(--p),var(--line) var(--p))}.slide::-moz-range-track{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--c) var(--p),var(--line) var(--p))}
+.slide::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-10px;border-radius:50%;background:#fff;border:3px solid var(--c);box-shadow:0 1px 4px #0005}.slide::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--c);box-shadow:0 1px 4px #0005}
+.ends{display:flex;justify-content:space-between;width:min(100%,420px);font-size:14px;color:var(--mut);margin:-4px 0 14px}
 </style>
 </head>
 <body>
@@ -271,7 +280,7 @@ const firebaseConfig = {
   messagingSenderId: "918568066537",
   appId: "1:918568066537:web:3d9dd889fbb62d05103f78"
 };
-const BUILD = 'ffe620fa57';
+const BUILD = 'b1c8ccc444';
 const FIREBASE_VERSION = '13.5.1';
 
 /* ---------- DRILLS: name, type, coach's cue. Picture = images/<id>.png ---------- */
@@ -1350,7 +1359,7 @@ const coin = () => GP.coin ? `<img src="${GP.coin.src}" alt="">` : COIN;
 const cost = m => m[2].reduce((t, id) => t + (C.own.includes(id) ? 0 : gearOf(C.k).find(e => e[0] === id)[2]), 0);
 function html(k) {
   C = data(k); if (move === 'cheer') move = was; if (!able(move)) move = 'curl'; const c = C, ok = mayBuy(k);
-  const buy = (id, p) => `<button class="btn" id="gb-${id}" data-a="gbuy" data-i="${id}" ${c.b < p ? 'disabled' : ''}>${c.b < p ? `${num(p)}, ${num(p - c.b)} to go` : V.arm === 'gb-' + id ? 'Tap again to buy' : 'Buy for ' + num(p)}</button>`;
+  const buy = (id, p) => `<button class="${V.arm === 'gb-' + id ? 'btn' : 'line'}" id="gb-${id}" data-a="gbuy" data-i="${id}" ${c.b < p ? 'disabled' : ''}>${c.b < p ? `${num(p)}, ${num(p - c.b)} to go` : V.arm === 'gb-' + id ? 'Tap again to buy' : 'Buy for ' + num(p)}</button>`;
   const say = t => `<p class="have">${t}</p>`;
   const gear1 = e => { shopping = true; try { return card1(e); } finally { shopping = false; } }, card1 = e => { const [id, n, p, , x, y, w, h, , after] = e, q = Math.max(w, h * 1.5) + 8, o = c.own.includes(id);
     return `<article id="ga-${id}"><svg viewBox="${x - q / 2} ${y - h / 2 - q / 3} ${q} ${q / 1.5}" aria-hidden="true">${item(e, c)}</svg><h3>${n}</h3>${o ? say('In the gym') + (ok && !needed(c, id) ? `<button class="line sm" id="gr-${id}" data-a="gback" data-i="${id}">${V.arm === 'gr-' + id ? 'Tap again to return' : `Return for ${num(+kidData(k).gym.own[id] || 0)}`}</button>` : '') : !ok ? say(num(p) + ' bucks') : after && !c.own.includes(after) ? say('Buy the turf first') : buy(id, p)}</article>`; };
@@ -1885,7 +1894,7 @@ function workout(k, D, list, s) {
   ${s?.fin ? '' : `<button class="btn startb" id="startb" data-a="focus" data-i="go">${s ? 'Keep going' : 'Start workout'}</button>`}
   <button class="line allb" id="allb" data-a="alllist" aria-expanded="${open}">${open ? 'Hide the exercises' : `See all ${plural(list.length, 'exercise')}`}</button>
   ${open ? body(k, D, list, s, each) : ''}
-  ${s?.fin ? '' : `<div class="fin">${must && !open ? '' : `<div class="row"><button class="btn" id="finish" data-a="finish" ${s && !must ? '' : 'disabled'}>Finish workout</button><span>${must ? plural(must, 'drill') + ' to go' : `Adds ${Math.round(.2 * base)} XP`}</span></div>`}${s ? `<p style="margin-top:14px"><button class="line sm" id="clear" data-a="clear">${V.arm === 'clear' ? 'Tap again to clear today' : "Clear today's workout"}</button></p>` : ''}</div>`}${actBox(k)}`;
+  ${s?.fin ? '' : `<div class="fin">${must && !open ? '' : `<div class="row"><button class="btn" id="finish" data-a="finish" ${s && !must ? '' : 'disabled'}>Finish workout</button><span>${must ? plural(must, 'drill') + ' to go' : `Adds ${Math.round(.2 * base)} XP`}</span></div>`}${s ? `<p style="margin-top:14px"><button class="line sm del" id="clear" data-a="clear">${V.arm === 'clear' ? 'Tap again to clear today' : "Clear today's workout"}</button></p>` : ''}</div>`}${actBox(k)}`;
 }
 const ACT_SAYS = { pending: 'Waiting for a parent', approved: 'Approved', declined: 'Not this time' };
 const actLine = (a, right) => `<div class="it"><span><b>${esc(actName(a))}</b><br><span class="sm mut">${nice(a.on)}, ${LONG[a.min] || ''}</span></span>${right}</div>`;
@@ -1993,6 +2002,8 @@ function extras(k, d, s, off) {
   ${done && d.cat !== 'mob' && (can(k) || s?.feel?.[d.id]) ? `<div class="act choice five"><span class="sm">How did it feel?</span>${Object.entries(FEEL).map(([v, t]) => `<button class="line" id="f-${d.id}-${v}" data-a="feel" data-d="${d.id}" data-v="${v}" aria-pressed="${s?.feel?.[d.id] === v}" ${ro}>${t}</button>`).join('')}</div>` : ''}
   ${d.lb && done && (can(k) || cl != null) ? `<div class="act choice"><span class="sm">How were the reps?</span>${[[1, 'All clean'], [0, 'Got sloppy']].map(([v, t]) => `<button class="line" id="c-${d.id}-${v}" data-a="clean" data-d="${d.id}" data-v="${v}" aria-pressed="${cl === v}" ${ro}>${t}</button>`).join('')}</div>` : ''}${hurtLine(k, d, s, off)}`;
 }
+/* drag for a quick pick, tap the buttons for the exact dollar */
+const slide = (id, lo, hi, v) => hi - lo < 2 ? '' : `<input class="slide" type="range" id="${id}-sl" data-slide="${id}" min="${lo}" max="${hi}" step="1" value="${v}" aria-label="Dollars" aria-valuetext="${v} dollars" style="--p:${100 * (v - lo) / (hi - lo)}%"><div class="ends"><span>$${lo}</span><span>$${hi}</span></div>`;
 const SWAP = 100;   // Builder Bucks for $1
 function bankTab(k) {
   const b = bank(k), P = PLANS[k], set = settings(), max = Math.floor(b.free / set.rate), min = Math.max(1, Math.ceil(set.minXp / set.rate));
@@ -2001,9 +2012,9 @@ function bankTab(k) {
   const L = moneyChart(k);
   return `<div class="two"><div><p class="money">${usd(b.balance / set.rate)}</p><p style="font-size:20px">${num(b.balance)} XP saved. ${num(set.rate)} XP is $1.</p>
   <h3 style="margin-top:26px">This week</h3><div class="meter"><i style="width:${Math.min(100, 100 * b.week.total / P.max)}%"></i></div><p>${num(b.week.total)} of ${num(P.max)} XP. ${b.week.fin >= 3 ? `The ${P.bonus} XP bonus is yours.` : `Finish ${3 - b.week.fin} more full workout${b.week.fin === 2 ? '' : 's'} for a ${P.bonus} XP bonus.`}</p></div>
-  ${can(k) ? `<div><h2>Cash out</h2>${max >= min ? `<div class="step"><button class="line" id="cash-dn" data-a="cash" data-v="-1" aria-label="One dollar less" ${V.cash <= min ? 'disabled' : ''}>&minus;</button><output>$${V.cash}</output><button class="line" id="cash-up" data-a="cash" data-v="1" aria-label="One dollar more" ${V.cash >= max ? 'disabled' : ''}>+</button></div>
+  ${can(k) ? `<div><h2>Cash out</h2>${max >= min ? `<div class="step"><button class="line" id="cash-dn" data-a="cash" data-v="-1" aria-label="One dollar less" ${V.cash <= min ? 'disabled' : ''}>&minus;</button><output>$${V.cash}</output><button class="line" id="cash-up" data-a="cash" data-v="1" aria-label="One dollar more" ${V.cash >= max ? 'disabled' : ''}>+</button></div>${slide('cash', min, max, V.cash)}
   <button class="btn" id="cash-go" data-a="request">Request cash-out</button><p class="sm mut" style="margin-top:8px">A parent approves it before any XP leaves your bank.</p>` : `<p>You can cash out at ${num(min * set.rate)} XP. ${num(Math.max(0, min * set.rate - b.free))} XP to go.</p>`}
-  <h2 style="margin-top:28px">Get Builder Bucks</h2><p>$1 is ${SWAP} Builder Bucks for your gym.</p>${max >= 1 ? `<div class="step"><button class="line" id="conv-dn" data-a="conv" data-v="-1" aria-label="One dollar less" ${V.conv <= 1 ? 'disabled' : ''}>&minus;</button><output>$${V.conv}</output><button class="line" id="conv-up" data-a="conv" data-v="1" aria-label="One dollar more" ${V.conv >= max ? 'disabled' : ''}>+</button></div>
+  <h2 style="margin-top:28px">Get Builder Bucks</h2><p>$1 is ${SWAP} Builder Bucks for your gym.</p>${max >= 1 ? `<div class="step"><button class="line" id="conv-dn" data-a="conv" data-v="-1" aria-label="One dollar less" ${V.conv <= 1 ? 'disabled' : ''}>&minus;</button><output>$${V.conv}</output><button class="line" id="conv-up" data-a="conv" data-v="1" aria-label="One dollar more" ${V.conv >= max ? 'disabled' : ''}>+</button></div>${slide('conv', 1, max, V.conv)}
   <button class="btn" id="conv-go" data-a="tobucks">Ask to trade for ${num(V.conv * SWAP)} bucks</button><p class="sm mut" style="margin-top:8px">A parent approves it first. You can't turn Builder Bucks back into dollars.</p>` : '<p class="mut">You need $1 in your bank first.</p>'}
   ${rewards.length ? `<h2 style="margin:28px 0 8px">Rewards</h2>${rewards.map(([id, r]) => `<div class="it"><span><b>${esc(r.name)}</b><br><span class="mut">${num(r.xp)} XP</span></span><button class="btn" id="rw-${id}" data-a="reward" data-r="${id}" ${b.free < r.xp ? 'disabled' : ''}>Request</button></div>`).join('')}` : ''}</div>` : ''}
   ${L ? `<div>${L}</div>` : ''}
@@ -2113,7 +2124,7 @@ function overview() {
     return `<section class="${k}"><div class="boyhead"><h2>${PLANS[k].nick}</h2><b>${l.name}</b></div>
     <div class="it"><span>This week</span><b>${b.week.fin > 3 ? b.week.fin : b.week.fin + ' of 3'} workouts, ${num(b.week.total)} XP</b></div><div class="it"><span>Streak</span><b>${plural(streak(k), 'training day')}</b></div>
     <div class="it"><span>Balance</span><b>${num(b.balance)} XP, ${usd(b.balance / settings().rate)}</b></div><div class="it"><span>Paid out so far</span><b>${usd(b.paidOut)}</b></div>
-    <h3 style="margin-top:18px">Recent workouts</h3>${s.map(([d, x, key]) => x.act ? `<div class="it"><span><b>${nice(d)}, ${esc(actName(x.act))}</b><br><span class="sm mut">${LONG[x.act.min] || ''}, ${num(actBucks(k)[key])} Builder Bucks${x.act.text && x.act.what !== 'other' ? '<br>' + esc(x.act.text) : ''}</span></span><button class="line sm" id="rm-${key}" data-a="rmact" data-k="${k}" data-r="${key}">${V.arm === 'rm-' + key ? 'Tap again to remove' : 'Remove'}</button></div>` : `<div class="it"><span><b>${nice(d)}, ${dayName(x.day)}</b><br><span class="sm mut">${x.fin ? 'Finished' + (x.start ? ` in ${Math.max(1, Math.round((x.fin - x.start) / 6e4))} min` : '') : 'Not finished'}, ${doneCount(x)} of ${x.n} drills, ${num(b.pay[d])} XP${Object.entries(x.note || {}).map(([i, t]) => `<br>${esc(DRILLS[i]?.[0] || i)}: ${esc(t)}`).join('')}${Object.entries(x.r || {}).map(([i, q]) => `<br>${esc(DRILLS[i]?.[0] || i)}: ${repList(q)} reps, plan ${q.p}`).join('')}${['way', 'easy', 'hard', 'max'].map(v => { const l = Object.entries(x.feel || {}).filter(f => f[1] === v).map(f => DRILLS[f[0]]?.[0] || f[0]); return l.length ? `<br><b>${FEEL[v]}:</b> ${esc(l.join(', '))}` : ''; }).join('')}</span></span><button class="line sm" id="rm-${k}-${d}" data-a="remove" data-k="${k}" data-d="${d}">${V.arm === 'rm-' + k + d ? 'Tap again to remove' : 'Remove'}</button></div>`).join('') || '<p class="mut">No workouts yet.</p>'}${S.length > 2 ? `<button class="line sm" id="hist-${k}" data-a="hist" data-k="${k}" aria-expanded="${!!all}" style="margin-top:10px">${all ? 'Show fewer' : 'Show more workouts'}</button>` : ''}
+    <h3 style="margin-top:18px">Recent workouts</h3>${s.map(([d, x, key]) => x.act ? `<div class="it"><span><b>${nice(d)}, ${esc(actName(x.act))}</b><br><span class="sm mut">${LONG[x.act.min] || ''}, ${num(actBucks(k)[key])} Builder Bucks${x.act.text && x.act.what !== 'other' ? '<br>' + esc(x.act.text) : ''}</span></span><button class="line sm del" id="rm-${key}" data-a="rmact" data-k="${k}" data-r="${key}">${V.arm === 'rm-' + key ? 'Tap again to remove' : 'Remove'}</button></div>` : `<div class="it"><span><b>${nice(d)}, ${dayName(x.day)}</b><br><span class="sm mut">${x.fin ? 'Finished' + (x.start ? ` in ${Math.max(1, Math.round((x.fin - x.start) / 6e4))} min` : '') : 'Not finished'}, ${doneCount(x)} of ${x.n} drills, ${num(b.pay[d])} XP${Object.entries(x.note || {}).map(([i, t]) => `<br>${esc(DRILLS[i]?.[0] || i)}: ${esc(t)}`).join('')}${Object.entries(x.r || {}).map(([i, q]) => `<br>${esc(DRILLS[i]?.[0] || i)}: ${repList(q)} reps, plan ${q.p}`).join('')}${['way', 'easy', 'hard', 'max'].map(v => { const l = Object.entries(x.feel || {}).filter(f => f[1] === v).map(f => DRILLS[f[0]]?.[0] || f[0]); return l.length ? `<br><b>${FEEL[v]}:</b> ${esc(l.join(', '))}` : ''; }).join('')}</span></span><button class="line sm del" id="rm-${k}-${d}" data-a="remove" data-k="${k}" data-d="${d}">${V.arm === 'rm-' + k + d ? 'Tap again to remove' : 'Remove'}</button></div>`).join('') || '<p class="mut">No workouts yet.</p>'}${S.length > 2 ? `<button class="line sm" id="hist-${k}" data-a="hist" data-k="${k}" aria-expanded="${!!all}" style="margin-top:10px">${all ? 'Show fewer' : 'Show more workouts'}</button>` : ''}
     <form class="grid2" data-gift="${k}"><label>Bonus XP<input id="gx-${k}" inputmode="numeric" maxlength="5"></label><label>For<input id="gn-${k}" maxlength="60"></label><button class="btn">Give</button></form></section>`; }).join('')}</div>`;
 }
 function loads() {
@@ -2126,7 +2137,7 @@ function settingsTab() {
   const s = settings(), t = kidData('lenny').team;
   return `<div class="two"><section><h2>Money</h2><form id="moneyform" style="display:grid;gap:12px;margin-top:10px"><label>XP for $1<input id="rate" inputmode="numeric" value="${s.rate}"></label><label>Smallest cash-out, in XP<input id="minxp" inputmode="numeric" value="${s.minXp}"></label><button class="btn">Save</button></form>
   <p class="sm mut" style="margin-top:8px">At this rate, perfect weeks cost ${KIDS.map(k => PLANS[k].nick + ' ' + usd(PLANS[k].max / s.rate)).join(', ')}.</p></section>
-  <section><h2>Rewards besides cash</h2>${Object.entries(s.rewards || {}).map(([id, r]) => `<div class="it"><span><b>${esc(r.name)}</b>, ${num(r.xp)} XP</span><button class="line sm" id="rr-${id}" data-a="rmreward" data-r="${id}">${V.arm === 'rr-' + id ? 'Tap again to remove' : 'Remove'}</button></div>`).join('')}<form class="grid2" id="rewardform" style="grid-template-columns:minmax(0,1fr) 90px auto"><label>Reward<input id="rname" maxlength="40"></label><label>XP<input id="rxp" inputmode="numeric" maxlength="6"></label><button class="btn">Add</button></form></section>
+  <section><h2>Rewards besides cash</h2>${Object.entries(s.rewards || {}).map(([id, r]) => `<div class="it"><span><b>${esc(r.name)}</b>, ${num(r.xp)} XP</span><button class="line sm del" id="rr-${id}" data-a="rmreward" data-r="${id}">${V.arm === 'rr-' + id ? 'Tap again to remove' : 'Remove'}</button></div>`).join('')}<form class="grid2" id="rewardform" style="grid-template-columns:minmax(0,1fr) 90px auto"><label>Reward<input id="rname" maxlength="40"></label><label>XP<input id="rxp" inputmode="numeric" maxlength="6"></label><button class="btn">Add</button></form></section>
   <section><h2>Brothers' challenge</h2><p class="mut">All three work toward one family reward. When they reach the goal, they vote on the menu and the most votes wins. Now at ${team().n} of ${s.team.goal}.</p><form class="grid2" id="teamform" style="grid-template-columns:minmax(0,1fr) auto"><label style="grid-column:1/-1">Reward menu, one on each line<textarea id="tmenu" rows="6" maxlength="300">${esc(s.team.menu.join('\n'))}</textarea></label><label>Workouts<input id="tgoal" inputmode="numeric" maxlength="4" value="${s.team.goal}"></label><button class="btn">Save</button></form></section>
   <section><h2>Training days</h2><p class="mut">Streaks follow these days.</p>${KIDS.map(k => `<div class="it ${k}"><b>${PLANS[k].nick}</b><span class="wk">${[1, 2, 3, 4, 5, 6, 0].map(d => `<button class="line" id="wd-${k}-${d}" data-a="wday" data-k="${k}" data-d="${d}" aria-pressed="${schedule(k).includes(d)}" aria-label="${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d]}">${'SMTWTFS'[d]}</button>`).join('')}</span></div>`).join('')}</section>
   <section class="lenny"><h2>Lenny's block</h2><div class="it"><span><b>Team lifting weeks</b><br><span class="sm mut">Swaps his lifting days for two run days plus mobility.</span></span><button class="${t ? 'btn' : 'line'}" id="team" data-a="team" aria-pressed="${!!t}">${t ? 'On' : 'Off'}</button></div>
@@ -2236,7 +2247,9 @@ function confetti() {
   const bits = Array.from({ length: 130 }, () => ({ x: innerWidth / 2 + (Math.random() - .5) * innerWidth * .5, y: innerHeight * .45, vx: (Math.random() - .5) * 13, vy: -7 - Math.random() * 11, r: 4 + Math.random() * 7, a: Math.random() * 6, c: cols[Math.random() * 5 | 0] }));
   const t0 = performance.now(); (function step(t) { x.clearRect(0, 0, c.width, c.height); for (const b of bits) { b.x += b.vx; b.y += b.vy; b.vy += .38; b.vx *= .985; b.a += .15; x.save(); x.translate(b.x, b.y); x.rotate(b.a); x.fillStyle = b.c; x.beginPath(); x.arc(0, 0, b.r, 0, 7); x.arc(0, 0, b.r * .3, 0, 7, true); x.scale(1, Math.cos(b.a)); x.fill(); x.restore(); } if (t - t0 < 2800) requestAnimationFrame(step); else x.clearRect(0, 0, c.width, c.height); })(t0);
 }
-let toastT; function toast(m) { $('#toast').textContent = m; clearTimeout(toastT); toastT = setTimeout(() => $('#toast').textContent = '', 3200); }
+let toastT, undo; function toast(m, back) { undo = back; $('#toast').innerHTML = `<span>${esc(m)}</span>${back ? '<button data-a="tundo" id="tundo">Undo</button>' : ''}`; clearTimeout(toastT); toastT = setTimeout(() => { undo = null; $('#toast').textContent = ''; }, back ? 7000 : 3200); }
+/* moves plans to what was suggested, and hands back a way to put the old ones back */
+function stepUp(l) { const was = l.map(x => [`kids/${x.k}/tune/${x.key}`, getIn(`kids/${x.k}/tune/${x.key}`) ?? null]); for (const x of l) setTune(x.k, x.key, { ...(x.lb ? { lb: x.lb } : {}), add: x.add }); return () => was.forEach(([p, v]) => put(p, v)); }
 function pop(html) { const p = $('#pop'); document.body.append($('#fx')); p.className = V.kid || ''; p.innerHTML = `<div class="in">${html}<button class="btn" data-a="closepop" id="closepop">Close</button></div>`; if (!p.open) p.showModal(); }
 
 /* ---------- ACTIONS ---------- */
@@ -2377,9 +2390,10 @@ const A = {
   copylist: () => { const all = asks(), line = (x, l) => `- ${PLANS[x.k].nick}, ${KIND[x.c.kind].toLowerCase()}${x.c.drill ? ` (${drillName(x.c.drill)}, ${dayName(x.c.day)})` : ''}: ${x.c.text}${x.c.say ? `\n  ${l}: ${x.c.say}` : ''}\n  [id ${x.id}]`, L = all.filter(onList), Q = all.filter(asked);
     const t = [Q.length ? "Questions about the boys' training app. Please answer these. They are not approved yet, so don't build them:\n" + Q.map(x => line(x, 'My question')).join('\n') : '', L.length ? "Please build these for the boys' training app. If my note asks a question, answer it before you build that one. When they are live, take them off the build list by their ids:\n" + L.map(x => line(x, 'My note')).join('\n') : ''].filter(Boolean).join('\n\n'); (navigator.clipboard?.writeText(t) || Promise.reject()).then(() => toast('Copied. Paste it to Claude.'), () => pop(`<h2>Copy this</h2><p style="white-space:pre-wrap;user-select:text">${esc(t)}</p>`)); },
   sentlist: () => armed('sent', () => { for (const x of asks()) if (onList(x)) put(`kids/${x.k}/comments/${x.id}/sent`, 1); }),
-  okall: () => armed('okall', () => { const l = waiting().filter(x => !x.over); for (const x of l) setTune(x.k, x.key, { ...(x.lb ? { lb: x.lb } : {}), add: x.add }); toast(`${l.length} changes approved`); }), hist: e => { V.hist = { ...V.hist, [e.k]: !V.hist?.[e.k] }; render(); },
-  okstep: e => { const x = ratings().find(x => x.eid === e.e && x.k === e.k); if (x) setTune(x.k, x.key, { ...(x.lb ? { lb: x.lb } : {}), add: x.add }); toast('Approved'); },
-  nostep: e => { put(`kids/${e.k}/noauto/${e.e}`, 1); toast('Declined, nothing changes'); },
+  okall: () => armed('okall', () => { const l = waiting().filter(x => !x.over); toast(`${l.length} changes approved`, stepUp(l)); }), hist: e => { V.hist = { ...V.hist, [e.k]: !V.hist?.[e.k] }; render(); },
+  okstep: e => { const x = ratings().find(x => x.eid === e.e && x.k === e.k); if (x) toast(`Approved: ${x.name}, ${x.to}`, stepUp([x])); },
+  tundo: () => { const f = undo; toast('Undone'); f?.(); },
+  nostep: e => { const p = `kids/${e.k}/noauto/${e.e}`; put(p, 1); toast('Declined, nothing changes', () => put(p, null)); },
   undostep: e => { const p = `kids/${e.k}/noauto/${e.e}`; put(p, getIn(p) ? null : 1); },
   alerttest: () => { tell('This is a test from the training app.'); toast('Test sent. Check your email.'); },
   auto: () => {
@@ -2443,7 +2457,11 @@ Object.assign(A, GYM.acts);
 for (const n of ['focus', 'hurt', 'unhurt', 'set', 'big', 'tick', 'play', 'flowdone', 'weight', 'reps', 'plan', 'askfreeze', 'timer', 'feel', 'clean', 'finish', 'clear', 'request', 'reward']) A[n] = mine(A[n]);
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) A[b.dataset.a]?.(b.dataset); });
 $('#pop').addEventListener('click', e => { if (e.target.id === 'pop' && !$('#pop form')) $('#pop').close(); });   // a tap outside closes it, unless he is writing
-document.addEventListener('input', e => { const s = e.target.dataset?.say; if (s) V.say[s] = e.target.value; });
+document.addEventListener('input', e => { const s = e.target.dataset?.say; if (s) V.say[s] = e.target.value;
+  const t = e.target, id = t.dataset?.slide; if (!id) return; const v = V[id] = +t.value;   // no redraw here, or the drag would stop
+  t.style.setProperty('--p', 100 * (v - t.min) / (t.max - t.min) + '%'); t.setAttribute('aria-valuetext', v + ' dollars'); $('#' + id + '-dn').parentNode.querySelector('output').textContent = '$' + v; $('#' + id + '-dn').disabled = v <= +t.min; $('#' + id + '-up').disabled = v >= +t.max;
+  if (id === 'conv') $('#conv-go').textContent = `Ask to trade for ${num(v * SWAP)} bucks`;
+});
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.dataset.log && can(V.kid)) { const v = t.value.trim(); ensure(V.kid, 1); put(`${sPath(V.kid)}/note/${t.dataset.log}`, v || null, 1); }
