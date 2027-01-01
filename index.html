@@ -69,7 +69,7 @@ main{padding-block:20px 140px}
 .two{display:grid;gap:32px 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
 .money{font:700 clamp(72px,14vw,132px)/.9 "Barlow Condensed","Arial Narrow",sans-serif}
 .meter{height:16px;border-radius:8px;background:var(--line);overflow:hidden;margin:8px 0 6px}.meter i{display:block;height:100%;background:var(--c)}
-.step{display:flex;align-items:center;gap:12px;margin:12px 0}.step output{font:700 34px/1 "Barlow Condensed",sans-serif;min-width:74px;text-align:center}
+.step{display:flex;align-items:center;gap:12px;margin:12px 0}.step button{width:48px;padding:0;font-size:22px}.step output{font:700 34px/1 "Barlow Condensed",sans-serif;min-width:74px;text-align:center}
 .it{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-top:1.5px solid var(--line);flex-wrap:wrap}.it>:first-child{flex:1 1 180px}
 .lv{display:flex;align-items:center;gap:14px;padding:10px 0;border-top:1.5px solid var(--line);font-size:18px}.lv b{font:700 26px/1 "Barlow Condensed",sans-serif;flex:1}
 .lv i{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 3px var(--line)}.lv.got i{background:radial-gradient(circle,var(--bg) 0 4px,var(--c) 5px);box-shadow:none}
@@ -115,12 +115,12 @@ section{margin-bottom:36px}
 .flowpic{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0}.rs{color:light-dark(#1747c4,#8fb0ff);font-weight:700}.moves .rs .num{background:#1f5eff;color:#fff}.moves .act{margin-top:12px}
 .moves>.play,.moves>.line{width:100%;justify-content:center;margin-top:12px;min-height:54px;font-size:18px}.moves>.play{background:var(--c);color:var(--on)}
 .ask{margin-top:36px}.ask form{display:grid;gap:12px;margin-top:12px}.kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kinds button{padding:0 6px;font-size:15px}.kinds [aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
-@media(max-width:350px){.ex{grid-template-columns:30px minmax(0,1fr) auto}.ex>.pic{display:none}.ex>div[style]{grid-column:2/-1!important}}
+@media(max-width:350px){.part:not(.solo) .ex{grid-template-columns:30px minmax(0,1fr) auto}.part:not(.solo) .ex>.pic{display:none}.part:not(.solo) .ex>div[style]{grid-column:2/-1!important}}
 /* calendar */
 .calwrap{max-width:760px}.cal5{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:14px 0 26px}.cal5 i{font-style:normal;text-align:center;font-weight:700;color:var(--mut)}
 .cal5 button{padding:5px 0;min-height:62px;display:grid;align-content:space-between;justify-items:center;box-shadow:inset 0 0 0 1px var(--line);font-size:14px;font-weight:500}.cal5 b{font:700 22px/1.1 "Barlow Condensed",sans-serif;min-height:24px}
 .cal5 .tr{box-shadow:inset 0 0 0 2.5px var(--mut)}.cal5 .f{background:var(--c);color:var(--on);box-shadow:none}.cal5 .ice{background:light-dark(#d7ecff,#17354f)}.cal5 [aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
-#icsform{display:grid;gap:12px;max-width:320px;margin-top:12px}#ictime{appearance:none;-webkit-appearance:none;display:block;min-width:0;max-width:100%;min-height:48px;text-align:left}
+#icsform{display:grid;gap:12px;margin-top:12px}#ictime{appearance:none;-webkit-appearance:none;display:block;min-width:0;max-width:100%;min-height:48px;text-align:left}
 .dayplan{display:grid;gap:12px;justify-items:start}
 /* parent review */
 .rv section{margin-bottom:44px}.rv h2{font-size:34px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}.rv h2 span{font:700 16px Barlow,sans-serif;color:var(--mut)}
@@ -136,19 +136,20 @@ section{margin-bottom:36px}
 .step5{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 2.2fr repeat(2,minmax(0,1fr));gap:6px}.step5 button{box-shadow:inset 0 0 0 2px var(--mut);padding:0;min-height:64px}.step5 label{position:relative;display:block}
 .step5 input{height:64px;border:2px solid var(--ink);font:700 40px "Barlow Condensed",sans-serif;text-align:center;padding:0 26px 0 4px}.step5 span{position:absolute;right:9px;bottom:12px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 /* timer: always at the bottom of a workout */
-body.bar main{padding-bottom:230px}
-#timer{--ready:#ffd21f;--go:#2fe06a;--rest:#1f5eff;position:fixed;inset:auto 0 0;z-index:5;background:#111;color:#fff;border-top:2px solid var(--bg);padding:12px 0 calc(12px + env(safe-area-inset-bottom));line-height:1.4}#timer[hidden]{display:none}
+body.bar main{padding-bottom:190px}
+#timer{--ready:#ffd21f;--go:#2fe06a;--rest:#1f5eff;position:fixed;inset:auto 0 0;z-index:5;background:#111;color:#fff;border-top:2px solid var(--bg);padding:8px 0 calc(10px + env(safe-area-inset-bottom));line-height:1.4}#timer[hidden]{display:none}
 #timer[data-k=ready],#timer[data-k=switch],#timer[data-k=done]{background:var(--ready);color:#111}#timer[data-k=go]{background:var(--go);color:#06230f}#timer[data-k=rest]{background:var(--rest)}#timer.hot{background:#fff!important;color:#111!important}
 #timer :focus-visible{outline-color:currentColor}#timer .w{max-width:760px;margin:auto;padding-inline:16px;width:100%}
 .snd{flex:none}
 .lab{display:flex;justify-content:space-between;align-items:center;font-weight:700}.lab button{min-height:32px;text-decoration:underline;padding:0}
-.run{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center}#timer .n{font:700 92px/.8 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;min-width:1.5em;padding:0;min-height:0;text-align:left}
-#timer .k{font:700 40px/1 "Barlow Condensed",sans-serif}.run p{line-height:1.25}.btns{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}.btns button{box-shadow:inset 0 0 0 2px currentColor;padding:0 4px;font-size:15px}
-.pr{grid-column:1/-1;height:8px;border-radius:4px;background:#0003;overflow:hidden;margin-top:6px}.pr i{display:block;height:100%;background:currentColor}
-#timer.full{inset:0;display:grid;align-items:center;border:0}#timer.full .run{grid-template-columns:minmax(0,1fr);text-align:center;gap:18px}#timer.full .n{font-size:min(56vw,46vh);text-align:center}#timer.full .k{font-size:min(24vw,120px)}#timer.full p{font-size:22px}#timer.full .btns button{min-height:60px;font-size:17px}
+.run{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 12px;align-items:center}#timer .n{font:700 60px/.9 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;min-width:1.05em;padding:0;min-height:54px;text-align:left}
+#timer .k{font:700 22px/1 "Barlow Condensed",sans-serif}.run p{line-height:1.22}.tx p+p{font-size:14px;overflow-wrap:anywhere}.btns{display:flex;gap:6px}.btns button{width:46px;height:46px;padding:0;display:grid;place-items:center;box-shadow:inset 0 0 0 2px currentColor}.btns svg{width:20px;fill:currentColor}#timer:not(.full) .btns span,#timer:not(.full) #tx{display:none}
+.pr{grid-column:1/-1;height:6px;border-radius:3px;background:#0003;overflow:hidden;margin-top:6px}.pr i{display:block;height:100%;background:currentColor}
+#timer.full{inset:0!important;z-index:7;display:grid;align-items:center;border:0}#timer.full .run{grid-template-columns:minmax(0,1fr);text-align:center;gap:18px}#timer.full .n{font-size:min(56vw,46vh);text-align:center}#timer.full .k{font-size:min(24vw,120px)}#timer.full p{font-size:22px}#timer.full .btns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#timer.full .btns button{width:auto;height:70px;font-size:16px}#timer.full .pr{order:3}
+@media(max-width:350px){#timer .n{font-size:48px}#timer:not(.full) .run{gap:0 8px}}
 #pop{border:0;border-radius:14px;padding:0;max-width:min(92vw,460px);width:100%;background:var(--c);color:var(--on)}#pop::backdrop{background:#000a}
 #pop .in{padding:28px;display:grid;gap:14px;justify-items:start}#pop h2{font-size:48px}#pop .btn{background:var(--on);color:var(--c)}#pop .pic{width:100%}#pop .pic svg{color:var(--ink)}
-#toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:8px;font-weight:700;z-index:9;max-width:92vw}#toast:empty{display:none}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));text-align:center;width:max-content;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:8px;font-weight:700;z-index:9;max-width:92vw}#toast:empty{display:none}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* home gym */
@@ -172,7 +173,7 @@ body.bar main{padding-bottom:230px}
 .boy .me{position:absolute;right:max(6px,3%);bottom:0;height:min(92%,420px);z-index:1}.boy .tod{display:grid;gap:1px;font-size:16px;font-weight:500;line-height:1.3;max-width:58%}.boy .tod>*{display:block}.boy .tod b{font:700 24px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}
 @media(min-width:761px){.boy .me{bottom:auto;top:50%;transform:translateY(-50%);height:min(56%,420px)}.boy .plate{bottom:auto;top:26%}}
 /* trophies and money chart */
-.cups{display:grid;gap:8px;margin-top:14px}.cups article{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--soft);border-radius:12px;padding:12px}.cups svg{width:44px;fill:currentColor;color:light-dark(#b9b5ae,#5f5c58)}.cups .got{box-shadow:inset 0 0 0 2.5px var(--c)}.cups .got svg{color:#e0a100}.cb{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:8px 0 2px}.cb i{display:block;height:100%;background:var(--c)}
+.cups{display:grid;gap:8px;margin-top:14px}.cups article{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:start;background:var(--soft);border-radius:12px;padding:12px}.cups img{width:72px;height:72px;object-fit:contain}.cups article:not(.got) img{filter:grayscale(1);opacity:.45}.cups svg{width:60px;margin:auto;fill:currentColor;color:light-dark(#b9b5ae,#5f5c58)}.cups .got{box-shadow:inset 0 0 0 2.5px var(--c)}.cups .got svg{color:#e0a100}.cb{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:8px 0 2px}.cb i{display:block;height:100%;background:var(--c)}
 .moneyc [aria-pressed=true]{background:var(--c);color:var(--on);box-shadow:none}.moneyc svg{display:block;width:100%;max-width:560px;touch-action:pan-y;--mk:var(--c)}.lenny .moneyc svg{--mk:light-dark(#c4122d,#ff6b7f)}.oz .moneyc svg{--mk:light-dark(#0c4da2,#7fb2ff)}.pj .moneyc svg{--mk:light-dark(#0b7d7b,#4fd0cc)}.moneyc text{font:500 12px Barlow,sans-serif;fill:var(--mut)}.ml{fill:none;stroke:var(--mk);stroke-width:2;stroke-linejoin:round}.md{fill:var(--mk);stroke:var(--bg);stroke-width:2}.mo{fill:var(--bg);stroke:var(--ink);stroke-width:2.5}.mcr{font-weight:700;min-height:1.45em;margin:6px 0}
 .shop .grp{grid-column:1/-1;margin-top:10px}
 #pop .stage{width:100%;height:min(250px,34dvh);border-radius:12px;overflow:hidden;background:#0004 center 62%/cover;display:grid;place-items:end center}.stage svg{height:100%}
@@ -197,6 +198,58 @@ body.bar main{padding-bottom:230px}
 .acts{margin-top:36px}.acts>.line,.dayplan>#logact2{margin-top:12px}#actform h3{margin-top:20px}#actform .chips{margin-top:8px}#actform .chips button{min-height:46px}#actform label{display:grid;gap:6px;margin-top:20px;font-weight:700}#actform input{width:100%}#actform .btn{width:100%;min-height:54px;font-size:18px;margin-top:8px}.cal5 small{font-size:13px;letter-spacing:0}
 #pop #actform .votes button{min-height:46px;font-size:16px;box-shadow:inset 0 0 0 2px #fff9}#pop #actform .votes [aria-pressed=true]{box-shadow:none}#pop #actform .votes button:disabled{opacity:.5}#pop #actform~.btn{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}#pop #actform .err{color:inherit;font-weight:700}
 #pop #acttext{background:#fff;color:#111;font-weight:400}
+
+/* ---------- APP FEEL: a top bar that stays, tabs at the bottom on phones, quick screen changes ---------- */
+button,.pic,.spot{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}button{transition:scale .12s}button:not(:disabled):active{scale:.96}.boy:not(:disabled):active,.team:active,.rec:active,.fold:active{scale:.99}
+.field.stick{position:sticky;top:0;z-index:4}.field.stick .bar1{padding-block:8px}.field.stick h1{font-size:34px;display:flex;align-items:baseline;gap:10px;white-space:nowrap}.field.stick small{font:700 15px Barlow,sans-serif;overflow:hidden;text-overflow:ellipsis}.field.stick .pill{padding:0 12px 0 0}.field.stick .h30{display:block;font-size:26px;text-align:center;overflow:hidden;text-overflow:ellipsis}
+.top{position:sticky;top:0;z-index:4}
+.askb{position:relative;flex:none;box-shadow:inset 0 0 0 2px currentColor}.askb i{position:absolute;right:-6px;top:-6px;min-width:22px;height:22px;border-radius:11px;background:#ffd21f;color:#111;font:700 14px/22px Barlow,sans-serif}
+.nav button{display:inline-flex;align-items:center;gap:7px}.nav svg{width:20px;flex:none}
+@media(max-width:760px){.nav{position:fixed;inset:auto 0 0;z-index:4;gap:0;overflow:visible;background:var(--bg);border-top:1.5px solid var(--line);padding:4px max(4px,env(safe-area-inset-left)) calc(4px + env(safe-area-inset-bottom))}.tabs.nav button{flex:1 1 0;display:grid;justify-items:center;gap:1px;padding:5px 0 3px;min-height:52px;border-radius:10px;font-size:13px;line-height:1.1;color:var(--mut)}.nav svg{width:25px}.nav [aria-selected=true]{background:none;color:var(--c)}
+.lenny .nav [aria-selected=true]{color:light-dark(#c4122d,#ff6b7f)}.oz .nav [aria-selected=true]{color:light-dark(#0c4da2,#7fb2ff)}.pj .nav [aria-selected=true]{color:light-dark(#0b7d7b,#4fd0cc)}
+body.nv #timer:not(.full){bottom:calc(61px + env(safe-area-inset-bottom));padding-bottom:10px}body.nv.bar main{padding-bottom:240px}.field{padding-bottom:10px}.field.stick{padding-bottom:0}}
+.enter{animation:enter .2s ease-out}@keyframes enter{from{opacity:0;translate:0 8px}}
+#pop[open] .in,#sh[open] form{animation:rise .22s cubic-bezier(.2,.9,.3,1)}@keyframes rise{from{opacity:0;translate:0 24px}}#pop[open]::backdrop,#sh[open]::backdrop{animation:fadein .2s}@keyframes fadein{from{opacity:0}}#toast{animation:fadein .2s}
+.splash{height:100%;display:grid;place-content:center;justify-items:center;gap:14px}.splash img{width:112px;border-radius:26px;animation:pulse 1.2s ease-in-out infinite alternate}@keyframes pulse{to{scale:.94}}
+@media(prefers-reduced-motion:reduce){.enter,#pop .in,#sh form,.splash img,#toast,#pop::backdrop,#sh::backdrop{animation:none!important}button:active{scale:1!important}}
+@media(max-width:760px){body.nv #toast{bottom:calc(76px + env(safe-area-inset-bottom))}}body.bar #toast{bottom:auto;top:calc(76px + env(safe-area-inset-top))}
+.chips.votes button{min-width:72px}.rv section>h2+article{margin-top:10px}
+/* ask form in the pop-up */
+#commentform{display:grid;gap:14px;width:100%}#commentform[data-w=app] #qxl{display:none}.kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kinds button{padding:0 6px;font-size:15px}#pop .kinds button{box-shadow:inset 0 0 0 2px #fff9}#pop .kinds button:hover{background:#fff3}#pop .kinds [aria-pressed=true],#pop .kinds [aria-pressed=true]:hover{background:#ffd21f;color:#111;box-shadow:none}
+#commentform select,#commentform textarea{background:#fff;color:#111;font-weight:500}#commentform .btn{width:100%;min-height:54px;font-size:18px}#commentform .err{color:inherit}#commentform .err:empty{display:none}#pop #commentform~.btn{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.past{width:100%}.past .it{border-color:#fff5}.past .mut{opacity:.8}.newa{background:#ffd21f;color:#111;border-radius:6px;padding:2px 8px}#pop.none{background:#2f2f33;color:#fff;--on:#fff;--c:#2f2f33}#pop.none .line{box-shadow:inset 0 0 0 2px #fff9}
+/* workout choices */
+.days+.other{margin:14px 0 6px}.days.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.days.n4{grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:600px){.days.n4{grid-template-columns:repeat(4,minmax(0,1fr))}}.days.n3+.sm:not(.other){margin-top:8px}
+.wtitle{margin-top:18px;flex-wrap:nowrap;max-width:760px}
+/* weights */
+.kid3{margin:0 0 16px}.kid3 button{flex:1 1 90px;min-height:50px;font-size:18px;max-width:200px}.wts{max-width:760px}.fold{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;padding:0;min-height:58px;border-radius:0;border-top:1.5px solid var(--line);text-align:left}.fold b{font:700 24px/1 "Barlow Condensed",sans-serif;flex:1}.fold span{color:var(--mut);font-size:15px;font-weight:500}.fold::after{content:"";width:10px;height:10px;border:solid currentColor;border-width:0 2.5px 2.5px 0;rotate:45deg;margin:-5px 6px 0 2px}.fold[aria-expanded=true]::after{rotate:225deg;margin-top:5px}.wts .it button{width:46px;padding:0;font-size:22px}
+/* gym */
+.earn{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;max-width:560px}.earn li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-bottom:1.5px solid var(--line);font-size:15px;line-height:1.2}
+.shop article{grid-template-rows:auto 1fr auto}.shop h3{align-self:start}
+.badges em{display:block;position:relative;font-style:normal}.badges img{width:60px;height:60px;object-fit:contain;display:block;margin:auto}.badges em b{display:block;margin-top:2px}.badges em svg{display:none}.badges span:not(.got) img{filter:grayscale(1);opacity:.45}
+h2+p,h2+.it,h3+.it,h3+p{margin-top:6px}.pop h2+p{margin-top:0}
+@media(max-width:350px){.top .wrap{gap:8px}.top .row{gap:8px;flex-wrap:nowrap}.top .row button{padding:0 11px}.home .net{display:none}}
+/* wide screens: the picture beside the sets, and room for the words on the home cards */
+@media(min-width:760px){.focus{max-width:1000px}.solo .ex{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:repeat(7,auto) 1fr;column-gap:28px;padding:22px}.solo .ex>*{grid-column:2!important}.solo .ex>.pic{grid-column:1!important;grid-row:1/span 8;width:min(100%,86dvh - 120px);align-self:start;margin:0 auto}}
+@media(min-width:761px){.boy .tod{max-width:none}}
+@media(max-width:760px){.fly{offset-path:path('M760 180Q1000 300 1500 620')}.fb{offset-path:path('M760 180Q1050 330 1500 700')}}
+.part.solo{max-width:none}.home .top .wrap{flex-wrap:nowrap}.home .top .row{flex-wrap:nowrap;justify-content:flex-end}.home .net{text-align:right;line-height:1.15}
+
+/* second polish pass */
+.snd{width:48px;padding:0;display:grid;place-items:center}.snd svg{width:24px}.gap14{height:14px}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.donec{background:var(--c);color:var(--on);border-radius:12px;padding:18px;margin-bottom:20px}.donec h2{margin:0 0 4px}
+.choice.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.five>span{grid-column:1/-1}.five button{padding:4px 2px;min-height:52px;font-size:14.5px;line-height:1.15;white-space:normal}
+.nx.first{grid-template-columns:minmax(0,1fr)}
+.badges{grid-template-columns:repeat(4,minmax(0,1fr))}.badges span{padding:10px 2px;font-size:clamp(11.5px,3.5vw,14px);line-height:1.3}.badges img{width:min(60px,100%);height:52px}
+.lvls{display:flex;flex-wrap:wrap}.lvls span{flex:1 1 21%;padding:10px 2px}.lvls b{font-size:clamp(18px,5.6vw,23px)}
+.purse{display:inline-flex;align-items:center;gap:6px;vertical-align:-3px}.purse img,.purse svg{width:22px;height:22px}.purse b{font:700 24px/1 "Barlow Condensed",sans-serif}
+@media(max-width:760px){.fband,.gap14,.bucks.mine{display:none}.field.stick+header:has(.gap14){padding:0}.field.stick+.fband+main{padding-top:14px}
+.dots{margin-bottom:12px}.solo .ex .pic{width:clamp(130px,100dvh - 620px,min(100%,420px))}.focus section{margin-bottom:8px}
+body:not(.bar) .nx{position:sticky;bottom:0;z-index:3;margin:0 -16px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1.5px solid var(--line)}body:not(.bar) main:has(.nx){padding-bottom:0}.nx button{min-height:54px}
+.gym .room,.gym>div{display:contents}.gym{display:flex;flex-direction:column;gap:0}.gym #rm{display:block;width:calc(100% + 32px);max-width:none;margin:-20px -16px 16px}.gym #tcase{display:block;order:1;width:calc(100% + 32px);margin:34px -16px 0}}
+.fhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.fhead .dots{flex:1 0 100%;margin:0}
+@media(max-width:760px){.fhead{flex-wrap:nowrap;margin-bottom:10px}.fhead b{flex:none}.fhead .dots{flex:1 1 0;order:1;gap:3px;min-width:0}.fhead .snd{order:2}.focus{display:flex;flex-direction:column;min-height:calc(100dvh - 72px - env(safe-area-inset-top))}.focus .nx{margin-top:auto!important}}
+@media(max-height:500px){.fband{display:none}}
+@media(min-width:761px) and (max-width:899px){.gym .room,.gym>div{display:contents}.gym{display:flex;flex-direction:column;gap:0}.gym #rm,.gym #tcase{width:min(100%,560px);margin:0 auto 18px}.gym #tcase{order:1;margin-top:34px}}
 </style>
 </head>
 <body>
@@ -218,7 +271,7 @@ const firebaseConfig = {
   messagingSenderId: "918568066537",
   appId: "1:918568066537:web:3d9dd889fbb62d05103f78"
 };
-const BUILD = 'b0b064ff5a';
+const BUILD = 'ffe620fa57';
 const FIREBASE_VERSION = '13.5.1';
 
 /* ---------- DRILLS: name, type, coach's cue. Picture = images/<id>.png ---------- */
@@ -904,7 +957,10 @@ const WE = [
 ['blackcap','Black cap',20,'head','#1a1b1f'],['navycap','Navy cap',20,'head','#1d2b4f'],['graycap','Gray cap',20,'head','#8b9099'],['redcap','Red cap',20,'head','#c4122d'],['blackbeanie','Black beanie',20,'head','#1a1b1f'],['navybeanie','Navy beanie',20,'head','#1d2b4f'],['band','White headband',10,'head','#ffffff'],['teamband','Team headband',10,'head','own'],['cap','Ball cap',50,'head','own'],['whitecap','White cap',20,'head','#f4f2ee'],['back','Backwards cap',50,'head','#1a1b1f'],['beanie','Gray beanie',20,'head','#5b6270'],['teambeanie','Team beanie',50,'head','own'],['bucket','Bucket hat',70,'head','#8a8f5a'],['helmet','Batting helmet',100,'head','own'],['cowboy','Cowboy hat',150,'head','#8a5829'],['viking','Viking helmet',250,'head','#9aa0a8'],['crown','Champion crown',500,'head','#ffd21f'],
 ['wrist','Wristbands',20,'extra','own'],['eyeblack','Eye black',30,'extra','#111111'],['gloves','Lifting gloves',50,'extra','own'],['shades','Sunglasses',70,'extra','#111111'],['belt','Lifting belt',100,'extra','#7a4d2a'],['phones','Headphones',120,'extra','own'],['medal','Medal',150,'extra','#ffd21f'],['chain','Gold chain',200,'extra','#e0a100'],['cape','Cape',300,'extra','own']];
 const SLOT = { top: 'Shirts', leg: 'Bottoms', feet: 'Shoes', head: 'Headwear', extra: 'Extras' }, FREE = { top: 'tee', leg: 'shorts', feet: 'shoes' };
-const MOVES = [['curl','Curls',null,206,386],['press','Overhead press','bells',206,386],['squat','Back squats','rack',66,254],['punch','Bag punches','bag',236,274],['run','Treadmill','treadmill',360,268],['ski','SkiErg','skierg',362,200]];
+/* what he can do in his gym: id, name, the gear it takes (all of it), where he stands, and how far forward he is drawn */
+const MOVES = [['curl','Curls',[],206,386],['press','Overhead press',['bells'],206,386],['squat','Back squats',['rack'],66,254],['punch','Bag punches',['bag'],236,274],['run','Treadmill',['treadmill'],360,268],['ski','SkiErg',['skierg'],362,206],
+  ['swing','Kettlebell swings',['kettle'],168,316],['slam','Ball slams',['balls'],134,352],['ropes','Battle ropes',['ropes'],48,522,571],['bat','Hit off the tee',['tee','cage'],66,556,572],['pass','Throw through the posts',['cage'],66,556,572]];
+const movesOf = k => MOVES.filter(m => m[0] !== (k === 'oz' ? 'bat' : 'pass')), gearName = id => gearOf(C.k).find(e => e[0] === id)[1].toLowerCase();
 let C = null, R = {}, av = null, move = 'curl', tab = 'gym', zone = 'Strength', slot = 'top', raf = 0;
 const muscle = n => Math.min(1, .12 + .88 * Math.pow(n / 125, .6));
 const col = (c, x) => x === 'own' ? c.c : x;
@@ -925,17 +981,27 @@ function data(k) {
 }
 const needed = (c, id) => EQ.some(e => e[9] === id && c.own.includes(e[0]));   // the turf stays while something stands on it
 const mayBuy = k => mode === 'local' || role === k;
-const able = m => { const q = MOVES.find(x => x[0] === m)[2]; return !q || C.own.includes(q); };
+const able = m => { const q = movesOf(C.k).find(x => x[0] === m); return !!q && q[2].every(e => C.own.includes(e)); };
 /* Pictures: images/gym/<item>.webp and room-<boy>.webp (small copies of the .png files) are used when they exist; the drawings above fill in for the rest. */
-const PX = {}; let looked = false;
+const PX = {}, SKI = 1.45; let looked = false, shopping = false;   // the SkiErg stands as tall as a real one while he is on it
 const probe = id => new Promise(done => { const i = new Image(); i.onerror = () => done(0); i.onload = () => {
   const n = 128, v = document.createElement('canvas'); v.width = v.height = n; const x = v.getContext('2d', { willReadFrequently: true }); let b = [0, 0, n, n];
   try { x.drawImage(i, 0, 0, n, n); const p = x.getImageData(0, 0, n, n).data; let a = n, t = n, r = 0, m = 0; for (let q = 0; q < n * n; q++) if (p[q * 4 + 3] > 24) { const X = q % n, Y = q / n | 0; a = Math.min(a, X); r = Math.max(r, X + 1); t = Math.min(t, Y); m = Math.max(m, Y + 1); } if (r > a) b = [a, t, r, m]; } catch {}
-  PX[id] = { src: i.src, w: i.naturalWidth, h: i.naturalHeight, b: b.map(q => q / n) }; done(1); }; i.src = `images/gym/${id}.webp`; });
+  PX[id] = { img: i, src: i.src, w: i.naturalWidth, h: i.naturalHeight, b: b.map(q => q / n) }; done(1); }; i.src = `images/gym/${id}.webp`; });
 async function look() { if (looked) return; looked = true; if (!await probe('room-lenny')) return; await Promise.all([...KIDS.filter(k => k !== 'lenny').map(k => 'room-' + k), ...EQ.map(e => e[0]), ...Object.values(FB).map(f => f[2])].map(probe)); render(true); }
+/* some gear moves while he uses it, so its picture has to go without that part: the bar on the rack, the SkiErg's handles, the ball and bat at the tee. Cut out of the same picture, in 512ths. */
+const CUTS = { rack: [[0, 180, 121, 145], [389, 180, 123, 145], [172, 243, 166, 16]], skierg: [[150, 86, 48, 90], [150, 175, 56, 72], [317, 86, 48, 90], [308, 175, 56, 72]], tee: [[170, 0, 120, 95]] };
+function bare(id) {
+  const p = PX[id]; if (!p || PX[id + '-bare']) return; const v = document.createElement('canvas'), x = v.getContext('2d'), i = p.img, q = p.w / 512; v.width = p.w; v.height = p.h; x.drawImage(i, 0, 0);
+  if (id === 'rack') for (const X of [143, 339]) { x.clearRect(X * q, 243 * q, 29 * q, 16 * q); x.drawImage(i, X * q, 261 * q, 29 * q, 16 * q, X * q, 243 * q, 29 * q, 16 * q); }   // the posts behind the bar
+  for (const [a, b, w, h] of CUTS[id]) x.clearRect(a * q, b * q, w * q, h * q);
+  if (id === 'tee') { x.globalCompositeOperation = 'destination-out'; x.beginPath(); [[241, 114], [285, 114], [392, 440], [386, 470], [343, 474], [331, 440], [317, 385], [271, 230], [245, 149]].forEach(([a, b], n) => n ? x.lineTo(a * q, b * q) : x.moveTo(a * q, b * q)); x.fill(); }
+  PX[id + '-bare'] = { ...p, src: v.toDataURL() };
+}
+const inUse = { squat: 'rack', ski: 'skierg', bat: 'tee' };
 function item(e, c) {                             // his picture trimmed to what is drawn in it and stood on its spot, or the stand-in drawing
-  const p = PX[e[10] || e[0]]; if (!p) return e[8](c);
-  const [, , , , x, y, w, h] = e, [a, t, r, b] = p.b, iw = (r - a) * p.w, ih = (b - t) * p.h, turf = e[0] === 'turf', sx = turf ? w / iw : Math.min(w / iw, h / ih), sy = turf ? h / ih : sx;
+  if (move === 'ropes' && e[0] === 'ropes' && c === C) return ''; const use = inUse[move] === e[0] && c === C && !e[10] && !shopping; if (use) bare(e[0]); const p = use && PX[e[0] + '-bare'] || PX[e[10] || e[0]]; if (!p) return e[8](c);
+  const big = use && e[0] === 'skierg' ? SKI : 1, [, , , , x, y, w0, h0] = e, w = w0 * big, h = h0 * big, [a, t, r, b] = p.b, iw = (r - a) * p.w, ih = (b - t) * p.h, turf = e[0] === 'turf', sx = turf ? w / iw : Math.min(w / iw, h / ih), sy = turf ? h / ih : sx;
   const X = x - iw * sx / 2 - a * p.w * sx, Y = y - b * p.h * sy, W = p.w * sx, H = p.h * sy;
   const net = Array.from({ length: 11 }, (_, i) => `M${X + W * (.27 + i * .0465)} ${Y + H * .32}V${Y + H * .67}`).join('') + Array.from({ length: 8 }, (_, i) => `M${X + W * .27} ${Y + H * (.32 + i * .05)}H${X + W * .735}`).join('');
   return `${e[0] === 'cage' && !e[10] ? `<path d="${net}" stroke="#fff" stroke-opacity=".34" stroke-width=".8" fill="none"/>` : ''}<image href="${p.src}" x="${X}" y="${Y}" width="${W}" height="${H}" preserveAspectRatio="none"/>${e[0] === 'sign' ? `<text x="${x}" y="${Y + H * .565 + 5.5}" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="16">${c.n.toUpperCase()}'S GYM</text>` : ''}`;
@@ -1078,7 +1144,7 @@ const ik=(ax,ay,bx,by,l1,l2,side)=>{const dx=bx-ax,dy=by-ay,d=Math.min(l1+l2-.1,
 /* ---------- MOVEMENT ----------
    Each exercise returns a skeleton for the time t: hips, spine, shoulders, elbows, hands, knees and feet, as seen from the front.
    Arms and legs that point at the viewer look shorter, so the knees and elbows stay where real ones would. x grows to the viewer's right; side s is -1 or 1. */
-const BEAT = { curl: 3.6, press: 3.6, squat: 4.2, punch: 3.2, run: .74, ski: 2.3, cheer: 1.5, hold: 5.2 };   // seconds for one full repeat
+const BEAT = { curl: 3.6, press: 3.6, squat: 4.2, punch: 3.2, run: .74, ski: 2.3, cheer: 1.5, hold: 5.2, swing: 2.1, slam: 2.6, ropes: .62, bat: 4.4, pass: 4.4 };   // seconds for one full repeat
 const mixn = (a, b, q) => a + (b - a) * q, ease = q => q * q * (3 - 2 * q), wave = (t, p, o = 0) => Math.sin((t / p + o) * 2 * Math.PI), rad = a => a * Math.PI / 180;
 /* reads a list of [when, value] over one repeat, easing between them; the last one leads back into the first */
 const track = (q, keys) => { q = (q % 1 + 1) % 1; for (let i = 0; i < keys.length; i++) { const [a, v] = keys[i], [b, w] = keys[i + 1] || [1 + keys[0][0], keys[0][1]]; if (q >= a && q <= b) return mixn(v, w, ease((q - a) / (b - a || 1))); } return keys[0][1]; };
@@ -1137,7 +1203,53 @@ const MOTION = {
     const T = trunk(200, HIP - 2 + 15 * body, wave(t, BEAT.ski * 2) * .8, 1 - .17 * body, { breath: 1 - u, nod: 5 * body - 1.5 * (1 - body), shrug: [4 * (1 - u), 4 * (1 - u)] });
     const arms = [0, 1].map(i => { const s = i ? 1 : -1, a = shoulder(T, i), h = [a[0] + s * (9 + 5 * Math.sin(Math.PI * u) - 3 * u), a[1] - 52 + 99 * u], near = 1 - .42 * Math.sin(Math.PI * u); return { a, e: bend(a, h, s, near), h, near: 1 - near }; });
     const feet = stance(14).map(f => ({ ...f, y: f.y - 2 * (1 - body) }));
-    return { T, arms, legs: planted(T, feet, body * .42), cords: 1 };
+    const ring = to => [0, 1].map(i => { const [x, y] = to(arms[i].h); return `<path d="M${x} ${y}L${362 + (i ? 16 : -16)} 75" stroke="#e4e8ec" stroke-width="1.200"/>`; }).join('');
+    return { T, arms, legs: planted(T, feet, body * .42), cords: 1, room: to => PX['skierg-bare'] ? ring(to) : '' };
+  },
+  /* a hinge, then the hips snap and the bell floats up toward the viewer */
+  swing(t) {
+    const q = t / BEAT.swing, u = track(q, [[0, 0], [.1, 0], [.42, 1], [.52, 1], [.94, 0]]), f = 1 - u;
+    const T = trunk(200, HIP + 13 * f, 0, 1 - .2 * f, { breath: u, nod: 4 * f });
+    const y = mixn(247, 176, u), arms = [0, 1].map(i => { const s = i ? 1 : -1, a = shoulder(T, i), h = [200 + s * 5, y], near = .55 * Math.sin(Math.PI * Math.min(1, u * .62 + .05)); return { a, e: bend(a, h, s, 1 - near), h, near }; });
+    return { T, arms, legs: planted(T, stance(20), f * .42, 3), tool: { n: 'side-kettlebell', x: 200, y: y - 2, w: mixn(.075, .1, u), h: mixn(.075, .088, u), at: '-256 -110' } };
+  },
+  /* up on the toes with the ball overhead, then he folds and throws it at the floor; it hops back into his hands */
+  slam(t) {
+    const q = (t / BEAT.slam) % 1, u = track(q, [[0, 0], [.34, 1], [.44, 1], [.58, 0], [.9, 0]]), d = track(q, [[0, .55], [.3, 0], [.44, 0], [.6, 1], [.72, 1], [.95, .55]]);
+    const T = trunk(200, HIP + 17 * d - 3 * u, 0, 1 - .2 * d, { breath: u, nod: 4 * d - 2 * u, shrug: [4 * u, 4 * u] });
+    const y = mixn(222, 104, u), arms = [0, 1].map(i => { const s = i ? 1 : -1, a = shoulder(T, i), h = [200 + s * 12, y]; return { a, e: bend(a, h, s, .9), h, near: .2 * (1 - u) }; });
+    const g = (q - .54) / .36, fall = g > 0 && g < 1, by = !fall ? y : g < .22 ? mixn(y, 282, g / .22) : 282 - (282 - 222) * Math.sin(Math.PI / 2 * (g - .22) / .78);
+    return { T, arms, legs: planted(T, stance(19), d * .5, 2), tool: { n: 'side-slamball', x: 200, y: by - 15 * (fall ? 0 : u), w: .078 * (fall && g > .2 && g < .3 ? 1.12 : 1), h: .078 * (fall && g > .2 && g < .3 ? .86 : 1), r: fall ? g * 200 : 0 } };
+  },
+  /* a low stance and two ropes whipped up and down, one after the other; the waves run to the anchor */
+  ropes(t) {
+    const q = t / BEAT.ropes, w = i => Math.sin(2 * Math.PI * (q + (i ? .5 : 0)));
+    const T = trunk(200 + wave(t, BEAT.ropes) * 1.5, HIP + 12 + Math.abs(wave(t, BEAT.ropes)) * 1.5, wave(t, BEAT.ropes) * 1.2, .93, { nod: 1, shrug: [w(0) * 2, w(1) * 2] });
+    const arms = [0, 1].map(i => { const s = i ? 1 : -1, a = shoulder(T, i), h = [a[0] + s * 3, 204 - 20 * w(i)]; return { a, e: bend(a, h, s, .72), h, near: .45 }; });
+    const room = to => [0, 1].map(i => { const [x, y] = to(arms[i].h), X = 48 + (i ? 7 : -7), p = Array.from({ length: 19 }, (_, j) => { const z = j / 18, amp = 9 * (1 - z) * Math.min(1, z * 5); return `${(mixn(x, X, z) + (i ? 1 : -1) * 6 * Math.sin(Math.PI * z) + amp * .8 * Math.sin(2 * Math.PI * (q + (i ? .5 : 0) - z * 2.4))).toFixed(1)} ${(mixn(y, 586, z) - amp * Math.sin(2 * Math.PI * (q + (i ? .5 : 0) - z * 2.4))).toFixed(1)}`; }).join('L'); return `<path d="M${p}" fill="none" stroke="#17181b" stroke-width="5.400" stroke-linejoin="round" stroke-linecap="round"/><path d="M${p}" fill="none" stroke="#4a4d55" stroke-width="3.600" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3.500 1.300"/>`; }).join('') + '<rect x="36" y="581" width="24" height="9" rx="3" fill="#1a1b1f"/>';
+    return { T, arms, legs: planted(T, stance(22), .36, 3), room };
+  },
+  /* bat back, a step, and a level swing off the tee into the cage; the net gives, and the next ball goes on the tee */
+  bat(t) {
+    const q = (t / BEAT.bat) % 1, sw = track(q, [[0, 0], [.3, 0], [.4, 1], [.62, 1], [.84, 0]]), load = track(q, [[0, 0], [.16, 0], [.28, 1], [.36, 0]]), high = track(q, [[0, 0], [.4, 0], [.5, 1], [.62, 1], [.84, 0]]);
+    const T = trunk(200 - 3 * load + 5 * sw, HIP + 3, -3 * load + 3 * sw, .98, { wide: 1 - .1 * sw, head: 3 - 2 * sw, nod: 1 });
+    const mid = [mixn(mixn(181, 226, sw), 222, high) - 2 * load, mixn(mixn(158, 190, sw), 158, high) - 2 * load], ang = mixn(mixn(-28, 96, sw), 38, high) - 8 * load, len = 1 - .5 * Math.sin(Math.PI * Math.min(1, sw)) * (high ? .4 : 1), c = rad(ang);
+    const arms = [0, 1].map(i => { const s = i ? 1 : -1, a = shoulder(T, i), g = i ? -4 : 5, h = [mid[0] + Math.sin(c) * g, mid[1] - Math.cos(c) * g]; return { a, e: bend(a, h, s, .86), h, near: .3 }; });
+    const legs = planted(T, [{ x: 182, y: GROUND, turn: 0 }, { x: 219 + 3 * sw, y: GROUND - 5 * load, turn: -6 * sw }], .16, 2);
+    const g = (q - .385) / .3, hit = Math.exp(-Math.max(0, g - .36) * 9) * (g > .36 ? 1 : 0);
+    const room = () => { if (g <= 0) return pictured('baseball', 105, 497, 9, 0, Math.min(1, Math.max(0, (q > .8 ? q - .8 : 1) * 10))); if (g > 1.3) return q > .86 ? pictured('baseball', 105, 497, 9, 0, Math.min(1, (q - .86) * 12)) : '';
+      const a = Math.min(1, g / .36), x = mixn(105, 214, a), y = g < .36 ? 497 - 24 * Math.sin(a * 1.9) : Math.min(545, 474 + 90 * (g - .36) ** 2 * 4);
+      return (hit ? `<g fill="none" stroke="#fff" stroke-width=".9" opacity="${hit}">${[6, 12, 18].map(r => `<ellipse cx="214" cy="474" rx="${r * (1.4 - hit * .4)}" ry="${r * .8 * (1.4 - hit * .4)}"/>`).join('')}</g>` : g < .1 ? `<path d="M105 486v-7M113 489l6-5M97 489l-6-5" stroke="#ffd21f" stroke-width="2" stroke-linecap="round"/>` : '') + pictured('baseball', x - Math.max(0, g - .36) * 8, y, mixn(9, 7.5, a), g * 700, g > 1 ? 1 - (g - 1) / .3 : 1); };
+    return { T, arms, legs, tool: { n: C.k === 'pj' ? 'hold-bat-metal' : 'hold-bat-wood', x: mid[0], y: mid[1], r: ang, w: .17, h: .17 * len, at: '-256 -425' }, room };
+  },
+  /* ball up by the ear, a step, a throw across the body, and the ball spins between the posts */
+  pass(t) {
+    const q = (t / BEAT.pass) % 1, back = track(q, [[0, 0], [.1, 0], [.28, 1], [.36, 1], [.45, 0]]), go = track(q, [[0, 0], [.33, 0], [.45, 1], [.58, 1], [.84, 0]]);
+    const T = trunk(200 - 4 * back + 6 * go, HIP + 3, -4 * back + 4 * go, .98, { wide: 1 - .1 * go, head: 2, nod: -.5 });
+    const arms = [0, 1].map(i => { const s = i ? 1 : -1, a = shoulder(T, i), h = i ? [mixn(a[0] - 4, a[0] + 20, back) - 6 * go, mixn(200, 166, back) + 6 * go] : [mixn(mixn(a[0] + 8, a[0] - 16, back), a[0] + 44, go), mixn(mixn(194, a[1] - 20, back), a[1] + 10, go)]; return { a, e: bend(a, h, i ? s : go > .5 ? 1 : s, .84), h, near: .2 }; });
+    const legs = planted(T, [{ x: 182, y: GROUND, turn: 0 }, { x: 219 + 4 * go, y: GROUND - 6 * back, turn: 0 }], .12, 2), g = (q - .41) / .3;
+    const room = to => { const [x, y] = to(arms[0].h); if (g <= 0 || q > .86) return pictured('hold-football', x - 1, y - 3, 24, 28, q > .86 ? Math.min(1, (q - .86) * 12) : 1); if (g > 1) return ''; const a = ease(Math.min(1, g)) * .4 + g * .6, [x0, y0] = to([236, 148]); return pictured('hold-football', mixn(x0, 190, a), mixn(y0, 474, a) - 34 * Math.sin(Math.PI * a), mixn(24, 13, a), 28 + g * 720, g > .8 ? (1 - g) * 5 : 1); };
+    return { T, arms, legs, room };
   },
   /* sink, jump, hang, land softly and settle */
   cheer(t) {
@@ -1193,6 +1305,13 @@ function pose(t) {
 const toeOf = ([n, t]) => [n.replace('feet-', 'front-'), t];
 /* an elbow in front of his shirt keeps its round end; anywhere else it melts into the upper arm */
 function whole(e, on) { if (e.full === on || !GP['part-arm-lower-full']) return; e.full = on; e.setAttribute('href', GP['part-arm-lower' + (on ? '-full' : '')].src); }
+/* gear he holds in both hands sits under his fists; anything that leaves his hands is drawn in the room itself */
+function tool(K) {
+  if (av.id !== 'av' || !R.pix) return; const k = K.tool, n = k?.n, o = $('#act');
+  if (n && GP[n]) { if (!R.tool) { R.tool = document.createElementNS(NS, 'image'); R.tool.setAttribute('width', 512); R.tool.setAttribute('height', 512); R.mid.after(R.tool); } if (R.tool.n !== n) R.tool.setAttribute('href', GP[R.tool.n = n].src); R.tool.setAttribute('transform', `translate(${k.x} ${k.y}) rotate(${k.r || 0}) scale(${k.w} ${k.h || k.w}) translate(${k.at || '-256 -256'})`); }
+  if (o) { const M = MOVES.find(m => m[0] === move); o.innerHTML = K.room && M ? K.room(([x, y]) => [M[3] + .62 * (x - 200) * R.h, M[4] + .62 * (294 + (y - 294) * R.h - 290)]) : ''; }
+}
+const pictured = (n, x, y, w, r = 0, o = 1) => GP[n] ? `<image href="${GP[n].src}" x="${-w / 2}" y="${-w / 2}" width="${w}" height="${w}" opacity="${o}" transform="translate(${x} ${y}) rotate(${r})"/>` : '';
 /* whatever he holds goes where his hands went */
 function tools(K, y) {
   const m = R.m, hand = K.arms.map(A => A.h), P = 8 + 9 * m, D = R.mid?.childNodes || [], bells = move === 'curl' || move === 'press', set = (e, v) => e.setAttribute('transform', v); let w = '', back = '';
@@ -1200,7 +1319,8 @@ function tools(K, y) {
   if (bells && !D.length) w = hand.map(([x, z]) => `<path d="M${x - 15} ${z}h30" stroke="${steel}" stroke-width="4"/><rect x="${x - 19}" y="${z - P * .7}" width="9" height="${P * 1.4}" rx="3" fill="${dk}"/><rect x="${x + 10}" y="${z - P * .7}" width="9" height="${P * 1.4}" rx="3" fill="${dk}"/>`).join('');
   if (move === 'squat' && !R.bar.dataset.p) back = `<path d="M112 0h176" stroke="${steel}" stroke-width="5"/>` + [[118, 1], [282, -1]].map(([x, s]) => [0, 1, 2].filter(j => j <= m * 3).map(j => `<rect x="${x + s * j * 9 - 4}" y="${-24 + j * 3}" width="8" height="${48 - j * 6}" rx="3" fill="${j % 2 ? C.c : dk}"/>`).join('')).join('');
   if (move === 'punch' && !R.box) w = hand.map(([x, z]) => `<circle cx="${x}" cy="${z}" r="12" fill="#ffd21f"/><path d="M${x - 9} ${z + 6}h12" stroke="#b98a00" stroke-width="3"/>`).join('');
-  if (K.cords) w = hand.map(([x, z], i) => `<path d="M${x} ${z}L${200 + (i ? 24 : -24)} 62" stroke="#d7dbe0" stroke-width="1.4"/><path d="M${x - 8} ${z}h16" stroke="#ffd21f" stroke-width="4.500" stroke-linecap="round"/>`).join('');
+  tool(K);
+  if (K.cords) w = hand.map(([x, z], i) => `${PX['skierg-bare'] ? '' : `<path d="M${x} ${z}L${200 + (i ? 24 : -24)} 62" stroke="#d7dbe0" stroke-width="1.4"/>`}<path d="M${x - 8} ${z}h16" stroke="#ffd21f" stroke-width="4.500" stroke-linecap="round"/>`).join('');
   if (move !== 'hold') R.wt.innerHTML = w;
   if (R.bar.dataset.p) R.bar.setAttribute('visibility', move === 'squat' ? 'visible' : 'hidden'); else R.bar.innerHTML = back;
   if (K.bar) { set(R.bar, `translate(${K.bar.x} ${K.bar.y}) rotate(${K.bar.r}) translate(-200 0)`); R.ends?.forEach((e, i) => set(e, `translate(0 ${K.bar.whip}) rotate(${(i ? 1 : -1) * K.bar.whip * 1.2} ${i ? 278 : 122} 0)`)); }
@@ -1218,31 +1338,34 @@ const loop = t => {
   raf = requestAnimationFrame(loop);
 };
 function room() {
-  const c = C, M = MOVES.find(m => m[0] === move), flat = e => ['mat', 'turf'].includes(e[0]), wall = e => e[5] < 110, his = gearOf(c.k).filter(e => c.own.includes(e[0])).concat([CASE]), bg = PX['room-' + c.k];
+  const c = C, M = MOVES.find(m => m[0] === move) || MOVES[0], flat = e => ['mat', 'turf'].includes(e[0]), wall = e => e[5] < 110, his = gearOf(c.k).filter(e => c.own.includes(e[0])).concat([CASE]), bg = PX['room-' + c.k];
+  const open = gearOf(c.k).filter(e => !c.own.includes(e[0]) && (!e[9] || c.own.includes(e[9]))).sort((a, b) => a[2] - b[2]), can = open.filter(e => e[2] <= c.b), next = can.length >= 3 ? can.slice(-4) : open.slice(0, 3);   // only a few empty spots: the best he can buy now, or the next ones to save for
   const spot = e => c.own.includes(e[0]) || (e[9] && !c.own.includes(e[9])) ? '' : `<g data-a="gspot" data-i="${e[0]}" class="spot"><rect x="${e[4] - e[6] / 2}" y="${e[5] - e[7]}" width="${e[6]}" height="${e[7]}" rx="6" fill="#0001" stroke="#fff" stroke-opacity=".42" stroke-width="1.5" stroke-dasharray="5 5"/><path d="M${e[4] - 6} ${e[5] - e[7] / 2}h12M${e[4]} ${e[5] - e[7] / 2 - 6}v12" stroke="#fff" stroke-opacity=".75" stroke-width="2.5"/></g>`;
-  const things = his.filter(e => !flat(e) && !wall(e)).map(e => [e[5], e === CASE ? `<g data-a="gcase" class="spot">${item(e, c)}</g>` : e[0] === 'bag' ? `<g id="swing">${item(e, c)}</g>` : item(e, c)]).concat([[M[4] + 1, `<g transform="translate(${M[3]} ${M[4]}) scale(.62) translate(-200 -290)"><g id="av"></g></g>`]]).sort((a, b) => a[0] - b[0]).map(x => x[1]).join('');
+  const things = his.filter(e => !flat(e) && !wall(e)).map(e => [e[5], e === CASE ? `<g data-a="gcase" class="spot">${item(e, c)}</g>` : e[0] === 'bag' ? `<g id="swing">${item(e, c)}</g>` : item(e, c)]).concat([[(M[5] || M[4]) + 1, `<g transform="translate(${M[3]} ${M[4]}) scale(.62) translate(-200 -290)"><g id="av"></g></g>`]]).sort((a, b) => a[0] - b[0]).map(x => x[1]).join('');
   const back = bg ? `<image href="${bg.src}" width="400" height="600" preserveAspectRatio="xMidYMid slice"/>` : `<path d="M0 0h400v122H0z" fill="#4a505c"/><path d="M0 0h400v14H0z" fill="#30343c"/>${Array.from({ length: 6 }, (_, r) => Array.from({ length: 12 }, (_, x) => `<rect x="${x * 38 - (r % 2) * 19 + 1}" y="${15 + r * 18}" width="36" height="16" rx="1.5" fill="#535a67"/>`).join('')).join('')}<path d="M0 108h400v14H0z" fill="${c.c}"/><path d="M0 122h400v478H0z" fill="#6b6f78"/>${Array.from({ length: 12 }, (_, i) => `<path d="M0 ${162 + i * 40}h400" stroke="#62666f" stroke-width="1.5"/>`).join('')}${Array.from({ length: 9 }, (_, i) => `<path d="M${40 + i * 40} 122v478" stroke="#62666f" stroke-width="1.5"/>`).join('')}<path d="M0 122h400v8H0z" fill="#0003"/><path d="M94 300v292M94 432h210M318 196v216M262 412h138" stroke="${c.c}" stroke-width="3" opacity=".7" fill="none"/>`;
-  return back + his.filter(flat).map(e => item(e, c)).join('') + his.filter(wall).map(e => item(e, c)).join('') + gearOf(c.k).map(spot).join('') + things;
+  return back + his.filter(flat).map(e => item(e, c)).join('') + his.filter(wall).map(e => item(e, c)).join('') + next.map(spot).join('') + things + '<g id="act" pointer-events="none"></g>';
 }
 const COIN = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#e0a100"/><circle cx="20" cy="20" r="15" fill="#ffd21f"/><path d="M8 17h4v6H8zM28 17h4v6h-4zM12 13h4v14h-4zM24 13h4v14h-4zM16 18h8v4h-8z" fill="#7a4d00"/></svg>';
 const coin = () => GP.coin ? `<img src="${GP.coin.src}" alt="">` : COIN;
+const cost = m => m[2].reduce((t, id) => t + (C.own.includes(id) ? 0 : gearOf(C.k).find(e => e[0] === id)[2]), 0);
 function html(k) {
   C = data(k); if (move === 'cheer') move = was; if (!able(move)) move = 'curl'; const c = C, ok = mayBuy(k);
   const buy = (id, p) => `<button class="btn" id="gb-${id}" data-a="gbuy" data-i="${id}" ${c.b < p ? 'disabled' : ''}>${c.b < p ? `${num(p)}, ${num(p - c.b)} to go` : V.arm === 'gb-' + id ? 'Tap again to buy' : 'Buy for ' + num(p)}</button>`;
   const say = t => `<p class="have">${t}</p>`;
-  const gear1 = e => { const [id, n, p, , x, y, w, h, , after] = e, q = Math.max(w, h * 1.5) + 8, o = c.own.includes(id);
+  const gear1 = e => { shopping = true; try { return card1(e); } finally { shopping = false; } }, card1 = e => { const [id, n, p, , x, y, w, h, , after] = e, q = Math.max(w, h * 1.5) + 8, o = c.own.includes(id);
     return `<article id="ga-${id}"><svg viewBox="${x - q / 2} ${y - h / 2 - q / 3} ${q} ${q / 1.5}" aria-hidden="true">${item(e, c)}</svg><h3>${n}</h3>${o ? say('In the gym') + (ok && !needed(c, id) ? `<button class="line sm" id="gr-${id}" data-a="gback" data-i="${id}">${V.arm === 'gr-' + id ? 'Tap again to return' : `Return for ${num(+kidData(k).gym.own[id] || 0)}`}</button>` : '') : !ok ? say(num(p) + ' bucks') : after && !c.own.includes(after) ? say('Buy the turf first') : buy(id, p)}</article>`; };
   const wear1 = e => { const [id, , p, s] = e, n = named(c, e), o = c.wear.includes(id), on = wears(c, id);
     return `<article id="ga-${id}"><svg viewBox="0 0 90 60" aria-hidden="true">${garb(e, c)}</svg><h3>${n}</h3>${!ok ? say(on ? 'Wearing it' : o ? 'Owns it' : num(p) + ' bucks') : !o ? buy(id, p) : on && FREE[s] ? say('Wearing it') : `<button class="line" id="gw-${id}" data-a="gwear" data-i="${id}">${on ? 'Take it off' : 'Wear it'}</button>`}</article>`; };
   if (!zonesOf(k).includes(zone)) zone = zonesOf(k)[4];   // Baseball for two of them is Football for Oz
   const chips = tab === 'gym' ? zonesOf(k).map(z => { const l = gearOf(k).filter(e => e[3] === z); return [z, `${z} ${l.filter(e => c.own.includes(e[0])).length}/${l.length}`]; }) : Object.entries(SLOT);
   return `<div class="gym"><div class="room"><svg id="rm" viewBox="0 0 400 600" role="img" aria-label="${c.n}'s home gym with ${plural(c.own.length, 'item')}">${room()}</svg><svg id="tcase" viewBox="0 0 400 372" role="group" aria-label="${c.n}'s trophy case, ${c.won.length} won">${caseArt(c)}</svg></div>
-  <div><div class="bucks">${coin()}<b>${num(c.b)}</b><span>Builder Bucks${ok ? '' : `. Only ${c.n} can shop here.`}</span></div>
-  <div class="chips">${MOVES.map(([m, t, q]) => `<button class="line" id="gm-${m}" data-a="gmove" data-m="${m}" aria-pressed="${m === move}" ${able(m) ? '' : `disabled title="Needs the ${EQ.find(e => e[0] === q)[1].toLowerCase()}"`}>${t}</button>`).join('')}</div>
-  <h2>${ok ? 'Build the gym' : c.n + "'s stuff"}</h2>${ok ? '<p class="mut">Each finished workout earns 250 bucks, and a quick one earns 125. The third full one in a week adds 250, a new level adds 500, and a workout with a new record adds 100. A team week adds 300 for each of you.</p>' : ''}
+  <div><div class="bucks${ok ? ' mine' : ''}">${coin()}<b>${num(c.b)}</b><span>Builder Bucks${ok ? '' : `. Only ${c.n} can shop here.`}</span></div>
+  <div class="chips">${movesOf(k).filter(m => able(m[0])).map(([m, t]) => `<button class="line" id="gm-${m}" data-a="gmove" data-m="${m}" aria-pressed="${m === move}">${t}</button>`).join('')}</div>${(l => ok && l ? `<p class="sm mut" style="margin-top:8px">Next to unlock: ${l[1]}. It takes the ${l[2].map(gearName).join(' and the ')}.</p>` : '')(movesOf(k).filter(m => !able(m[0])).sort((x, y) => cost(x) - cost(y))[0])}
+  <h2>${ok ? 'Build the gym' : c.n + "'s stuff"}</h2>
   <div class="chips">${[['gym', 'Gym'], ['wear', 'Clothing']].map(([t, n]) => `<button class="line" id="gt-${t}" data-a="gtab" data-t="${t}" aria-pressed="${t === tab}">${n}</button>`).join('')}</div>
   <div class="chips zn">${chips.map(([z, n], i) => `<button class="line" id="gz-${i}" data-a="gzone" data-z="${z}" aria-pressed="${z === (tab === 'gym' ? zone : slot)}">${n}</button>`).join('')}</div>
   <div class="shop">${tab === 'gym' ? gearOf(k).filter(e => e[3] === zone).map(gear1).join('') : (l => l.map((e, i) => (slot !== 'extra' && (!i || (l[i - 1][2] <= 60 && e[2] > 60)) ? `<h3 class="grp">${i ? 'Cool stuff' : 'Basics'}</h3>` : '') + wear1(e)).join(''))(WE.filter(e => e[3] === slot).sort((a, b) => a[2] - b[2]))}</div>
+  ${ok ? `<h2>Ways to earn bucks</h2><ul class="earn">${[['Full workout', 250], ['Quick workout', 125], ['Third full one in a week', 250], ['New record', 100], ['New level', 500], ['Team week', 300]].map(([t, n]) => `<li><span>${t}</span><b>+${n}</b></li>`).join('')}</ul>` : ''}
   <h2>Visit a brother</h2><div class="chips">${KIDS.filter(x => x !== k).map(x => `<button class="line" id="gv-${x}" data-a="gvisit" data-k="${x}">${PLANS[x].nick}'s gym</button>`).join('')}</div></div></div>`;
 }
 /* the athletes on the home screen, each with his favorite sport; "right" and "left" are his own */
@@ -1290,7 +1413,7 @@ const acts = {
   gbuy: e => { const k = V.kid; if (mayBuy(k)) armed('gb-' + e.i, () => {
     const c = data(k), q = gearOf(k).find(x => x[0] === e.i), w = WE.find(x => x[0] === e.i), p = (q || w)[2], at = `kids/${k}/gym/`;
     if (c.b < p || c.own.includes(e.i) || (!q && c.wear.includes(e.i)) || (q?.[9] && !c.own.includes(q[9]))) return render();
-    if (q) { const u = MOVES.find(m => m[2] === e.i); put(at + 'own/' + e.i, p); if (u) { move = u[0]; render(); } toast(u ? `${q[1]} added. ${u[1]} unlocked!` : q[1] + ' added to the gym'); }
+    if (q) { const u = movesOf(k).find(m => m[2].includes(e.i) && m[2].every(x => x === e.i || c.own.includes(x))); put(at + 'own/' + e.i, p); if (u) { move = u[0]; render(); } toast(u ? `${q[1]} added. ${u[1]} unlocked!` : q[1] + ' added to the gym'); }
     else { put(at + 'wear/' + e.i, p); put(at + 'on/' + (w[3] === 'extra' ? 'x' + e.i : w[3]), w[3] === 'extra' ? 1 : e.i); toast(named(c, w) + ' looks good'); }
   }); },
   gback: e => { const k = V.kid; if (mayBuy(k)) armed('gr-' + e.i, () => { const c = data(k), q = gearOf(k).find(x => x[0] === e.i); if (!q || !c.own.includes(e.i) || needed(c, e.i)) return render(); const was = kidData(k).gym.own[e.i]; put(`kids/${k}/gym/own/${e.i}`, null); render(); toast(`${q[1]} returned. ${num(+was || 0)} bucks back`); }); },
@@ -1302,7 +1425,7 @@ const scene = k => {
   return `<span class="scene" style="background-image:url(images/home/scene-${k}.webp)"></span><svg class="air" viewBox="0 0 1400 1400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="drift">${I('clouds', 0, 245, 1400, 250)}${I('clouds', 1400, 245, 1400, 250)}</g>${
     k === 'lenny' ? glow(808, '') + glow(1232, 'g2') + `<g class="fly"><g class="spin">${I('baseball', -32, -32, 64, 64)}</g></g>` : k === 'oz' ? glow(1232, '') + `<g class="fly fb"><g class="spin">${I('hold-football', -56, -56, 112, 112)}</g></g>` : `<g class="mesh">${I('net', 0, 283, 1400, 520)}</g>`}</svg>`;
 };
-return { PAY, demo, moveDemos, html, still, scene, cheer, shelf, mount, acts, earned, info: { EQ, WE, gearOf } };
+return { PAY, purse: k => `<span class="purse">${coin()}<b>${num(data(k).b)}</b><i class="vh"> Builder Bucks</i></span>`, demo, moveDemos, html, still, scene, cheer, shelf, mount, acts, earned, info: { EQ, WE, gearOf } };
 })();
 
 /* ---------- HELPERS ---------- */
@@ -1511,10 +1634,12 @@ function tuned(k, D, o, id, sets, until = today()) {
   for (const [date, s] of Object.entries(sessions(k)).sort((a, b) => a[0] < b[0] ? -1 : 1)) {
     if (!s.fin || s.day !== D || date >= until || s.fin <= (t.ts || 0) || !s.done?.[id] || s.hurt?.[id]) continue;
     const f = s.feel?.[id], c = s.clean?.[id], ez = f === 'easy' || f === 'way', big = f === 'way' || f === 'max', dir = f === 'hard' || f === 'max' || (c === 0 && !ez) ? -1 : ez && (lb ? c === 1 : c !== 0) && !fewer(s, id) ? 1 : 0;
-    if (!dir) continue;
+    const did = lb ? Array.from({ length: sets }, (_, j) => wt(s, { id, lb }, j)).sort((x, y) => x - y)[sets - 1 >> 1] : 0, moved = lb && did > lb && c !== 0 && (dir > 0 || f === 'ok') && !fewer(s, id) && (!dir || did > nextLoad({ step: o.step }, lb, 1));   // he did at least half his sets heavier than the plan, and it went fine
+    if (!dir && !moved) continue;
     const it = { k, D, id, key, date, eid: date + '_' + key, why: [f && FEEL[f], c === 1 ? 'all clean' : c === 0 ? 'got sloppy' : ''].filter(Boolean).join(', ') };
     const free = { step: o.step }, used = lb ? wt(s, { id, lb }, sets - 1) : 0, top = lb && nextLoad(free, lb, 1) === lb;
-    if (lb && !(top && dir > 0)) {
+    if (moved) Object.assign(it, { lb: did, add, from: lb + ' lb', to: did + ' lb', over: !!o.max && did > o.max, moved: 1, why: `He lifted ${did} lb and rated it ${FEEL[f].toLowerCase()}${c === 1 ? ', all clean,' : ''}` });
+    else if (lb && !(top && dir > 0)) {
       const to = dir > 0 ? Math.min(nextLoad(free, used, 1), nextLoad(free, lb, 1)) : used > lb ? lb : nextLoad(free, big ? nextLoad(free, lb, 0) : lb, 0);
       if (dir > 0 ? to <= lb : to >= lb) continue;       // he already worked lighter or heavier than planned
       Object.assign(it, { lb: to, add, from: lb + ' lb', to: to + ' lb', over: !!o.max && to > o.max });
@@ -1524,7 +1649,7 @@ function tuned(k, D, o, id, sets, until = today()) {
       if (n > (o.steps ? 15 : sec ? 30 : 6) || (dir < 0 && low + n < (sec ? 10 : 4) && !o.steps) || (o.steps && n < -10)) continue;
       Object.assign(it, { lb, add: n, from: amount(o, add), to: amount(o, n) });
     }
-    it.waits = !!(o.pp || o.step === 'bar' || (k === 'pj' && it.lb !== lb) || it.over || set.auto === false || s.fin < (set.autoFrom || 0));
+    it.waits = !!(moved || o.pp || o.step === 'bar' || (k === 'pj' && it.lb !== lb) || it.over || set.auto === false || s.fin < (set.autoFrom || 0));
     it.off = !!kd.noauto?.[it.eid];
     if (!it.waits && !it.off) { lb = it.lb; add = it.add; }
     log.push(it);
@@ -1559,6 +1684,8 @@ const baseOf = (k, D) => isExtra(k, D) ? PLANS[k].days[D].base : isQuick(D) ? PL
 const isExtra = (k, D) => !!PLANS[k].days[D].extra && !kidData(k).team;
 /* the button for a workout: its day, then what it is about */
 const dayChip = (k, D) => { const n = PLANS[k].days[D].s; return n ? `<span>${isQuick(D) ? 'Quick' : dayName(D)}</span><b>${n}</b>` : `<b>${dayName(D)}</b>`; };
+/* his main days first, the short and travel ones under their own heading */
+const dayGrid = (k, btn) => { const all = dayList(k), main = all.filter(D => !'QKV'.includes(D)), rest = all.filter(D => 'QKV'.includes(D)); return `<div class="days n${main.length}">${main.map(btn).join('')}</div><p class="sm mut other">Other workouts</p><div class="days n3">${rest.map(btn).join('')}</div>`; };
 const dayName = D => ({ R1: 'Run 1', R2: 'Run 2', V: 'Vacation', Q: 'Quick', K: 'Quick core' })[D] || 'Day ' + D;
 /* The same workout can't be done three times in a row. Vacation is left out, because it may be the only one that works on a trip. */
 function thirdInRow(k, D, on = today()) {
@@ -1725,7 +1852,7 @@ const status = () => mode === 'local' ? 'On this device only' : net === 'blocked
 const chip = () => document.querySelectorAll('.net').forEach(e => e.textContent = status());
 
 function home() {
-  return `<div class="home"><header class="top"><div class="wrap"><h1>Training</h1><div class="row"><span class="sm net">${status()}</span>${role === 'parent' || mode === 'local' ? '<button id="go-parents" data-a="parents">Parents</button>' : `<button id="signout" data-a="signout">${V.arm === 'out' ? (queue.length ? 'Not synced yet. Sign out?' : 'Tap again') : 'Sign out'}</button>`}</div></div></header>
+  return `<div class="home"><header class="top"><div class="wrap"><h1>Training</h1><div class="row"><span class="sm net">${status()}</span>${askBtn(asker())}${role === 'parent' || mode === 'local' ? '<button id="go-parents" data-a="parents">Parents</button>' : `<button id="signout" data-a="signout">${V.arm === 'out' ? (queue.length ? 'Not synced yet. Sign out?' : 'Tap again') : 'Sign out'}</button>`}</div></div></header>
   ${teamStrip()}<div class="boys">${KIDS.map(k => { const l = level(k), b = bank(k), s = streak(k), t = sessions(k)[today()], D = t?.day || suggest(k), on = kidData(k).plan?.[today()] || schedule(k).includes(new Date().getDay());
     return `<button class="boy ${k}" id="go-${k}" data-a="kid" data-k="${k}">${GYM.scene(k) || plateArt(l.part)}${GYM.still(k)}<span><span class="nm">${PLANS[k].nick}</span><span class="fig">${l.name}${mode === 'cloud' && role === k ? ', signed in' : ''}</span>${GYM.scene(k) ? `<span class="lbar"><i style="width:${Math.round(l.part * 100)}%"></i></span>` : ''}</span>
     <span class="tod"><b>${t?.fin ? 'Done for today' : t ? 'Workout started' : on ? 'Today: ' + dayName(D) : 'Rest day'}</b>${t?.fin || (!t && !on) ? '' : `<span>${esc(PLANS[k].days[D].t)}</span>`}<span>${b.week.fin > 3 ? plural(b.week.fin, 'workout') : b.week.fin + ' of 3'} this week, ${usd(b.balance / settings().rate)}</span><span>${s ? plural(s, 'training day') + ' in a row' : 'Start a streak'}</span></span></button>`; }).join('')}</div></div>`;
@@ -1733,14 +1860,17 @@ function home() {
 function kidScreen(k) {
   const P = PLANS[k], s = sessions(k)[today()], D = V.day = s ? s.day : dayList(k).includes(V.day) && !thirdInRow(k, V.day) ? V.day : suggest(k), list = drills(k, D);
   const focus = V.tab === 'work' && V.focus != null && can(k) && !s?.fin; if (!focus && s?.fin) V.focus = null;
-  if (focus) return `<div class="${k}"><header class="field"><div class="wrap"><div class="bar1"><button id="unfocus" data-a="unfocus" class="pill" style="padding-left:0">Full list</button><h1 style="font-size:30px;text-align:right">${P.nick}, ${dayName(D)}</h1></div>${barbell(list.filter(d => s?.done?.[d.id]).length, list.length)}<div style="height:8px"></div></div></header><main class="wrap">${focusView(k, D, list, s)}</main></div>`;
+  if (focus) return `<div class="${k}"><div class="field stick"><div class="wrap bar1"><button id="unfocus" data-a="unfocus" class="pill">Full list</button><h1 class="h30">${P.nick}, ${dayName(D)}</h1>${askBtn(k)}</div></div><header class="field fband"><div class="wrap">${barbell(list.filter(d => s?.done?.[d.id]).length, list.length)}<div style="height:8px"></div></div></header><main class="wrap">${focusView(k, D, list, s)}</main></div>`;
   const l = level(k), tabs = [['work', 'Workout'], ['gym', 'Gym'], ['bank', 'Bank'], ['level', 'Stats'], ['cal', 'Calendar']];
-  return `<div class="${k}"><header class="field"><div class="wrap"><div class="bar1"><button id="back" data-a="home" class="pill" style="padding-left:0">Back</button><h1>${P.nick}</h1><span class="pill">${l.name}</span></div>
-    ${V.tab === 'work' ? barbell(list.filter(d => s?.done?.[d.id]).length, list.length) : '<div style="height:14px"></div>'}
-    <div class="tabs" role="tablist">${tabs.map(([t, n]) => `<button role="tab" id="tab-${t}" data-a="tab" data-t="${t}" aria-selected="${V.tab === t}">${n}</button>`).join('')}</div></div></header>
+  return `<div class="${k}"><div class="field stick"><div class="wrap bar1"><button id="back" data-a="home" class="pill">Back</button><h1>${P.nick} <small>${V.tab === 'gym' ? GYM.purse(k) : l.name}</small></h1>${askBtn(can(k) ? k : asker())}</div></div><header class="field"><div class="wrap">
+    ${V.tab === 'work' ? barbell(list.filter(d => s?.done?.[d.id]).length, list.length) : '<div class="gap14"></div>'}
+    <div class="tabs nav" role="tablist">${tabs.map(([t, n]) => `<button role="tab" id="tab-${t}" data-a="tab" data-t="${t}" aria-selected="${V.tab === t}">${navIcon(t)}<span>${n}</span></button>`).join('')}</div></div></header>
     <main class="wrap">${V.tab === 'work' ? workout(k, D, list, s) : V.tab === 'bank' ? bankTab(k) : V.tab === 'cal' ? calTab(k) : V.tab === 'gym' ? GYM.html(k) : levelTab(k)}</main></div>`;
 }
-const soundBtn = () => `<button class="line sm snd" id="tm" data-a="tmute">Sound ${store.get('trainapp:mute') ? 'off' : 'on'}</button>`;
+const askBtn = k => { const n = k ? news(k).length : 0; return `<button class="askb" id="ask" data-a="ask"${n ? ` aria-label="Ask, ${plural(n, 'new answer')}"` : ''}>Ask${n ? `<i>${n}</i>` : ''}</button>`; };
+const NAV = { work: 'M3 12h18M6 7v10M10 5v14M14 5v14M18 7v10', gym: 'M3 21V10l9-6 9 6v11M7 21v-7h10v7M7 17.500h10', bank: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M15 8.700c-.6-1-1.700-1.500-3-1.500-1.700 0-3 .9-3 2.300 0 3.200 6.200 1.600 6.200 5 0 1.400-1.400 2.300-3.200 2.300-1.500 0-2.700-.6-3.300-1.700M12 5.500v13', level: 'M5 21v-7M12 21V4M19 21V10', cal: 'M4 6h16v15H4zM4 11h16M8 3v5M16 3v5' };
+const navIcon = t => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${NAV[t]}"/></svg>`;
+const soundBtn = () => `<button class="line sm snd" id="tm" data-a="tmute" aria-label="Sound is ${store.get('trainapp:mute') ? 'off. Turn it on' : 'on. Turn it off'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="${store.get('trainapp:mute') ? 'M16 9.500l5 5M21 9.500l-5 5' : 'M15.500 9a4.200 4.200 0 0 1 0 6M18 6.300a8 8 0 0 1 0 11.400'}"/></svg></button>`;
 const showAll = () => V.all ?? !!store.get('trainapp:all');   // the full list stays folded until he opens it; each device remembers
 function workout(k, D, list, s) {
   const P = PLANS[k], day = P.days[D], base = baseOf(k, D), each = Math.round(.8 * base / list.length), b = bank(k);
@@ -1748,14 +1878,14 @@ function workout(k, D, list, s) {
   if (!can(k)) return `<p class="note">${s ? `This is ${P.nick}'s workout today.` : `${P.nick} hasn't started today.`} You can look, but only ${P.nick} can change it.</p>${shown(k, D, list, s, each)}`;
   const open = showAll();
   const paid = isExtra(k, D) ? 1 : b.week.main.filter(x => x[2] !== today()).length < 3;
-  return `<div class="days">${dayList(k).map(x => `<button class="line" id="day-${x}" data-a="day" data-d="${x}" aria-pressed="${x === D}" ${(s?.fin && x !== D) || (x !== D && thirdInRow(k, x)) ? 'disabled' : ''}>${V.arm === 'day-' + x ? 'Tap again to switch' : dayChip(k, x)}</button>`).join('')}</div>${V.arm?.startsWith('day-') ? '<p class="sm" style="margin-top:8px">Switching clears the drills you checked off today.</p>' : ''}${!s?.fin && dayList(k).some(x => x !== D && !isQuick(x) && thirdInRow(k, x)) ? `<p class="sm mut" style="margin-top:8px">You did ${dayName(dayList(k).find(x => !isQuick(x) && thirdInRow(k, x)))} two times in a row, so pick a different one today.</p>` : ''}${!s?.fin && !isQuick(D) && quickOut(k) ? `<p class="sm mut" style="margin-top:8px">You did ${plural(QUICK.week, 'quick workout')} this week, so pick a full one.</p>` : ''}
-  <div class="row sp" style="margin-top:14px;flex-wrap:nowrap"><h2>${esc(day.t)}</h2>${s?.fin ? '' : soundBtn()}</div><p class="mut">${day.minutes || P.minutes}${k === 'lenny' && !day.team && !day.extra && !day.trip && !isQuick(D) ? `. Week ${wk} of 4${wk === 4 ? ', the lighter week' : ''}` : ''}</p>
+  return `${s?.fin ? `<div class="donec"><h2>Workout done</h2><p>${num(b.pay[today()])} XP earned today. Rest up and come back next training day.</p></div>` : ''}${s?.fin ? '' : dayGrid(k, x => `<button class="line" id="day-${x}" data-a="day" data-d="${x}" aria-pressed="${x === D}" ${x !== D && thirdInRow(k, x) ? 'disabled' : ''}>${V.arm === 'day-' + x ? 'Tap again to switch' : dayChip(k, x)}</button>`)}${V.arm?.startsWith('day-') ? '<p class="sm" style="margin-top:8px">Switching clears the drills you checked off today.</p>' : ''}${!s?.fin && dayList(k).some(x => x !== D && !isQuick(x) && thirdInRow(k, x)) ? `<p class="sm mut" style="margin-top:8px">You did ${dayName(dayList(k).find(x => !isQuick(x) && thirdInRow(k, x)))} two times in a row, so pick a different one today.</p>` : ''}${!s?.fin && !isQuick(D) && quickOut(k) ? `<p class="sm mut" style="margin-top:8px">You did ${plural(QUICK.week, 'quick workout')} this week, so pick a full one.</p>` : ''}
+  <div class="row sp wtitle"><h2>${esc(day.t)}</h2>${s?.fin ? '' : soundBtn()}</div><p class="mut">${day.minutes || P.minutes}${k === 'lenny' && !day.team && !day.extra && !day.trip && !isQuick(D) ? `. Week ${wk} of 4${wk === 4 ? ', the lighter week' : ''}` : ''}</p>
   ${paid ? '' : '<p class="note" style="margin-top:12px">You already have three workouts this week. This one counts for your level, but it earns no more XP.</p>'}
   ${isQuick(D) ? `<p class="note" style="margin-top:12px">For days with a practice, a game or a hike. It pays ${FRAC[QUICK.pay]} of a workout, up to ${QUICK.week} a week. The weekly bonus takes three full workouts.</p>` : ''}${day.note ? `<p class="note" style="margin-top:12px">${esc(day.note)}</p>` : ''}
   ${s?.fin ? '' : `<button class="btn startb" id="startb" data-a="focus" data-i="go">${s ? 'Keep going' : 'Start workout'}</button>`}
   <button class="line allb" id="allb" data-a="alllist" aria-expanded="${open}">${open ? 'Hide the exercises' : `See all ${plural(list.length, 'exercise')}`}</button>
   ${open ? body(k, D, list, s, each) : ''}
-  <div class="fin">${s?.fin ? `<h2>Workout done</h2><p>${num(b.pay[today()])} XP earned today. Rest up and come back next training day.</p>` : `${must && !open ? '' : `<div class="row"><button class="btn" id="finish" data-a="finish" ${s && !must ? '' : 'disabled'}>Finish workout</button><span>${must ? plural(must, 'drill') + ' to go' : `Adds ${Math.round(.2 * base)} XP`}</span></div>`}${s ? `<p style="margin-top:14px"><button class="line sm" id="clear" data-a="clear">${V.arm === 'clear' ? 'Tap again to clear today' : "Clear today's workout"}</button></p>` : ''}`}</div>${actBox(k)}${askBox(k, D, list)}`;
+  ${s?.fin ? '' : `<div class="fin">${must && !open ? '' : `<div class="row"><button class="btn" id="finish" data-a="finish" ${s && !must ? '' : 'disabled'}>Finish workout</button><span>${must ? plural(must, 'drill') + ' to go' : `Adds ${Math.round(.2 * base)} XP`}</span></div>`}${s ? `<p style="margin-top:14px"><button class="line sm" id="clear" data-a="clear">${V.arm === 'clear' ? 'Tap again to clear today' : "Clear today's workout"}</button></p>` : ''}</div>`}${actBox(k)}`;
 }
 const ACT_SAYS = { pending: 'Waiting for a parent', approved: 'Approved', declined: 'Not this time' };
 const actLine = (a, right) => `<div class="it"><span><b>${esc(actName(a))}</b><br><span class="sm mut">${nice(a.on)}, ${LONG[a.min] || ''}</span></span>${right}</div>`;
@@ -1780,17 +1910,25 @@ function actWorth(a) {
 const ABOUT = { workout: 'The workout', app: 'The app' };
 const comments = k => Object.entries(kidData(k).comments || {}).sort((a, b) => b[1].ts - a[1].ts);
 const KIND = { up: 'More weight', down: 'Less weight', more: 'More reps or time', less: 'Fewer reps or time', swap: 'Swap exercise', app: 'App idea' };
-function askBox(k, D, list) {
-  const w = V.kind || 'up', fit = list.filter(d => d.cat !== 'mob' || !d.list), says = (id, c) => built(k, id, c) ? 'Built. It\'s in the app' : c.kind === 'hurt' ? (c.seen ? 'OK to train again' : 'A parent was told') : c.kind ? (c.st === 'y' ? (c.build ? 'On the build list' : 'Approved') : c.st === 'n' ? 'Not this time' : 'Waiting') : c.seen ? 'Read' : 'Sent';
-  return `<section class="ask"><h2>Ask for a change</h2><p class="mut">Pick what you want changed. A parent decides.</p>
-  <form id="commentform" data-k="${k}"><div class="kinds">${Object.entries(KIND).map(([v, t]) => `<button type="button" class="line" id="kd-${v}" data-a="kind" data-v="${v}" aria-pressed="${v === w}">${t}</button>`).join('')}</div>
-  ${w === 'app' ? '' : `<label>Exercise<select id="qx" data-pick="1">${fit.map(d => `<option value="${d.id}" ${d.id === V.pick ? 'selected' : ''}>${esc(d.name)}</option>`).join('')}</select></label>`}
-  <label>${w === 'app' ? 'Your idea' : w === 'swap' ? 'Swap it for what, and why' : 'How much, or why'}<textarea id="ctext" rows="2" maxlength="300"></textarea></label><button class="btn" style="justify-self:start">Send</button></form>
-  ${comments(k).slice(0, 6).map(([id, c]) => `<div class="it"><span>${c.kind ? `<b>${esc(kindName(c))}</b><br>` : ''}${esc(c.text)}<br><span class="sm mut">${nice(c.date)}</span></span><b class="sm">${says(id, c)}</b></div>`).join('')}</section>`;
+const saysAsk = (k, id, c) => built(k, id, c) ? 'Built. It\'s in the app' : c.kind === 'hurt' ? (c.seen ? 'OK to train again' : 'A parent was told') : c.kind ? (c.st === 'y' ? (c.build ? 'On the build list' : 'Approved') : c.st === 'n' ? 'Not this time' : 'Waiting') : c.seen ? 'Read' : 'Sent';
+const asker = () => V.kid && V.kid !== 'parents' && can(V.kid) ? V.kid : PLANS[role] ? role : null;   // who the Ask button asks for
+/* answers he hasn't looked at yet, remembered on his own device */
+const answers = k => comments(k).filter(([id, c]) => c.kind && (c.st || c.seen || built(k, id, c))).map(([id, c]) => id + ':' + saysAsk(k, id, c));
+function news(k) { if (role !== k && mode !== 'local') return []; const at = 'trainapp:answers-' + k, was = store.get(at), now = answers(k); if (!was) { store.set(at, now); return []; } return now.filter(x => !was.includes(x)); }
+function askForm(k) {
+  if (!k) return `<h2>Who is asking?</h2><div class="chips votes">${KIDS.map(x => `<button class="line" id="ak-${x}" data-a="ask" data-k="${x}">${PLANS[x].nick}</button>`).join('')}</div>`;
+  const D = sessions(k)[today()]?.day || (V.kid === k && V.day) || suggest(k), list = drills(k, D), fit = list.filter(d => d.cat !== 'mob' || !d.list), at = V.kid === k && V.focus != null ? steps(k, D, list)[V.focus]?.d?.id : V.pick, w = V.kid === k && V.tab === 'work' ? 'up' : 'app', fresh = news(k);
+  const past = comments(k).slice(0, 6).map(([id, c]) => { const t = saysAsk(k, id, c); return `<div class="it"><span>${c.kind ? `<b>${esc(kindName(c))}</b><br>` : ''}${esc(c.text)}<br><span class="sm mut">${nice(c.date)}</span></span><b class="sm${fresh.includes(id + ':' + t) ? ' newa' : ''}">${t}</b></div>`; }).join('');
+  store.set('trainapp:answers-' + k, answers(k));
+  return `<h2>Ask for a change</h2><p>Pick what you want changed. A parent decides.</p>
+  <form id="commentform" data-k="${k}" data-d="${D}" data-w="${w}"><div class="kinds">${Object.entries(KIND).map(([v, t]) => `<button type="button" class="line" id="kd-${v}" data-a="kind" data-v="${v}" aria-pressed="${v === w}">${t}</button>`).join('')}</div>
+  <label id="qxl">Exercise, ${dayName(D)}<select id="qx" data-pick="1">${fit.map(d => `<option value="${d.id}" ${d.id === at ? 'selected' : ''}>${esc(d.name)}</option>`).join('')}</select></label>
+  <label><span id="ctl">${askWords(w)}</span><textarea id="ctext" rows="2" maxlength="300"></textarea></label><p class="err" id="askerr" role="alert"></p><button class="btn">Send</button></form>${past ? `<h3>What you asked before</h3><div class="past">${past}</div>` : ''}`;
 }
+const askWords = w => w === 'app' ? 'Your idea' : w === 'swap' ? 'Swap it for what, and why' : 'How much, or why';
 const kindName = c => c.kind === 'hurt' ? `${c.spot} hurt, ${drillName(c.drill)}` : c.kind === 'freeze' ? 'Streak freeze, ' + nice(c.on) : (KIND[c.kind] || 'Change') + (c.drill ? ', ' + drillName(c.drill) : '');
 const drillName = id => DRILLS[id]?.[0] || id;
-const shown = (k, D, list, s, each) => `<div class="days">${dayList(k).map(x => `<button class="line" id="day-${x}" data-a="day" data-d="${x}" aria-pressed="${x === D}" ${s && x !== D ? 'disabled' : ''}>${dayChip(k, x)}</button>`).join('')}</div><h2 style="margin-top:14px">${esc(PLANS[k].days[D].t)}</h2>${body(k, D, list, s, each)}`;
+const shown = (k, D, list, s, each) => `${dayGrid(k, x => `<button class="line" id="day-${x}" data-a="day" data-d="${x}" aria-pressed="${x === D}" ${s && x !== D ? 'disabled' : ''}>${dayChip(k, x)}</button>`)}<h2 style="margin-top:14px">${esc(PLANS[k].days[D].t)}</h2>${body(k, D, list, s, each)}`;
 const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 13 5 5L20 6"/></svg>', TRI = '<svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0v14l12-7z"/></svg>';
 const thick = d => `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const LOOP = thick('<path d="M8 22a16 16 0 0 1 28-9l4 4M40 7v10H30M40 26a16 16 0 0 1-28 9l-4-4M8 41V31h10"/>'), DOWN = thick('<path d="M24 6v34M12 29l12 12 12-12"/>'), CLOCK = thick('<circle cx="24" cy="27" r="16"/><path d="M24 18v9l6 4M18 5h12"/>');
@@ -1839,9 +1977,9 @@ const steps = (k, D, list) => parts(k, D, list).flatMap(p => p.type === 'one' ? 
 const stepDone = (x, s) => x.ids.every(d => s?.done?.[d.id]);
 function focusView(k, D, list, s) {
   const all = steps(k, D, list), i = V.focus = Math.min(Math.max(0, V.focus), all.length - 1), x = all[i], ok = stepDone(x, s), next = all[i + 1], must = list.filter(d => !d.opt && !s?.done?.[d.id]).length;
-  return `<div class="focus"><div class="row sp" style="flex-wrap:nowrap;margin-bottom:12px"><b>Step ${i + 1} of ${all.length}</b>${soundBtn()}</div><div class="dots" role="img" aria-label="Step ${i + 1} of ${all.length}">${all.map((y, j) => `<i class="${stepDone(y, s) ? 'did' : ''} ${j === i ? 'now' : ''}"></i>`).join('')}</div>
+  return `<div class="focus"><div class="fhead"><b>Step ${i + 1} of ${all.length}</b>${soundBtn()}<div class="dots" role="img" aria-label="Step ${i + 1} of ${all.length}">${all.map((y, j) => `<i class="${stepDone(y, s) ? 'did' : ''} ${j === i ? 'now' : ''}"></i>`).join('')}</div></div>
   ${x.d ? `<section class="part one solo">${oneEx(x.d, i, k, s, '')}</section>` : PART[x.p.type](x.p, k, s, '', i)}
-  <div class="nx">${i ? `<button class="line" id="fx-back" data-a="focus" data-i="${i - 1}">Back</button>` : '<span></span>'}${next ? `<button class="${ok ? 'btn' : 'line'}" id="fx-next" data-a="focus" data-i="${i + 1}">${ok ? 'Next' : 'Skip to'}: ${esc(next.t)}</button>` : `<button class="btn" id="finish" data-a="finish" ${s && !must ? '' : 'disabled'}>${must ? plural(must, 'drill') + ' to go' : 'Finish workout'}</button>`}</div>
+  <div class="nx${i ? '' : ' first'}">${i ? `<button class="line" id="fx-back" data-a="focus" data-i="${i - 1}">Back</button>` : ''}${next ? `<button class="${ok ? 'btn' : 'line'}" id="fx-next" data-a="focus" data-i="${i + 1}">${ok ? 'Next' : 'Skip to'}: ${esc(next.t)}</button>` : `<button class="btn" id="finish" data-a="finish" ${s && !must ? '' : 'disabled'}>${must ? plural(must, 'drill') + ' to go' : 'Finish workout'}</button>`}</div>
   ${!next && must ? `<p style="margin-top:12px"><button class="line" id="fx-left" data-a="focus" data-i="${all.findIndex(y => y.ids.some(d => !d.opt && !s?.done?.[d.id]))}">Go to what's left</button></p>` : ''}</div>`;
 }
 const gap = k => PLANS[k].gap || 3;   // seconds to switch between timed moves
@@ -1852,7 +1990,7 @@ const repList = r => Array.from({ length: r.n }, (_, j) => r['x' + j] ?? r.p).jo
 function extras(k, d, s, off) {
   const done = !!s?.done?.[d.id] && !s.hurt?.[d.id], cl = s?.clean?.[d.id], last = lastEntry(k, d.id, 'note'), ro = can(k) ? '' : 'disabled';
   return `${d.log && (d.log !== 'Reps each set' || s?.note?.[d.id]) && (can(k) || s?.note?.[d.id]) ? `<div class="act"><span class="log"><input id="n-${d.id}" data-log="${d.id}" maxlength="60" placeholder="${esc(d.log)}" aria-label="${esc(d.name + ': ' + d.log)}" value="${esc(s?.note?.[d.id])}" ${off}>${last ? `<span class="sm mut">Last time: ${esc(last[1].note[d.id])}</span>` : ''}</span></div>` : ''}
-  ${done && d.cat !== 'mob' && (can(k) || s?.feel?.[d.id]) ? `<div class="act choice"><span class="sm">How did it feel?</span>${Object.entries(FEEL).map(([v, t]) => `<button class="line" id="f-${d.id}-${v}" data-a="feel" data-d="${d.id}" data-v="${v}" aria-pressed="${s?.feel?.[d.id] === v}" ${ro}>${t}</button>`).join('')}</div>` : ''}
+  ${done && d.cat !== 'mob' && (can(k) || s?.feel?.[d.id]) ? `<div class="act choice five"><span class="sm">How did it feel?</span>${Object.entries(FEEL).map(([v, t]) => `<button class="line" id="f-${d.id}-${v}" data-a="feel" data-d="${d.id}" data-v="${v}" aria-pressed="${s?.feel?.[d.id] === v}" ${ro}>${t}</button>`).join('')}</div>` : ''}
   ${d.lb && done && (can(k) || cl != null) ? `<div class="act choice"><span class="sm">How were the reps?</span>${[[1, 'All clean'], [0, 'Got sloppy']].map(([v, t]) => `<button class="line" id="c-${d.id}-${v}" data-a="clean" data-d="${d.id}" data-v="${v}" aria-pressed="${cl === v}" ${ro}>${t}</button>`).join('')}</div>` : ''}${hurtLine(k, d, s, off)}`;
 }
 const SWAP = 100;   // Builder Bucks for $1
@@ -1883,7 +2021,7 @@ function calTab(k) {
   const freeze = kd.freeze?.[on] ? '<p>This day has a streak freeze. Missing it won\'t break the streak.</p>' : ask ? '<p>Streak freeze asked for. Waiting for a parent.</p>' : ok && tr && !s?.fin && on >= addDays(t, -7) && on <= addDays(t, 21) ? `<button class="line" id="askfreeze" data-a="askfreeze" data-d="${on}">Ask for a streak freeze</button>` : '';
   return `<div class="calwrap"><h2>${up.length ? plural(up.length, 'workout') + ' planned' : 'Plan your workouts'}</h2><p class="mut">Tap a day, then pick a workout. Days with a thick edge are training days.</p>
   <div class="cal5">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => `<i>${x}</i>`).join('')}${Array.from({ length: 35 }, (_, i) => cell(addDays(from, i))).join('')}</div>
-  <section class="dayplan"><h2>${on === t ? 'Today' : nice(on)}</h2>${A1 ? actLine(A1, `<b class="sm">${ACT_SAYS[A1.status]}</b>`) : ''}${s?.fin ? `<p>${dayName(s.day)} is done.</p>` : on < t ? A1 && !s ? '' : `<p>${s ? 'Started but not finished.' : 'No workout.'}</p>` : ok ? `<div class="days">${dayList(k).map(x => `<button class="line" id="pl-${x}" data-a="plan" data-d="${on}" data-v="${x}" aria-pressed="${D === x}" ${D !== x && thirdInRow(k, x, on) ? `disabled title="${isQuick(x) ? 'Only ' + QUICK.week + ' a week' : 'That would be three in a row'}"` : ''}>${dayChip(k, x)}</button>`).join('')}</div>${D && PLANS[k].days[D] ? `<p>${esc(PLANS[k].days[D].t)}</p>` : ''}` : `<p>${D ? dayName(D) + ' is planned.' : 'Nothing planned.'}</p>`}${ok && !A1 && on <= t && on > addDays(t, -ACT_DAYS) ? `<button class="line" id="logact2" data-a="logact" data-d="${on}">Log an activity</button>` : ''}${A1?.status === 'approved' ? '' : freeze}</section>
+  <section class="dayplan"><h2>${on === t ? 'Today' : nice(on)}</h2>${A1 ? actLine(A1, `<b class="sm">${ACT_SAYS[A1.status]}</b>`) : ''}${s?.fin ? `<p>${dayName(s.day)} is done.</p>` : on < t ? A1 && !s ? '' : `<p>${s ? 'Started but not finished.' : 'No workout.'}</p>` : ok ? `${dayGrid(k, x => `<button class="line" id="pl-${x}" data-a="plan" data-d="${on}" data-v="${x}" aria-pressed="${D === x}" ${D !== x && thirdInRow(k, x, on) ? `disabled title="${isQuick(x) ? 'Only ' + QUICK.week + ' a week' : 'That would be three in a row'}"` : ''}>${dayChip(k, x)}</button>`)}${D && PLANS[k].days[D] ? `<p>${esc(PLANS[k].days[D].t)}</p>` : ''}` : `<p>${D ? dayName(D) + ' is planned.' : 'Nothing planned.'}</p>`}${ok && !A1 && on <= t && on > addDays(t, -ACT_DAYS) ? `<button class="line" id="logact2" data-a="logact" data-d="${on}">Log an activity</button>` : ''}${A1?.status === 'approved' ? '' : freeze}</section>
   ${ok ? `<section><h2>Phone reminders</h2><p class="mut">Adds your planned workouts to your phone's calendar, with an alert 30 minutes before. Do it again if your plan changes.</p><form id="icsform"><label>Workout time<input id="ictime" type="time" value="${store.get('trainapp:time') || '16:00'}" required></label><button class="btn" ${up.length ? '' : 'disabled'}>Add to my calendar</button></form>${up.length ? '' : '<p class="sm mut" style="margin-top:8px">Plan a workout first.</p>'}</section>` : ''}</div>`;
 }
 function icsFile(k, time) {
@@ -1891,14 +2029,21 @@ function icsFile(k, time) {
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Training//Workouts//EN', ...coming(k).flatMap(([d, D]) => ['BEGIN:VEVENT', `UID:${k}-${d}@training-app`, 'DTSTAMP:' + now, 'DTSTART:' + at(d, 0), 'DTEND:' + at(d, 45), `SUMMARY:Workout: ${dayName(D)}`, 'DESCRIPTION:' + PLANS[k].days[D].t.replace(/,/g, '\\,'), 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Workout in 30 minutes', 'TRIGGER:-PT30M', 'END:VALARM', 'END:VEVENT']), 'END:VCALENDAR', ''].join('\r\n');
 }
 const CUP = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 6h22v12a11 11 0 0 1-22 0z"/><path d="M13 10H5c0 9 4 13 10 13M35 10h8c0 9-4 13-10 13" fill="none" stroke="currentColor" stroke-width="4"/><path d="M21 28h6v7h6v7H15v-7h6z"/></svg>';
+const cupPic = n => `<img src="images/extras/${n}.webp" alt="" loading="lazy" onerror="this.outerHTML=this.nextElementSibling.innerHTML"><template>${CUP}</template>`;
 function levelTab(k) {
   const l = level(k), st = streak(k), R = records(k), cups = trophies(k), won = Object.keys(kidData(k).badges || {});
   return `<div class="two"><div><h2>${l.next ? `${plural(l.next[1] - l.n, 'workout')} to ${l.next[0]}` : 'You made GOAT'}</h2><div class="meter"><i style="width:${l.part * 100}%"></i></div><p>${plural(l.n, 'workout')} finished</p>
   <div class="lvls">${LEVELS.map(([n, w], i) => `<span class="${i === l.i ? 'now' : i < l.i ? 'got' : ''}"><b>${n}</b>${w || 'Start'}</span>`).join('')}</div>
   <h2 style="margin-top:34px">${st ? plural(st, 'training day') + ' in a row' : 'No streak yet'}</h2><p class="mut">Rest days don't break it. Miss one? Make it up before the next training day, or ask for a streak freeze on the Calendar tab.</p>
-  <div class="badges">${BADGES.map(n => `<span class="${won.includes('b' + n) ? 'got' : ''}"><b>${n}</b>in a row<br>${worth({ xp: STREAKS[n][0], bucks: STREAKS[n][1] }).replace(', ', '<br>')}</span>`).join('')}</div>
-  <h2 style="margin-top:34px">Trophies</h2><p class="mut">Win each one once. ${plural(cups.filter(c => c.won).length, 'trophy').replace('trophys', 'trophies')} so far.</p><div class="cups">${cups.map(c => `<article class="${c.won ? 'got' : ''}">${CUP}<div><h3>${c.name}</h3><p>${c.how}</p><p class="sm"><b>${worth(c)}</b>${c.won ? `. Won${c.on ? ' ' + nice(c.on) : ''}` : ''}</p>${c.won ? '' : `<div class="cb"><i style="width:${100 * c.n / c.goal}%"></i></div><span class="sm">${c.n} of ${c.goal}</span>`}</div></article>`).join('')}</div></div>
+  <div class="badges">${BADGES.map(n => `<span class="${won.includes('b' + n) ? 'got' : ''}"><em>${cupPic('medal-' + (STREAKS[n][1] >= 500 ? 'gold' : STREAKS[n][1] >= 250 ? 'silver' : 'bronze'))}<b>${n}</b></em>${worth({ xp: STREAKS[n][0], bucks: STREAKS[n][1] }).replace(', ', '<br>')}</span>`).join('')}</div>
+  <h2 style="margin-top:34px">Trophies</h2><p class="mut">Win each one once. ${plural(cups.filter(c => c.won).length, 'trophy').replace('trophys', 'trophies')} so far.</p>${cupCards(cups)}</div>
   <div><h2>Personal records</h2>${R.list.length ? `<p class="mut">Tap one to see the chart. A workout with a new record earns 100 Builder Bucks.</p>${R.list.sort((a, b) => a.on < b.on ? 1 : -1).map((r, i) => `<button class="rec" id="rec-${i}" data-a="rec" data-n="${esc(r.name)}"><span><b>${esc(r.name)}</b><br><span class="sm mut">${r.pts.length > 1 ? 'Best on ' + nice(r.on) : 'First one saved'}</span></span>${chart(r)}<strong>${r.best} ${r.unit}</strong></button>`).join('')}` : '<p class="mut">Finish a lift with all clean reps, or write down a time. Your best shows up here.</p>'}</div></div>`;
+}
+
+/* the ones he won, then the three he is closest to; the rest wait behind a button */
+function cupCards(cups) {
+  const got = cups.filter(c => c.won), near = cups.filter(c => !c.won).sort((a, b) => b.n / b.goal - a.n / a.goal), list = V.cups ? [...got, ...near] : [...got, ...near.slice(0, 3)];
+  return `<div class="cups">${list.map(c => `<article class="${c.won ? 'got' : ''}">${cupPic('trophy-' + c.id)}<div><h3>${c.name}</h3><p>${c.how}</p><p class="sm"><b>${worth(c)}</b>${c.won ? `. Won${c.on ? ' ' + nice(c.on) : ''}` : ''}</p>${c.won ? '' : `<div class="cb"><i style="width:${100 * c.n / c.goal}%"></i></div><span class="sm">${c.n} of ${c.goal}</span>`}</div></article>`).join('')}</div>${near.length > 3 ? `<button class="line allb" id="allcups" data-a="allcups" aria-expanded="${!!V.cups}">${V.cups ? 'Show fewer' : `Show all ${cups.length} trophies`}</button>` : ''}`;
 }
 
 /* ---------- PARENT DASHBOARD ---------- */
@@ -1912,20 +2057,21 @@ function parents() {
     <label>PIN<input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8"></label>${pin ? '' : '<label>PIN again<input id="pin2" type="password" inputmode="numeric" autocomplete="off" maxlength="8"></label>'}
     <p class="err" role="alert">${esc(V.msg)}</p><button class="btn">${pin ? 'Open' : 'Save PIN'}</button>
     ${pin && mode === 'cloud' ? '<button type="button" class="line" id="forgot" data-a="forgot">Forgot PIN</button>' : ''}</form>`}</div>`;
-  const left = actsNew().length + asks().filter(x => !x.c.st).length + waiting().length + notes().length + KIDS.flatMap(aches).filter(a => !a.seen).length + (team().done ? 1 : 0), tabs = [['rev', left ? `Review (${left})` : 'Review'], ['home', 'Overview'], ['loads', 'Weights'], ['set', 'Settings']];
+  const left = money().length + actsNew().length + asks().filter(x => !x.c.st).length + waiting().length + notes().length + KIDS.flatMap(aches).filter(a => !a.seen).length + (team().done ? 1 : 0), tabs = [['rev', left ? `Review (${left})` : 'Review'], ['home', 'Overview'], ['loads', 'Weights'], ['set', 'Settings']];
   return `<div><header class="top"><div class="wrap"><h1>Parents</h1><div class="row"><span class="sm net">${status()}</span><button id="back" data-a="lock">Lock</button></div></div><div class="wrap tabs" style="display:flex">${tabs.map(([t, n]) => `<button role="tab" id="pt-${t}" data-a="ptab" data-t="${t}" aria-selected="${V.ptab === t}" style="box-shadow:none">${n}</button>`).join('')}</div></header>
   <main class="wrap">${net === 'blocked' ? '<p class="note"><b>Firebase refused to sync.</b> Publish the security rules that came with the app, then <button class="line" id="retry" data-a="retry">Try again</button></p>' : ''}${mode === 'local' ? '<p class="note">This copy saves on this device only. Sign in on the hosted app to sync all devices.</p>' : ''}${V.ptab === 'rev' ? review() : V.ptab === 'home' ? overview() : V.ptab === 'loads' ? loads() : settingsTab()}</main></div>`;
 }
 const said = (id, c) => (V.say[id] ?? c.say ?? '').trim() || null;   // his note to Claude about an idea
 /* ---------- REVIEW: what the boys asked for, and what their ratings changed ---------- */
 /* Ideas that are live now. Add the id from the copied list with every release: the idea leaves the build list and the boy sees "Built". */
-const BUILT = {};
+const BUILT = { mybzuv6ed4lhx: 1, mybzxxk9wlqa3: 1, myc02b252i0v2: 1 };
 const BUILT_OLD = ['2s18x0', 'aptu4w', 'jkp86z', 'asl2b', '1em02x1', '2iqm7t', 'z0h8wt'];   // the seven ideas copied before the list had ids, as short codes
 const ideaKey = (k, c) => { let n = 7; for (const x of (k + c.kind + (c.text || '')).toLowerCase().replace(/[^a-z0-9$]/g, '')) n = (n * 31 + x.charCodeAt(0)) >>> 0; return n.toString(36); };
 const built = (k, id, c) => id in BUILT || !!c.built || (c.ts < 1798575420000 && BUILT_OLD.includes(ideaKey(k, c)));
 const onList = x => x.c.st === 'y' && x.c.build && !x.c.sent, asked = x => !x.c.st && x.c.ask && x.c.say;
 const asks = () => KIDS.flatMap(k => comments(k).filter(([id, c]) => c.kind && c.kind !== 'hurt' && !built(k, id, c) && (!c.st || V.did[id] || (c.st === 'y' && c.build && !c.sent))).map(([id, c]) => ({ k, id, c }))).sort((a, b) => a.c.ts - b.c.ts);
 const actsNew = () => KIDS.flatMap(acts).filter(a => a.status === 'pending').sort((a, b) => a.ts - b.ts);
+const money = () => KIDS.flatMap(k => Object.entries(kidData(k).requests || {}).filter(x => x[1].status === 'pending' && x[1].kind !== 'activity').map(([id, r]) => ({ k, id, ...r }))).sort((a, b) => a.ts - b.ts);   // cash-outs, trades and rewards
 const notes = () => KIDS.flatMap(k => comments(k).filter(([, c]) => !c.kind && !c.seen).map(([id, c]) => ({ k, id, ...c }))).sort((a, b) => a.ts - b.ts);
 const everyDay = k => [...PLANS[k].order, ...(k === 'lenny' ? ['D', 'R1', 'R2'] : []), 'Q', 'K', 'V'];
 const ratings = () => KIDS.flatMap(k => everyDay(k).flatMap(D => drills(k, D, '9999').flatMap(d => d.hist.map(x => ({ ...x, name: d.name, last: x === d.hist.at(-1) })))));
@@ -1942,7 +2088,7 @@ function askPlan({ k, id, c }) {
 const nick = k => `<span class="who ${k}">${PLANS[k].nick}</span>`;
 function review() {
   const all = asks(), need = all.filter(x => x.c.kind !== 'app'), idea = all.filter(x => x.c.kind === 'app'), wait = waiting(), auto = ratings().filter(x => !x.waits).sort((a, b) => a.date < b.date ? 1 : -1).slice(0, 20), on = settings().auto !== false;
-  const list = all.filter(onList), qs = all.filter(asked), open = a => a.filter(x => !x.c.st).length, n1 = open(need) + wait.length, n2 = open(idea), old = notes(), cash = KIDS.flatMap(k => Object.values(kidData(k).requests || {})).filter(r => r.status === 'pending' && r.kind !== 'activity').length;
+  const list = all.filter(onList), qs = all.filter(asked), open = a => a.filter(x => !x.c.st).length, n1 = open(need) + wait.length, n2 = open(idea), old = notes(), pend = money(), safe = wait.filter(x => !x.over);
   const btn = (a, cls, id, k, t, v) => `<button class="${cls}" id="${a}-${id}" data-a="${{ un: 'unask', bt: 'markbuilt', qu: 'askfirst' }[a] || 'ansask'}" data-k="${k}" data-c="${id}"${v ? ` data-v="${v}"` : ''}>${t}</button>`;
   const decide = ({ k, id, c }, build) => c.st ? `${c.say && c.build ? `<p class="said"><b>Your note:</b> ${esc(c.say)}</p>` : ''}<div class="dec"><b>${c.st === 'n' ? 'Declined' : c.build ? 'On the build list' : 'Approved'}</b><span class="row">${c.build ? btn('bt', 'line', id, k, 'Already built') : ''}${V.did[id] || c.build ? btn('un', 'line', id, k, 'Undo') : ''}</span></div>`
     : build ? `<label class="say">Comment or question for Claude (optional)<textarea id="say-${id}" data-say="${id}" rows="2" maxlength="500">${esc(V.say[id] ?? c.say ?? '')}</textarea></label>${asked({ c }) ? '<p class="said"><b>Question saved.</b> It goes out with the list below. Decide when you have the answer.</p>' : ''}<div class="yn three">${btn('y', 'yes', id, k, 'Add to the build list', 'y')}${btn('qu', 'line', id, k, asked({ c }) ? 'Save question' : 'Ask first')}${btn('n', 'line', id, k, 'No', 'n')}</div>`
@@ -1951,36 +2097,37 @@ function review() {
   const hurt = KIDS.flatMap(aches).filter(a => !a.seen);
   const T1 = team(), newActs = actsNew();
   const actCard = a => { const x = actWorth(a); return `<article>${nick(a.k)}<h3>${esc(actName(a))}, ${LONG[a.min] || ''}</h3><p class="mut">${nice(a.on)}${a.text && a.what !== 'other' ? '. He wrote: ' + esc(a.text) : ''}</p><p>${x ? `Earns ${num(x)} Builder Bucks, no money.` : `Earns no bucks, because ${ACT.week} activities already did that week.`} It counts for his level, streak and team goals.</p><div class="yn"><button class="yes" id="ay-${a.id}" data-a="decide" data-k="${a.k}" data-r="${a.id}" data-v="approved">Approve</button><button class="line" id="an-${a.id}" data-a="decide" data-k="${a.k}" data-r="${a.id}" data-v="declined">No</button></div></article>`; };
-  return `<div class="rv">${newActs.length ? `<section><h2>Hikes, practices and games <span>${newActs.length}</span></h2>${newActs.map(actCard).join('')}</section>` : ''}${T1.done ? `<section><h2>Brothers' challenge won</h2><article><h3>${T1.prize ? esc(T1.prize) : T1.split ? 'It\'s a tie. You pick' : 'The boys are voting'}</h3><p>The boys finished ${T1.goal} workouts together. Extra workouts already count toward the next one.</p><p>${KIDS.map(k => `${PLANS[k].nick}: ${T1.votes[k] ? esc(T1.votes[k]) : 'no vote yet'}`).join('<br>')}</p>${T1.prize ? `<button class="yes" id="nextteam" data-a="nextteam">${V.arm === 'nextteam' ? 'Tap again to start the next one' : 'We did it. Start the next one'}</button>` : `<p class="mut">${T1.split ? 'Break the tie:' : 'You can wait for their votes, or pick now:'}</p><div class="chips">${(T1.split ? T1.menu.filter(r => Object.values(T1.votes).includes(r)) : T1.menu).map(r => `<button class="line" id="tp-${T1.menu.indexOf(r)}" data-a="teampick" data-i="${T1.menu.indexOf(r)}">${esc(r)}</button>`).join('')}</div>`}</article></section>` : ''}${hurt.length ? `<section><h2>Something hurts <span>${hurt.length}</span></h2><p class="mut">He stopped the exercise and kept his XP. Until you tap OK, the app tells him to check with you before doing it again.</p>${hurt.map(a => `<article>${nick(a.k)}<h3>${esc(a.spot)}: ${BAD[a.bad]?.toLowerCase() || ''}</h3><p>${esc(drillName(a.drill))}, ${dayName(a.day)}, ${nice(a.date)}</p><button class="yes" id="ha-${a.id}" data-a="seen" data-k="${a.k}" data-c="${a.id}">OK to train again</button></article>`).join('')}</section>` : ''}<section><h2>Needs your OK <span>${n1 ? n1 + ' left' : 'all done'}</span></h2><p class="mut">Changes to weights and exercises, and streak freezes. An approved change starts with his next workout.</p>${cash ? `<p class="note" style="margin-top:12px">${plural(cash, 'cash-out or reward request')} waiting. <button class="line" id="tocash" data-a="ptab" data-t="home">Open</button></p>` : ''}
+  const two = (r, v, t) => V.arm === v + r.id ? t : v === 'ok-' ? 'Approve' : 'No';
+  const payCard = r => `<article>${nick(r.k)}<h3>${esc(r.label)}</h3><p class="mut">${nice(r.date)}. Takes ${num(r.xp)} XP from his bank, which has ${num(bank(r.k).balance)}.</p><div class="yn"><button class="yes" id="ok-${r.id}" data-a="decide" data-k="${r.k}" data-r="${r.id}" data-v="approved">${two(r, 'ok-', 'Tap again to approve')}</button><button class="line" id="no-${r.id}" data-a="decide" data-k="${r.k}" data-r="${r.id}" data-v="declined">${two(r, 'no-', 'Tap again')}</button></div></article>`;
+  return `<div class="rv">${pend.length ? `<section><h2>Cash and rewards <span>${pend.length}</span></h2><p class="mut">You hand over the cash or reward yourself. Builder Bucks go into his gym on their own.</p>${pend.map(payCard).join('')}</section>` : ''}${newActs.length ? `<section><h2>Hikes, practices and games <span>${newActs.length}</span></h2>${newActs.map(actCard).join('')}</section>` : ''}${T1.done ? `<section><h2>Brothers' challenge won</h2><article><h3>${T1.prize ? esc(T1.prize) : T1.split ? 'It\'s a tie. You pick' : 'The boys are voting'}</h3><p>The boys finished ${T1.goal} workouts together. Extra workouts already count toward the next one.</p><p>${KIDS.map(k => `${PLANS[k].nick}: ${T1.votes[k] ? esc(T1.votes[k]) : 'no vote yet'}`).join('<br>')}</p>${T1.prize ? `<button class="yes" id="nextteam" data-a="nextteam">${V.arm === 'nextteam' ? 'Tap again to start the next one' : 'We did it. Start the next one'}</button>` : `<p class="mut">${T1.split ? 'Break the tie:' : 'You can wait for their votes, or pick now:'}</p><div class="chips">${(T1.split ? T1.menu.filter(r => Object.values(T1.votes).includes(r)) : T1.menu).map(r => `<button class="line" id="tp-${T1.menu.indexOf(r)}" data-a="teampick" data-i="${T1.menu.indexOf(r)}">${esc(r)}</button>`).join('')}</div>`}</article></section>` : ''}${hurt.length ? `<section><h2>Something hurts <span>${hurt.length}</span></h2><p class="mut">He stopped the exercise and kept his XP. Until you tap OK, the app tells him to check with you before doing it again.</p>${hurt.map(a => `<article>${nick(a.k)}<h3>${esc(a.spot)}: ${BAD[a.bad]?.toLowerCase() || ''}</h3><p>${esc(drillName(a.drill))}, ${dayName(a.day)}, ${nice(a.date)}</p><button class="yes" id="ha-${a.id}" data-a="seen" data-k="${a.k}" data-c="${a.id}">OK to train again</button></article>`).join('')}</section>` : ''}<section><h2>Needs your OK <span>${n1 ? n1 + ' left' : 'all done'}</span></h2><p class="mut">Changes to weights and exercises, and streak freezes. An approved change starts with his next workout.</p>${safe.length > 1 ? `<button class="line" id="okall" data-a="okall" style="margin:12px 0 14px">${V.arm === 'okall' ? 'Tap again to approve all ' + safe.length : `Approve all ${safe.length} suggested changes`}</button>` : ''}
   ${wait.map(x => `<article>${nick(x.k)}<h3>${esc(x.name)}</h3><p>${x.from} to <b>${x.to}</b></p><p class="mut">${esc(x.why)} on ${nice(x.date)}, ${dayName(x.D)}.${x.over ? ' This is over his weight limit.' : ''}</p><div class="yn"><button class="yes" id="wy-${x.eid}" data-a="okstep" data-k="${x.k}" data-e="${x.eid}">Approve</button><button class="line" id="wn-${x.eid}" data-a="nostep" data-k="${x.k}" data-e="${x.eid}">No</button></div></article>`).join('')}${need.map(card).join('')}</section>
   ${old.length ? `<section><h2>Comments</h2>${old.map(c => `<div class="it ${c.k}"><span><b>${PLANS[c.k].nick}, about ${(ABOUT[c.about] || 'something').toLowerCase()}</b><br>${esc(c.text)}<br><span class="sm mut">${nice(c.date)}${c.day ? ', ' + dayName(c.day) : ''}</span></span><button class="line" id="seen-${c.id}" data-a="seen" data-k="${c.k}" data-c="${c.id}">Mark as read</button></div>`).join('')}</section>` : ''}
   <section><h2>App ideas <span>${n2 ? n2 + ' left' : 'all done'}</span></h2><p class="mut">These need building, so nothing changes until Claude makes them. An idea leaves this list by itself once it is live. The app can't answer questions: Claude does, after you paste the list.</p>${idea.map(card).join('')}
   ${list.length + qs.length ? `<div class="send"><b>${[list.length ? list.length + ' on the build list' : '', qs.length ? plural(qs.length, 'question') : ''].filter(Boolean).join(', ')}</b><span class="row"><button class="yes" id="copy" data-a="copylist">Copy the list for Claude</button>${list.length ? `<button class="line" id="sentlist" data-a="sentlist">${V.arm === 'sent' ? 'Tap again to clear' : 'Clear the list'}</button>` : ''}</span></div>` : ''}</section>
   <section><h2>Changed automatically</h2><p class="mut">Based on how each workout was rated. A change starts with the next workout.</p><div class="it"><b>Automatic changes</b><button class="${on ? 'yes' : 'line'}" id="auto" data-a="auto" aria-pressed="${on}">${on ? 'On' : 'Off'}</button></div>${on ? '' : '<p>Off. Every change waits for your OK.</p>'}
   ${auto.map(x => `<article class="au">${nick(x.k)}<div><h3>${esc(x.name)}</h3><p>${x.off ? `Stayed at ${x.from}` : `${x.from} to <b>${x.to}</b>`}</p><p class="mut sm">${esc(x.why)}, ${nice(x.date)}, ${dayName(x.D)}</p></div><button class="line" id="au-${x.eid}" data-a="undostep" data-k="${x.k}" data-e="${x.eid}">${x.off ? 'Redo' : 'Undo'}</button></article>`).join('') || '<p class="mut">Nothing yet.</p>'}
-  <div class="rules"><h3>How automatic changes work</h3><ul><li><b>Too easy with clean reps:</b> one small step up, such as the next dumbbell, 2 more reps or 5 more seconds.</li><li><b>Too hard or sloppy:</b> one step down.</li><li><b>Way too easy or way too hard:</b> two steps instead of one, but a weight never goes up more than one step at a time.</li><li><b>Just right:</b> stays the same.</li><li><b>Always waits for you:</b> barbell lifts, lifts that need a parent, PJ's weights, and anything over a boy's weight limit.</li><li><b>Never changes by itself:</b> sprints, jumps, runs and mobility.</li></ul></div></section></div>`;
+  <div class="rules"><h3>How automatic changes work</h3><ul><li><b>Too easy with clean reps:</b> one small step up, such as the next dumbbell, 2 more reps or 5 more seconds.</li><li><b>Too hard or sloppy:</b> one step down.</li><li><b>Way too easy or way too hard:</b> two steps instead of one, but a weight never goes up more than one step at a time.</li><li><b>Just right:</b> stays the same. If he lifted more than the plan for at least half his sets, the app asks you to move the plan up to that weight.</li><li><b>Always waits for you:</b> barbell lifts, lifts that need a parent, PJ's weights, and anything over a boy's weight limit.</li><li><b>Never changes by itself:</b> sprints, jumps, runs and mobility.</li></ul></div></section></div>`;
 }
 function overview() {
-  const pend = KIDS.flatMap(k => Object.entries(kidData(k).requests || {}).filter(x => x[1].status === 'pending' && x[1].kind !== 'activity').map(([id, r]) => ({ k, id, ...r }))).sort((a, b) => a.ts - b.ts);
-  return `<section><h2>Requests</h2>${pend.map(r => `<div class="it ${r.k}"><span><b>${PLANS[r.k].nick}: ${esc(r.label)}</b><br><span class="sm mut">${nice(r.date)}, ${num(r.xp)} XP</span></span><span class="row"><button class="btn" id="ok-${r.id}" data-a="decide" data-k="${r.k}" data-r="${r.id}" data-v="approved">Approve</button><button class="line" id="no-${r.id}" data-a="decide" data-k="${r.k}" data-r="${r.id}" data-v="declined">Decline</button></span></div>`).join('') || '<p class="mut">No requests waiting.</p>'}${pend.length ? '<p class="sm mut">Approving takes the XP out of the bank. You hand over the cash or reward yourself. Builder Bucks go into his gym on their own.</p>' : ''}</section>
-  <div class="two">${KIDS.map(k => { const b = bank(k), l = level(k), s = credits(k).sort((a, c) => a[0] < c[0] ? 1 : -1).slice(0, 6);
+  return `<div class="two">${KIDS.map(k => { const b = bank(k), l = level(k), S = credits(k).sort((a, c) => a[0] < c[0] ? 1 : -1), all = V.hist?.[k], s = S.slice(0, all ? 10 : 2);
     return `<section class="${k}"><div class="boyhead"><h2>${PLANS[k].nick}</h2><b>${l.name}</b></div>
     <div class="it"><span>This week</span><b>${b.week.fin > 3 ? b.week.fin : b.week.fin + ' of 3'} workouts, ${num(b.week.total)} XP</b></div><div class="it"><span>Streak</span><b>${plural(streak(k), 'training day')}</b></div>
     <div class="it"><span>Balance</span><b>${num(b.balance)} XP, ${usd(b.balance / settings().rate)}</b></div><div class="it"><span>Paid out so far</span><b>${usd(b.paidOut)}</b></div>
-    <h3 style="margin-top:18px">Recent workouts</h3>${s.map(([d, x, key]) => x.act ? `<div class="it"><span><b>${nice(d)}, ${esc(actName(x.act))}</b><br><span class="sm mut">${LONG[x.act.min] || ''}, ${num(actBucks(k)[key])} Builder Bucks${x.act.text && x.act.what !== 'other' ? '<br>' + esc(x.act.text) : ''}</span></span><button class="line sm" id="rm-${key}" data-a="rmact" data-k="${k}" data-r="${key}">${V.arm === 'rm-' + key ? 'Tap again to remove' : 'Remove'}</button></div>` : `<div class="it"><span><b>${nice(d)}, ${dayName(x.day)}</b><br><span class="sm mut">${x.fin ? 'Finished' + (x.start ? ` in ${Math.max(1, Math.round((x.fin - x.start) / 6e4))} min` : '') : 'Not finished'}, ${doneCount(x)} of ${x.n} drills, ${num(b.pay[d])} XP${Object.entries(x.note || {}).map(([i, t]) => `<br>${esc(DRILLS[i]?.[0] || i)}: ${esc(t)}`).join('')}${Object.entries(x.r || {}).map(([i, q]) => `<br>${esc(DRILLS[i]?.[0] || i)}: ${repList(q)} reps, plan ${q.p}`).join('')}${['way', 'easy', 'hard', 'max'].map(v => { const l = Object.entries(x.feel || {}).filter(f => f[1] === v).map(f => DRILLS[f[0]]?.[0] || f[0]); return l.length ? `<br><b>${FEEL[v]}:</b> ${esc(l.join(', '))}` : ''; }).join('')}</span></span><button class="line sm" id="rm-${k}-${d}" data-a="remove" data-k="${k}" data-d="${d}">${V.arm === 'rm-' + k + d ? 'Tap again to remove' : 'Remove'}</button></div>`).join('') || '<p class="mut">No workouts yet.</p>'}
+    <h3 style="margin-top:18px">Recent workouts</h3>${s.map(([d, x, key]) => x.act ? `<div class="it"><span><b>${nice(d)}, ${esc(actName(x.act))}</b><br><span class="sm mut">${LONG[x.act.min] || ''}, ${num(actBucks(k)[key])} Builder Bucks${x.act.text && x.act.what !== 'other' ? '<br>' + esc(x.act.text) : ''}</span></span><button class="line sm" id="rm-${key}" data-a="rmact" data-k="${k}" data-r="${key}">${V.arm === 'rm-' + key ? 'Tap again to remove' : 'Remove'}</button></div>` : `<div class="it"><span><b>${nice(d)}, ${dayName(x.day)}</b><br><span class="sm mut">${x.fin ? 'Finished' + (x.start ? ` in ${Math.max(1, Math.round((x.fin - x.start) / 6e4))} min` : '') : 'Not finished'}, ${doneCount(x)} of ${x.n} drills, ${num(b.pay[d])} XP${Object.entries(x.note || {}).map(([i, t]) => `<br>${esc(DRILLS[i]?.[0] || i)}: ${esc(t)}`).join('')}${Object.entries(x.r || {}).map(([i, q]) => `<br>${esc(DRILLS[i]?.[0] || i)}: ${repList(q)} reps, plan ${q.p}`).join('')}${['way', 'easy', 'hard', 'max'].map(v => { const l = Object.entries(x.feel || {}).filter(f => f[1] === v).map(f => DRILLS[f[0]]?.[0] || f[0]); return l.length ? `<br><b>${FEEL[v]}:</b> ${esc(l.join(', '))}` : ''; }).join('')}</span></span><button class="line sm" id="rm-${k}-${d}" data-a="remove" data-k="${k}" data-d="${d}">${V.arm === 'rm-' + k + d ? 'Tap again to remove' : 'Remove'}</button></div>`).join('') || '<p class="mut">No workouts yet.</p>'}${S.length > 2 ? `<button class="line sm" id="hist-${k}" data-a="hist" data-k="${k}" aria-expanded="${!!all}" style="margin-top:10px">${all ? 'Show fewer' : 'Show more workouts'}</button>` : ''}
     <form class="grid2" data-gift="${k}"><label>Bonus XP<input id="gx-${k}" inputmode="numeric" maxlength="5"></label><label>For<input id="gn-${k}" maxlength="60"></label><button class="btn">Give</button></form></section>`; }).join('')}</div>`;
 }
 function loads() {
-  return `<p style="margin-bottom:18px;max-width:64ch">These are the weights for each boy's next workout. Change one here and it replaces any automatic step.</p><div class="two">${KIDS.map(k => `<section class="${k}"><div class="boyhead"><h2>${PLANS[k].nick}</h2></div>${[...PLANS[k].order, 'Q', 'V'].map(D => { const list = drills(k, D, '9999').filter(d => d.lb); return list.length ? `<h3 style="margin:16px 0 4px">${dayName(D)}</h3>${list.map(d => {
+  const k = V.wkid || KIDS[0], days = [...PLANS[k].order, ...(k === 'lenny' && !PLANS[k].order.includes('D') ? ['D'] : []), 'Q', 'V'].map(D => [D, drills(k, D, '9999').filter(d => d.lb)]).filter(x => x[1].length);
+  return `<p style="margin-bottom:18px;max-width:64ch">These are the weights for each boy's next workout. Change one here and it replaces any automatic step.</p><div class="chips kid3">${KIDS.map(x => `<button class="line ${x}" id="wk-${x}" data-a="wkid" data-k="${x}" aria-pressed="${x === k}">${PLANS[x].nick}</button>`).join('')}</div><section class="wts ${k}">${days.map(([D, list], i) => { const open = V.wday == null ? !i : V.wday === D; return `<button class="fold" id="wo-${D}" data-a="wopen" data-d="${D}" ${i ? '' : 'data-f="1"'} aria-expanded="${open}"><b>${dayName(D)}</b><span>${plural(list.length, 'weight')}</span></button>${open ? list.map(d => {
     const key = D + '-' + d.id, last = Object.entries(sessions(k)).filter(([, s]) => s.fin && s.day === D && s.lb?.[d.id]).sort().at(-1)?.[1], used = last && Array.from({ length: last.sets?.[d.id] || d.sets }, (_, j) => wt(last, d, j));
-    return `<div class="it"><span><b>${esc(d.name)}</b><br><span class="sm mut">${last ? `Last: ${new Set(used).size > 1 ? used.join(', ') : used[0]} lb, ${last.clean?.[d.id] === 1 ? 'all clean' : last.clean?.[d.id] === 0 ? 'got sloppy' : 'not rated'}${last.feel?.[d.id] ? ', ' + FEEL[last.feel[d.id]].toLowerCase() : ''}` : 'Not done yet'}</span></span><span class="row" style="flex-wrap:nowrap"><button class="line" id="ld-${key}" data-a="load" data-k="${k}" data-key="${key}" data-n="${d.add}" data-v="${nextLoad(d, d.lb, 0)}" aria-label="Lower ${esc(d.name)}">&minus;</button><b style="min-width:62px;text-align:center">${d.lb} lb</b><button class="line" id="lu-${key}" data-a="load" data-k="${k}" data-key="${key}" data-n="${d.add}" data-v="${nextLoad(d, d.lb, 1)}" aria-label="Raise ${esc(d.name)}">+</button></span></div>`; }).join('')}` : ''; }).join('')}</section>`).join('')}</div>`;
+    return `<div class="it"><span><b>${esc(d.name)}</b><br><span class="sm mut">${last ? `Last: ${new Set(used).size > 1 ? used.join(', ') : used[0]} lb, ${last.clean?.[d.id] === 1 ? 'all clean' : last.clean?.[d.id] === 0 ? 'got sloppy' : 'not rated'}${last.feel?.[d.id] ? ', ' + FEEL[last.feel[d.id]].toLowerCase() : ''}` : 'Not done yet'}</span></span><span class="row" style="flex-wrap:nowrap"><button class="line" id="ld-${key}" data-a="load" data-k="${k}" data-key="${key}" data-n="${d.add}" data-v="${nextLoad(d, d.lb, 0)}" aria-label="Lower ${esc(d.name)}">&minus;</button><b style="min-width:62px;text-align:center">${d.lb} lb</b><button class="line" id="lu-${key}" data-a="load" data-k="${k}" data-key="${key}" data-n="${d.add}" data-v="${nextLoad(d, d.lb, 1)}" aria-label="Raise ${esc(d.name)}">+</button></span></div>`; }).join('') : ''}`; }).join('')}</section>`;
 }
 function settingsTab() {
   const s = settings(), t = kidData('lenny').team;
   return `<div class="two"><section><h2>Money</h2><form id="moneyform" style="display:grid;gap:12px;margin-top:10px"><label>XP for $1<input id="rate" inputmode="numeric" value="${s.rate}"></label><label>Smallest cash-out, in XP<input id="minxp" inputmode="numeric" value="${s.minXp}"></label><button class="btn">Save</button></form>
   <p class="sm mut" style="margin-top:8px">At this rate, perfect weeks cost ${KIDS.map(k => PLANS[k].nick + ' ' + usd(PLANS[k].max / s.rate)).join(', ')}.</p></section>
-  <section><h2>Rewards besides cash</h2>${Object.entries(s.rewards || {}).map(([id, r]) => `<div class="it"><span><b>${esc(r.name)}</b>, ${num(r.xp)} XP</span><button class="line sm" id="rr-${id}" data-a="rmreward" data-r="${id}">Remove</button></div>`).join('')}<form class="grid2" id="rewardform" style="grid-template-columns:minmax(0,1fr) 90px auto"><label>Reward<input id="rname" maxlength="40"></label><label>XP<input id="rxp" inputmode="numeric" maxlength="6"></label><button class="btn">Add</button></form></section>
-  <section><h2>Brothers' challenge</h2><p class="mut">All three work toward one family reward. When they reach the goal, they vote on the menu and the most votes wins. Now at ${team().n} of ${s.team.goal}.</p><form class="grid2" id="teamform" style="grid-template-columns:minmax(0,1fr) 90px auto"><label>Reward menu, one on each line<textarea id="tmenu" rows="6" maxlength="300">${esc(s.team.menu.join('\n'))}</textarea></label><label>Workouts<input id="tgoal" inputmode="numeric" maxlength="4" value="${s.team.goal}"></label><button class="btn">Save</button></form></section>
+  <section><h2>Rewards besides cash</h2>${Object.entries(s.rewards || {}).map(([id, r]) => `<div class="it"><span><b>${esc(r.name)}</b>, ${num(r.xp)} XP</span><button class="line sm" id="rr-${id}" data-a="rmreward" data-r="${id}">${V.arm === 'rr-' + id ? 'Tap again to remove' : 'Remove'}</button></div>`).join('')}<form class="grid2" id="rewardform" style="grid-template-columns:minmax(0,1fr) 90px auto"><label>Reward<input id="rname" maxlength="40"></label><label>XP<input id="rxp" inputmode="numeric" maxlength="6"></label><button class="btn">Add</button></form></section>
+  <section><h2>Brothers' challenge</h2><p class="mut">All three work toward one family reward. When they reach the goal, they vote on the menu and the most votes wins. Now at ${team().n} of ${s.team.goal}.</p><form class="grid2" id="teamform" style="grid-template-columns:minmax(0,1fr) auto"><label style="grid-column:1/-1">Reward menu, one on each line<textarea id="tmenu" rows="6" maxlength="300">${esc(s.team.menu.join('\n'))}</textarea></label><label>Workouts<input id="tgoal" inputmode="numeric" maxlength="4" value="${s.team.goal}"></label><button class="btn">Save</button></form></section>
   <section><h2>Training days</h2><p class="mut">Streaks follow these days.</p>${KIDS.map(k => `<div class="it ${k}"><b>${PLANS[k].nick}</b><span class="wk">${[1, 2, 3, 4, 5, 6, 0].map(d => `<button class="line" id="wd-${k}-${d}" data-a="wday" data-k="${k}" data-d="${d}" aria-pressed="${schedule(k).includes(d)}" aria-label="${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d]}">${'SMTWTFS'[d]}</button>`).join('')}</span></div>`).join('')}</section>
   <section class="lenny"><h2>Lenny's block</h2><div class="it"><span><b>Team lifting weeks</b><br><span class="sm mut">Swaps his lifting days for two run days plus mobility.</span></span><button class="${t ? 'btn' : 'line'}" id="team" data-a="team" aria-pressed="${!!t}">${t ? 'On' : 'Off'}</button></div>
   <label style="margin-top:10px">First Monday of the 4-week block<input id="start" type="date" value="${esc(s.start)}"></label><p class="sm mut" style="margin-top:6px">Now in week ${blockWeek()}. Week 3 is heavier and week 4 is lighter.</p></section>
@@ -2003,8 +2150,10 @@ function render(remote) {
   if (remote && a?.matches?.('#app input, #app textarea') && mode !== 'signin' && $('#app').dataset.view === view()) { dirty = true; chip(); return; }
   dirty = false; const id = a?.id, vals = {};
   if ($('#app').dataset.view === view()) document.querySelectorAll('#app form input, #app form textarea').forEach(e => vals[e.id] = e.value);
-  $('#app').dataset.view = view();
-  $('#app').innerHTML = mode === 'boot' ? '<div class="gate"><h1>Training</h1><p>Loading</p></div>' : mode === 'signin' ? signin() : V.kid === 'parents' ? parents() : V.kid ? kidScreen(V.kid) : home();
+  const moved = $('#app').dataset.view !== view(); $('#app').dataset.view = view();
+  $('#app').innerHTML = mode === 'boot' ? '<div class="splash"><img src="images/app-icon.png" alt=""><h1>Training</h1></div>' : mode === 'signin' ? signin() : V.kid === 'parents' ? parents() : V.kid ? kidScreen(V.kid) : home();
+  if (moved && !remote) $('#app main')?.classList.add('enter');
+  document.body.classList.toggle('nv', !!$('.nav')); $('meta[name=theme-color]').content = { lenny: '#c4122d', oz: '#0c4da2', pj: '#0b7d7b' }[V.kid] || '#222222';
   GYM.mount();
   for (const i in vals) { const e = document.getElementById(i); if (e && vals[i]) e.value = vals[i]; }
   if (id) document.getElementById(id)?.focus({ preventScroll: true });
@@ -2049,10 +2198,13 @@ function bar() {
   t.className = full ? 'full' : ''; t.dataset.k = T.ph[T.i].k;
   const a = document.activeElement, id = t.contains(a) ? a.id : '';
   const p = T.ph[T.i], q = T.ph[T.i + 1], next = q && p.k !== 'switch' && q.t !== p.t ? (q.k === 'switch' ? T.ph[T.i + 2].t : q.t) : '';
-  t.innerHTML = `<div class="w run"><button class="n" id="tn" data-a="tfull" aria-label="Make the timer bigger or smaller"></button><div aria-live="polite"><p class="k">${T.left != null ? 'PAUSED' : WORD[p.k]}</p><p><b>${esc(p.t)}</b>${p.r ? '<br>' + esc(p.r) : ''}${next ? '<br>Next: ' + esc(next) : ''}</p></div><div class="pr"><i id="tb"></i></div><div class="btns"><button id="tp" data-a="tpause">${T.left != null ? 'Resume' : 'Pause'}</button><button id="ts" data-a="tskip">Skip</button><button id="tf" data-a="tfull">${full ? 'Smaller' : 'Bigger'}</button><button id="tx" data-a="tstop">Stop</button></div></div>`;
+  const ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`, paused = T.left != null;
+  t.innerHTML = `<div class="w run"><button class="n" id="tn" data-a="tfull" aria-label="Make the timer bigger or smaller"></button><div class="tx" aria-live="polite"><p class="k">${paused ? 'PAUSED' : WORD[p.k]}</p><p><b>${esc(p.t)}</b>${p.r ? '<br>' + esc(p.r) : ''}${next ? '<br>Next: ' + esc(next) : ''}</p></div><div class="btns"><button id="tp" data-a="tpause" aria-label="${paused ? 'Resume' : 'Pause'}">${ic(paused ? 'M7 4v16l13-8z' : 'M6 4h4v16H6zM14 4h4v16h-4z')}<span>${paused ? 'Resume' : 'Pause'}</span></button><button id="ts" data-a="tskip" aria-label="Skip">${ic('M4 4v16l11-8zM16 4h4v16h-4z')}<span>Skip</span></button><button id="tx" data-a="tstop" aria-label="Stop">${ic('M5 5h14v14H5z')}<span>Stop</span></button><button id="tf" data-a="tfull" aria-label="${full ? 'Smaller' : 'Bigger'}">${ic('M4 10V4h6v2.500H8.300L11 9.200 9.200 11 6.500 8.300V10zM20 14v6h-6v-2.500h1.700L13 14.800l1.800-1.800 2.700 2.700V14z')}<span>${full ? 'Smaller' : 'Bigger'}</span></button></div><div class="pr"><i id="tb"></i></div></div>`;
   showTime();
   if (id) document.getElementById(id)?.focus({ preventScroll: true });
 }
+/* keeps the next set above the timer */
+const inView = e => { const r = (e?.closest('.sw') || e)?.getBoundingClientRect(), top = $('#timer').getBoundingClientRect().top || $('.nx')?.getBoundingClientRect().top || innerHeight; if (r && r.bottom > top - 12) scrollBy({ top: r.bottom - top + 12, behavior: calm ? 'auto' : 'smooth' }); };
 const showTime = () => { const s = Math.ceil(left()); $('#tn').textContent = s > 99 ? clockText(s) : s; $('#tb').style.width = 100 * (1 - left() / T.ph[T.i].s) + '%'; return s; };
 function tick() {
   if (!T || T.left != null) return;
@@ -2148,9 +2300,10 @@ function saveReps() {
 const mine = fn => e => can(V.kid) && fn(e);
 const armed = (key, fn) => { if (V.arm === key) { V.arm = null; fn(); } else { V.arm = key; render(); setTimeout(() => { if (V.arm === key) { V.arm = null; render(true); } }, 4000); } };
 function ask(k, r) { put(`kids/${k}/requests/${uid()}`, { ...r, status: 'pending', ts: Date.now(), date: today() }); V.cash = null; tell(`${PLANS[k].nick} asked for: ${r.label}`); toast('Request sent to your parents'); render(); }
-const go = (kid, o = {}) => { V = { ...V, day: null, cash: null, conv: null, arm: null, msg: '', open: false, tab: 'work', ptab: 'rev', adj: {}, did: {}, focus: null, all: null, ...o, kid }; try { history.replaceState(null, '', kid ? '#' + kid : '#home'); } catch {} render(); scrollTo(0, 0); };
+const go = (kid, o = {}) => { const was = V.kid; V = { ...V, day: null, cash: null, conv: null, arm: null, msg: '', open: false, tab: 'work', ptab: 'rev', adj: {}, did: {}, focus: null, all: null, ...o, kid }; try { history[kid && !was && !o.back ? 'pushState' : 'replaceState'](null, '', kid ? '#' + kid : '#home'); } catch {} render(); scrollTo(0, 0); };
+addEventListener('popstate', () => { if (mode === 'signin' || mode === 'boot') return; if ($('#pop').open) $('#pop').close(); const h = location.hash.slice(1), k = KIDS.includes(h) || (h === 'parents' && (mode === 'local' || role === 'parent')) ? h : null; if (k !== V.kid) { stopTimer(); go(k, { back: 1 }); } });   // the phone's own back swipe
 const A = {
-  home: () => { stopTimer(); go(null); }, parents: () => { if (mode === 'local' || role === 'parent') go('parents'); }, lock: () => go(null), kid: e => { wake(); go(e.k); }, tab: e => { V.tab = e.t; V.cash = null; V.conv = null; render(); }, ptab: e => { V.ptab = e.t; render(); scrollTo(0, 0); },
+  home: () => { stopTimer(); go(null); }, parents: () => { if (mode === 'local' || role === 'parent') go('parents'); }, lock: () => go(null), kid: e => { wake(); go(e.k); }, tab: e => { V.tab = e.t; V.cash = null; V.conv = null; render(); scrollTo(0, 0); }, ptab: e => { V.ptab = e.t; render(); scrollTo(0, 0); },
   day: e => {
     const k = V.kid, s = sessions(k)[today()]; if (thirdInRow(k, e.d)) return toast(isQuick(e.d) ? 'You used your quick workouts for this week.' : 'That would be three in a row. Pick another one.'); if (!s || !can(k)) { V.day = e.d; return render(); }
     if (s.fin || s.day === e.d) return;
@@ -2160,8 +2313,8 @@ const A = {
   set: e => {
     const k = V.kid, d = todays(k, e.d), i = +e.i, n = sessions(k)[today()].sets?.[d.id] || 0, m = i + 1 === n ? i : i + 1;
     wake(); setSets(k, d, m);
-    if (m > n && m < d.sets && d.rest) startTimer(d.name, [{ k: 'rest', t: `Then set ${m + 1} of ${d.sets}`, s: d.rest, r: d.name }]);
-    else { if (T && !d.timer) stopTimer(); if (m > n && m >= d.sets) SND.done(); }
+    if (m > n && m < d.sets && d.rest) startTimer(d.name, [{ k: 'rest', t: `Then set ${m + 1} of ${d.sets}`, s: d.rest, r: d.name }]), inView($('#s-' + d.id + '-' + m));
+    else { if (T && !d.timer) stopTimer(); if (m > n && m >= d.sets) { SND.done(); inView($(`#f-${d.id}-easy`)); } }
   },
   big: e => {
     const k = V.kid; ensure(k); const p = parts(k, V.day, drills(k, V.day)).find(x => x.type === 'circ' && x.ex.some(d => d.id === e.d)), s = sessions(k)[today()], r = roundOf(p, s), d = p.ex.find(x => x.id === e.d), on = (s.sets?.[d.id] || 0) < r;
@@ -2187,7 +2340,7 @@ const A = {
   range: e => { V.range = e.v; render(); }, mmore: () => { V.more = !V.more; render(); },
   focus: e => {
     const k = V.kid, D = V.day, s = sessions(k)[today()], all = steps(k, D, drills(k, D)); wake();
-    V.focus = e.i === 'go' ? Math.max(0, all.findIndex(x => !stepDone(x, s))) : +e.i; render(); scrollTo(0, 0);
+    V.focus = e.i === 'go' ? (j => j < 0 ? all.length - 1 : j)(all.findIndex(x => !stepDone(x, s))) : +e.i; render(); scrollTo(0, 0);
   },
   backup: async () => {
     if (!Object.keys(S.kids || {}).length) return toast('There is nothing to back up yet');
@@ -2197,6 +2350,7 @@ const A = {
     if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [file] })) try { await navigator.share({ files: [file] }); return kept(); } catch (e) { if (e.name === 'AbortError') return; }   // phones: save to Files, mail it, and so on
     const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); kept();
   },
+  allcups: () => { V.cups = !V.cups; render(); }, wkid: e => { V.wkid = e.k; V.wday = null; render(); }, wopen: e => { V.wday = V.wday === e.d || (V.wday == null && e.f) ? '' : e.d; render(); },
   alllist: () => { V.all = !showAll(); store.set('trainapp:all', V.all); render(); },
   unfocus: () => { V.focus = null; V.all = true; render(); scrollTo(0, 0); },
   rec: e => { const r = records(V.kid).list.find(x => x.name === e.n); if (r) pop(`<h2>${esc(r.name)}</h2><p style="font-size:20px">Best: ${r.best} ${r.unit}${r.per ? ' ' + r.per : ''}, ${nice(r.on)}</p>${chart(r, 1)}<p>${r.pts.length > 1 ? `${nice(r.pts[0].date)} to ${nice(r.pts.at(-1).date)}, ${r.pts.length} workouts` : 'Do it again to start a line.'}</p>`); },
@@ -2208,7 +2362,8 @@ const A = {
   pickday: e => { V.pickDay = e.d; render(); },
   plan: e => { if (e.d === today()) V.day = null; const p = `kids/${V.kid}/plan/${e.d}`; put(p, getIn(p) === e.v ? null : e.v); },
   askfreeze: e => { const k = V.kid; if (freezeAsk(k, e.d)) return; put(`kids/${k}/comments/${uid()}`, { kind: 'freeze', on: e.d, text: '', ts: Date.now(), date: today() }); tell(`${PLANS[k].nick} asked for a streak freeze on ${nice(e.d)}`); toast('Sent. A parent will see it.'); },
-  kind: e => { V.kind = e.v; render(); },
+  ask: e => { const k = e.k || asker(); pop(askForm(k)); $('#pop').classList.add(k || 'none'); $('#pop').scrollTop = 0; const b = $('#ask i'); if (k && b) { b.remove(); $('#ask').removeAttribute('aria-label'); } },
+  kind: e => { $('#commentform').dataset.w = e.v; for (const b of document.querySelectorAll('#commentform [data-a=kind]')) b.setAttribute('aria-pressed', b.dataset.v === e.v); $('#ctl').textContent = askWords(e.v); $('#askerr').textContent = ''; },
   adj: e => { V.adj[e.c] = +e.v; render(); },
   ansask: e => {
     const c = kidData(e.k).comments[e.c], at = `kids/${e.k}/comments/${e.c}`, p = e.v === 'y' ? askPlan({ k: e.k, id: e.c, c }) : null, key = c.day + '-' + c.drill; V.did[e.c] = 1;
@@ -2222,6 +2377,7 @@ const A = {
   copylist: () => { const all = asks(), line = (x, l) => `- ${PLANS[x.k].nick}, ${KIND[x.c.kind].toLowerCase()}${x.c.drill ? ` (${drillName(x.c.drill)}, ${dayName(x.c.day)})` : ''}: ${x.c.text}${x.c.say ? `\n  ${l}: ${x.c.say}` : ''}\n  [id ${x.id}]`, L = all.filter(onList), Q = all.filter(asked);
     const t = [Q.length ? "Questions about the boys' training app. Please answer these. They are not approved yet, so don't build them:\n" + Q.map(x => line(x, 'My question')).join('\n') : '', L.length ? "Please build these for the boys' training app. If my note asks a question, answer it before you build that one. When they are live, take them off the build list by their ids:\n" + L.map(x => line(x, 'My note')).join('\n') : ''].filter(Boolean).join('\n\n'); (navigator.clipboard?.writeText(t) || Promise.reject()).then(() => toast('Copied. Paste it to Claude.'), () => pop(`<h2>Copy this</h2><p style="white-space:pre-wrap;user-select:text">${esc(t)}</p>`)); },
   sentlist: () => armed('sent', () => { for (const x of asks()) if (onList(x)) put(`kids/${x.k}/comments/${x.id}/sent`, 1); }),
+  okall: () => armed('okall', () => { const l = waiting().filter(x => !x.over); for (const x of l) setTune(x.k, x.key, { ...(x.lb ? { lb: x.lb } : {}), add: x.add }); toast(`${l.length} changes approved`); }), hist: e => { V.hist = { ...V.hist, [e.k]: !V.hist?.[e.k] }; render(); },
   okstep: e => { const x = ratings().find(x => x.eid === e.e && x.k === e.k); if (x) setTune(x.k, x.key, { ...(x.lb ? { lb: x.lb } : {}), add: x.add }); toast('Approved'); },
   nostep: e => { put(`kids/${e.k}/noauto/${e.e}`, 1); toast('Declined, nothing changes'); },
   undostep: e => { const p = `kids/${e.k}/noauto/${e.e}`; put(p, getIn(p) ? null : 1); },
@@ -2268,12 +2424,12 @@ const A = {
   logact: e => { if (!can(V.kid)) return; const on = e.d; pop(actForm(V.kid, on)); if (!V.act.on) { $('#actsend').disabled = true; $('#acterr').textContent = 'You logged something every day this week. Check back tomorrow.'; } },
   actset: e => { V.act[e.f] = e.v; for (const b of document.querySelectorAll(`#actform [data-f=${e.f}]`)) b.setAttribute('aria-pressed', b.dataset.v === e.v); if (e.f === 'what') $('#actlab').firstChild.textContent = e.v === 'other' ? 'What was it?' : 'Add a note if you want'; $('#acterr').textContent = ''; },
   rmact: e => armed('rm-' + e.r, () => put(`kids/${e.k}/requests/${e.r}/status`, 'declined')),
-  decide: e => { const act = kidData(e.k).requests?.[e.r]?.kind === 'activity'; put(`kids/${e.k}/requests/${e.r}/status`, e.v);
-    if (act) return toast(e.v === 'approved' ? 'Approved' : 'Not counted');   // a streak reward pays money, so it waits for his next workout
-    toast(e.v === 'approved' ? 'Approved' : 'Declined, XP stays in the bank'); },
+  decide: e => { const act = kidData(e.k).requests?.[e.r]?.kind === 'activity', yes = e.v === 'approved', set = () => put(`kids/${e.k}/requests/${e.r}/status`, e.v);
+    if (act) { set(); return toast(yes ? 'Approved' : 'Not counted'); }   // a streak reward pays money, so it waits for his next workout
+    armed((yes ? 'ok-' : 'no-') + e.r, () => { set(); toast(yes ? 'Approved' : 'Declined, XP stays in the bank'); }); },
   remove: e => armed('rm-' + e.k + e.d, () => put(`kids/${e.k}/sessions/${e.d}`, null)),
   load: e => setTune(e.k, e.key, { lb: +e.v, add: +e.n }),
-  rmreward: e => put('settings/rewards/' + e.r, null),
+  rmreward: e => armed('rr-' + e.r, () => put('settings/rewards/' + e.r, null)),
   wday: e => { const s = new Set(schedule(e.k)), d = +e.d; s.has(d) ? s.delete(d) : s.add(d); if (!s.size) return toast('Keep at least one training day'); put('settings/days/' + e.k, [...s].join(',')); },
   team: () => put('kids/lenny/team', kidData('lenny').team ? null : true),
   signout: () => armed('out', async () => { const key = cacheKey(); stopWatch?.(); await fb.signOut(fb.auth); store.del(key); store.del('trainapp:who'); go(null); }),
@@ -2286,6 +2442,7 @@ const A = {
 Object.assign(A, GYM.acts);
 for (const n of ['focus', 'hurt', 'unhurt', 'set', 'big', 'tick', 'play', 'flowdone', 'weight', 'reps', 'plan', 'askfreeze', 'timer', 'feel', 'clean', 'finish', 'clear', 'request', 'reward']) A[n] = mine(A[n]);
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) A[b.dataset.a]?.(b.dataset); });
+$('#pop').addEventListener('click', e => { if (e.target.id === 'pop' && !$('#pop form')) $('#pop').close(); });   // a tap outside closes it, unless he is writing
 document.addEventListener('input', e => { const s = e.target.dataset?.say; if (s) V.say[s] = e.target.value; });
 document.addEventListener('change', e => {
   const t = e.target;
@@ -2334,8 +2491,8 @@ document.addEventListener('submit', async e => {
     put(`kids/${k}/requests/${uid()}`, { ...x, status: 'pending', ts: Date.now(), date: today() }); $('#pop').close(); V.act = null;
     tell(`${PLANS[k].nick} logged an activity: ${x.label}, ${nice(x.on)}. Approve it in Parents > Review.`); toast('Sent to your parents'); render();
   } else if (f.id === 'commentform') {
-    const k = f.dataset.k, t = $('#ctext').value.trim(), kind = V.kind || 'up', drill = $('#qx')?.value; if (!can(k)) return; if (!t && (kind === 'app' || kind === 'swap')) return toast('Write what you want first');
-    $('#ctext').value = ''; document.activeElement?.blur(); put(`kids/${k}/comments/${uid()}`, { kind, ...(kind === 'app' ? {} : { drill }), text: t, day: sessions(k)[today()]?.day || V.day, ts: Date.now(), date: today() }); tell(`${PLANS[k].nick} asked for a change. ${KIND[kind]}${drill ? ': ' + drillName(drill) : ''}${t ? '. He wrote: ' + t : ''}`); toast('Sent. A parent will see it.');
+    const k = f.dataset.k, t = $('#ctext').value.trim(), kind = f.dataset.w, drill = $('#qx')?.value; if (!can(k)) return; if (!t && (kind === 'app' || kind === 'swap')) { $('#askerr').textContent = 'Write what you want first.'; return $('#ctext').focus(); }
+    $('#pop').close(); put(`kids/${k}/comments/${uid()}`, { kind, ...(kind === 'app' ? {} : { drill }), text: t, day: f.dataset.d, ts: Date.now(), date: today() }); tell(`${PLANS[k].nick} asked for a change. ${KIND[kind]}${drill && kind !== 'app' ? ': ' + drillName(drill) : ''}${t ? '. He wrote: ' + t : ''}`); toast('Sent. A parent will see it.');
   } else if (f.dataset.login) {
     const k = f.dataset.login, pw = $('#lp-' + k).value.trim(), b = f.querySelector('.btn');
     if (pw.length < 6) return toast('Use 6 or more characters');
